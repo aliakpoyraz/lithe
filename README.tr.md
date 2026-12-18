@@ -44,10 +44,7 @@
 <br>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tr/hero-dark.png">
-    <img src="docs/assets/tr/hero-light.png" width="420" alt="Lithe'nin menü çubuğu paneli: ekran seçici, parlaklık ve ses kaydırıcıları, çıkış cihazı, hızlı anahtarlar">
-  </picture>
+  <img src="docs/assets/screens/tr/retina.webp" width="860" alt="macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında. Ücretsiz ve açık kaynak. macOS 14 ve üstü, Apple Silicon.">
 </p>
 
 <br>
@@ -190,12 +187,20 @@ büyüdü.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/tr/displays.png" width="420" alt="Monitör kartı: çözünürlük, keskinlik etiketiyle HiDPI, kablo sinyali"><br><sub>Ekranlar</sub></td>
-    <td align="center"><img src="docs/assets/tr/brightness.png" width="420" alt="Ek karartma ve XDR bölgeleriyle parlaklık kaydırıcısı"><br><sub>Parlaklık</sub></td>
+    <td><img src="docs/assets/screens/tr/brightness.webp" width="420" alt="%100’ün üstünde, sıfırın altında parlaklık. XDR ekranlarda %150’ye kadar, her ekranda daha derin karartma."></td>
+    <td><img src="docs/assets/screens/tr/mic-mute.webp" width="420" alt="Gerçek mikrofon kapatma, sistem genelinde. ⌥⌘M girişin kendisini kapatır, tüm uygulamalarda aynı anda."></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/assets/tr/sound.png" width="420" alt="Ses sayfası: çıkış ve giriş cihazı, seviyeler, mikrofonu kapatma"><br><sub>Ses</sub></td>
-    <td align="center"><img src="docs/assets/tr/upkeep.png" width="420" alt="Bakım sayfası: disk doluluğu ve disk, temizlik, kaldırma, onarım araçları"><br><sub>Bakım</sub></td>
+    <td><img src="docs/assets/screens/tr/keep-awake.webp" width="420" alt="Kapak kapalıyken de uyanık. Kapak kapalıyken, pilde bile çalışmaya devam eder."></td>
+    <td><img src="docs/assets/screens/tr/scrolling.webp" width="420" alt="Her farede akıcı kaydırma. Fare tekerleği zıplamak yerine kayar."></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screens/tr/dock.webp" width="420" alt="Yerinde duran bir Dock. Seçtiğin ekranda kalır."></td>
+    <td><img src="docs/assets/screens/tr/blocked-sites.webp" width="420" alt="Ağının engellediği siteler yeniden açık. Yalnızca listene eklediğin alan adlarına dokunan yerel bir proxy."></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screens/tr/presentation.webp" width="420" alt="Tek tıkla sunum modu. Dock’u ve masaüstü simgelerini gizler, diğer ekranları karartır."></td>
+    <td><img src="docs/assets/screens/tr/command-palette.webp" width="420" alt="⌥⌘K her ayarı bulur. Her yerden bir ayarın adını yaz, doğrudan ona git."></td>
   </tr>
 </table>
 

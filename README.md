@@ -44,10 +44,7 @@
 <br>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
-    <img src="docs/assets/hero-light.png" width="420" alt="The Lithe menu bar panel: display picker, brightness and volume sliders, output device, quick switches">
-  </picture>
+  <img src="docs/assets/screens/retina.webp" width="860" alt="Everything macOS left out, in one menu bar app. Free and open source. macOS 14 or later on Apple Silicon.">
 </p>
 
 <br>
@@ -187,12 +184,20 @@ grew from there.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/displays.png" width="420" alt="Display card: resolution, HiDPI with its sharpness label, cable signal"><br><sub>Displays</sub></td>
-    <td align="center"><img src="docs/assets/brightness.png" width="420" alt="Brightness slider with the extra dimming and XDR zones"><br><sub>Brightness</sub></td>
+    <td><img src="docs/assets/screens/brightness.webp" width="420" alt="Brightness past 100%, and below zero. Up to 150% on XDR displays, deeper dimming on any screen."></td>
+    <td><img src="docs/assets/screens/mic-mute.webp" width="420" alt="A real mic mute, system-wide. ⌥⌘M mutes the input itself, in every app at once."></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/assets/sound.png" width="420" alt="Sound page with output and input devices, levels and the mic mute"><br><sub>Sound</sub></td>
-    <td align="center"><img src="docs/assets/upkeep.png" width="420" alt="Upkeep page: disk usage and the disk, cleaning, uninstall and repair tools"><br><sub>Upkeep</sub></td>
+    <td><img src="docs/assets/screens/keep-awake.webp" width="420" alt="Awake with the lid closed. Keeps working with the lid closed, even on battery."></td>
+    <td><img src="docs/assets/screens/scrolling.webp" width="420" alt="Smooth scrolling on any mouse. A mouse wheel that glides instead of jumping."></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screens/dock.webp" width="420" alt="A Dock that stays put. Stays on the display you pick."></td>
+    <td><img src="docs/assets/screens/blocked-sites.webp" width="420" alt="Sites your network blocks, open again. A local proxy that only touches the domains you list."></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screens/presentation.webp" width="420" alt="Presentation mode in one click. Hides the Dock and desktop icons and dims the other displays."></td>
+    <td><img src="docs/assets/screens/command-palette.webp" width="420" alt="⌥⌘K finds any setting. Type the name of a setting from anywhere and jump straight to it."></td>
   </tr>
 </table>
 
