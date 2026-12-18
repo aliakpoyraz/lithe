@@ -1,0 +1,108 @@
+name: Lithe
+options:
+  bundleIdPrefix: com.aliakpoyraz
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+configs:
+  Debug: debug
+  Release: release
+
+fileGroups:
+  - lithe.xcconfig
+
+packages:
+  # The shared visual language and string lookup. Lives in a package rather
+  # than the app target so the network module can use it too and every page
+  # speaks the same card grammar.
+  LitheUI:
+    path: Packages/LitheUI
+  # The DPI engine, its rules and its pages. A local package rather than more
+  # files in the app target: it has its own Log, Diagnostics, settings model
+  # and lifecycle, and a module boundary keeps those from colliding with the
+  # app's.
+  NetworkKit:
+    path: Packages/NetworkKit
+  # Bakım kısmı: canlı ölçüm, disk analizi, temizlik, kaldırma. Kendi modeli
+  # ve güvenlik kuralları olan bir bütün; app hedefine dağıtmak onu görünmez kılardı.
+  UpkeepKit:
+    path: Packages/UpkeepKit
+
+targets:
+  Lithe:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Lithe
+        excludes:
+          - "**/*.md"
+    dependencies:
+      - package: LitheUI
+      - package: NetworkKit
+      - package: UpkeepKit
+    info:
+      # Outside the sources directory: a plist in there would also be copied in
+      # as a stray resource.
+      path: Supporting/Info.plist
+      properties:
+        CFBundleName: Lithe
+        CFBundleDisplayName: Lithe
+        # Build ayarına bağlı: xcodegen bunları yazmazsa kendi varsayılanını
+        # ("1.0") koyuyor ve MARKETING_VERSION pakete hiç ulaşmıyor.
+        # infoPlistUtility derleme sırasında değişkeni genişletiyor.
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSMinimumSystemVersion: "14.0"
+        # Menu bar only: no Dock tile, no app switcher entry.
+        LSUIElement: true
+        NSHumanReadableCopyright: "Lithe"
+        # lithe://window?section=<name>, lithe://brightness?level=<n>|reset,
+        # lithe://dpi?mode=on|off|auto, lithe://dpi?relaunch=<bundle id>:
+        # Shortcuts, Raycast and shell scripts drive the app through these.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aliakpoyraz.lithe
+            CFBundleURLSchemes: [lithe]
+        # Reading the Wi-Fi network name is a location permission on macOS; it is
+        # only asked for when a rule is keyed to an SSID.
+        NSLocationUsageDescription: "Bağlı olduğun Wi-Fi ağına göre kural çalıştırabilmek için ağ adı okunur."
+        NSLocationWhenInUseUsageDescription: "Bağlı olduğun Wi-Fi ağına göre kural çalıştırabilmek için ağ adı okunur."
+        NSAudioCaptureUsageDescription: "Uygulamaların ses düzeyini ayrı ayrı ayarlayabilmek için sistem sesi Lithe üzerinden yönlendirilir."
+        # Zamanlayıcı ve Finder/Dock onarımı System Events üzerinden çalışır.
+        NSAppleEventsUsageDescription: "Uyutma, ekranı kapatma ve Finder/Dock'u yeniden başlatma işlemleri sistemin kendi betik arayüzü üzerinden yapılır."
+        # Listing paired headphones and connecting them in one click. The
+        # hardened runtime has no Bluetooth entitlement (its resource list is
+        # camera, microphone, location, contacts, calendars, photos and Apple
+        # Events), so outside the sandbox this description is all it takes —
+        # and without it TCC kills the app on its first Bluetooth call.
+        NSBluetoothAlwaysUsageDescription: "Eşleşmiş Bluetooth kulaklıklarını panelde gösterip tek tıkla bağlayabilmek için Bluetooth kullanılır."
+    configFiles:
+      Debug: lithe.xcconfig
+      Release: lithe.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aliakpoyraz.lithe
+        PRODUCT_NAME: Lithe
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        SWIFT_OBJC_BRIDGING_HEADER: Lithe/Bridging/Lithe-Bridging-Header.h
+        CODE_SIGN_ENTITLEMENTS: Lithe/Resources/Lithe.entitlements
+        # Signing identity comes from the environment so the same project file
+        # produces both builds: ad-hoc for local work, Developer ID for a
+        # release. Ad-hoc is the default because it needs no account.
+        #
+        # The catch with ad-hoc: the Accessibility grant is tied to the
+        # signature, so every local rebuild loses it and smooth scrolling stops
+        # until the permission is given again. A real identity ends that.
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "$(LITHE_SIGN_IDENTITY)"
+        CODE_SIGNING_REQUIRED: YES
+        CODE_SIGNING_ALLOWED: YES
+        DEVELOPMENT_TEAM: "$(LITHE_TEAM_ID)"
+        OTHER_CODE_SIGN_FLAGS: "--timestamp"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

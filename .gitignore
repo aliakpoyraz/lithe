@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode / SwiftPM build output
+build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+.build/
+.swiftpm/
+dist/
+Supporting/Info.plist
+
+# Release artifacts
+*.zip
+*.dmg
+
+# Signing material and local secrets
+.env
+.env.*
+*.p12
+*.cer
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Editor metadata
+.vscode/
+.idea/
+
+# Temporary files
+*.swp
+*~
+*.tmp
+*.log

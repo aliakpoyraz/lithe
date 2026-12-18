@@ -1,0 +1,41 @@
+name: derleme ve testler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: xcodegen kur
+        run: brew install xcodegen
+
+      # Derlemeden önce: görünümlerde ölçeğin dışına çıkan boşluk, yazı stili
+      # ya da renk varsa burada durur.
+      - name: Tasarım ölçeği denetimi
+        run: ./scripts/check-design.sh
+
+      - name: Uygulamayı derle
+        run: ./build.sh
+
+      - name: Parlaklık ölçeği testleri
+        run: swift test
+        working-directory: Packages/LitheUI
+
+      - name: Bakım testleri
+        run: swift test
+        working-directory: Packages/UpkeepKit
+
+      # Ağ testleri bilerek dışarıda: proxy oturumu gerçek sitelere bağlanıyor,
+      # koşucunun ağı yavaşladığında kırmızı yanar ve kimse bakmaz olur. Ayrıştırıcı
+      # ve parçalayıcı testleri saf mantık, her zaman koşar.
+      - name: DPI testleri (ağ gerektirmeyenler)
+        run: swift test --skip ProxyServerTests
+        working-directory: Packages/NetworkKit
+
+      - name: Teşhis çıktısı alınabiliyor mu
+        run: dist/Lithe.app/Contents/MacOS/Lithe --dump | head -5

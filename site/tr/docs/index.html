@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lithe belgeleri: kurulum, özellikler ve nasıl çalıştığı</title>
+  <meta name="description" content="Lithe’yi kur, her parçasının ne yaptığını öğren ve perde arkasında nasıl çalıştığını oku: ekranlar, parlaklık, ses, Dock, güç, bakım ve ağ.">
+  <link rel="canonical" href="https://lithe.aliakpoyraz.com/tr/docs/">
+  <link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/docs/">
+  <link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/docs/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lithe">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://lithe.aliakpoyraz.com/tr/docs/">
+  <meta property="og:title" content="Lithe belgeleri: kurulum, özellikler ve nasıl çalıştığı">
+  <meta property="og:description" content="Lithe’yi kur, her parçasının ne yaptığını öğren ve perde arkasında nasıl çalıştığını oku.">
+  <meta property="og:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lithe simgesi ve yazısı, yanında şu satır: macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
+  <link rel="preload" href="../../assets/fonts/outfit-500-lithe.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="brand" href="../" aria-label="Lithe ana sayfa">
+      <img class="brand__icon" src="../../assets/lithe-icon.svg" alt="" width="30" height="30">
+      <span class="brand__word">lithe</span>
+    </a>
+    <nav class="bar__nav" aria-label="Ana menü">
+      <a class="link" href="./" aria-current="page">Belgeler</a>
+      <a class="link bar__gh" href="https://github.com/aliakpoyraz/lithe" aria-label="GitHub"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <span class="lang" role="group" aria-label="Dil">
+        <a href="../../docs/" hreflang="en" lang="en" title="English">EN</a><span aria-hidden="true">·</span><span aria-current="true">TR</span>
+      </span>
+      <a class="btn btn--dark btn--sm" href="https://github.com/aliakpoyraz/lithe/releases/latest">İndir</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap docs">
+
+  <details class="toc" open>
+    <summary>Bu sayfada</summary>
+    <ol>
+      <li><a href="#getting-started">Başlarken</a>
+        <ol>
+          <li><a href="#download">İndirme</a></li>
+          <li><a href="#install">Kurulum</a></li>
+          <li><a href="#first-launch">İlk açılış</a></li>
+          <li><a href="#menu-bar">Panel ve pencere</a></li>
+          <li><a href="#requirements">Gereksinimler</a></li>
+          <li><a href="#build">Kaynaktan derleme</a></li>
+        </ol>
+      </li>
+      <li><a href="#features">Özellikler</a>
+        <ol>
+          <li><a href="#displays">Ekranlar</a></li>
+          <li><a href="#brightness">Parlaklık</a></li>
+          <li><a href="#sound">Ses</a></li>
+          <li><a href="#mouse-windows">Fare ve pencereler</a></li>
+          <li><a href="#dock">Dock konumu</a></li>
+          <li><a href="#power">Güç</a></li>
+          <li><a href="#upkeep">Bakım</a></li>
+          <li><a href="#network">Ağ</a></li>
+          <li><a href="#in-reach">Sağlık, palet ve panel</a></li>
+        </ol>
+      </li>
+      <li><a href="#shortcuts">Klavye kısayolları</a></li>
+      <li><a href="#privacy">İzinler ve gizlilik</a></li>
+      <li><a href="#safety">Geri alınabilsin diye yapıldı</a></li>
+      <li><a href="#troubleshooting">Sorun giderme</a></li>
+      <li><a href="#how-it-works">Nasıl çalışır</a>
+        <ol>
+          <li><a href="#private-mode-list">Gizli mod listesi</a></li>
+          <li><a href="#virtual-hidpi">Sanal ekranla HiDPI</a></li>
+          <li><a href="#pixel-grid">Piksel ızgarası denetimi</a></li>
+          <li><a href="#cable-signal">Kablo sinyali göstergesi</a></li>
+          <li><a href="#built-in-off">Dahili ekranı kapatmak</a></li>
+          <li><a href="#beyond-the-panel">Panelin sınırlarını aşan parlaklık</a></li>
+          <li><a href="#good-mic">İyi mikrofonu korumak</a></li>
+          <li><a href="#smooth-scrolling">Akıcı kaydırma</a></li>
+          <li><a href="#dock-lock">Dock kilidi</a></li>
+          <li><a href="#lid-awake">Kapak kapalıyken uyanık</a></li>
+          <li><a href="#blocked-sites">Engelli siteleri açmak</a></li>
+          <li><a href="#upkeep-safety">Bakımda güvenlik</a></li>
+          <li><a href="#diagnostics">Tanılama</a></li>
+          <li><a href="#profiles">Profiller</a></li>
+          <li><a href="#architecture">Mimari</a></li>
+          <li><a href="#development">Geliştirme</a></li>
+          <li><a href="#not-included">Bilerek dışarıda kalanlar</a></li>
+        </ol>
+      </li>
+    </ol>
+  </details>
+
+  <article class="doc">
+    <h1 class="doc__title">Lithe belgeleri</h1>
+    <p class="lead">Lithe’yi nasıl kuracağın, her parçasının ne yaptığı ve perde arkasında nasıl çalıştığı.</p>
+
+    <!-- ========== Getting started ========== -->
+
+    <h2 id="getting-started"><a href="#getting-started">Başlarken</a></h2>
+
+    <h3 id="download"><a href="#download">İndirme</a></h3>
+    <p>Lithe ücretsiz ve açık kaynak. Hesap yok, veri toplama yok.</p>
+    <div class="actions">
+      <a class="btn btn--dark" href="https://github.com/aliakpoyraz/lithe/releases/latest">İndir</a>
+      <div class="cmd">
+        <code class="cmd__code">brew install --cask aliakpoyraz/tap/lithe</code>
+        <button class="cmd__copy" type="button" data-copy="brew install --cask aliakpoyraz/tap/lithe" aria-label="Homebrew komutunu kopyala">Kopyala</button>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Gereksinim</dt><dd>macOS 14 Sonoma ya da üstü, Apple Silicon işlemcili bir Mac.</dd></div>
+      <div><dt>Sağlama</dt><dd>Her sürüm bir <code>.sha256</code> sağlama dosyasıyla gelir.</dd></div>
+    </dl>
+    <p><a href="https://github.com/aliakpoyraz/lithe/releases">Tüm sürümler ve sürüm notları</a></p>
+
+    <h3 id="install"><a href="#install">Kurulum</a></h3>
+    <p>Homebrew ile:</p>
+    <div class="code code--copy"><pre><code>brew install --cask aliakpoyraz/tap/lithe</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p>Ya da elle:</p>
+    <ol>
+      <li>Son <code>Lithe-&lt;version&gt;.zip</code> dosyasını <a href="https://github.com/aliakpoyraz/lithe/releases/latest">Releases</a> sayfasından indir.</li>
+      <li><strong>Lithe.app</strong> uygulamasını Uygulamalar klasörüne taşı ve aç.</li>
+    </ol>
+
+    <h3 id="first-launch"><a href="#first-launch">İlk açılış</a></h3>
+    <p>Lithe Developer ID ile imzalı ve Apple’ın noter onayından geçmiş; macOS onu sormadan açar.</p>
+    <p>Lithe her izni, ona ihtiyaç duyan özelliği ilk kullandığında ister; açılışta asla. <a href="#privacy">Hangi izinler, neden</a>.</p>
+
+    <h3 id="menu-bar"><a href="#menu-bar">Panel ve pencere</a></h3>
+    <p>Lithe menü çubuğunda yaşar. Panel için simgesine tıkla, tam pencere için <strong>Lithe’yi Aç</strong> komutunu seç. Her şey şu üç yerden yalnızca birinde durur:</p>
+    <ul>
+      <li><strong>Panel</strong>, günlük anahtarlar için.</li>
+      <li><strong>Pencere</strong>, oturup yaptığın işler için.</li>
+      <li><strong>Komut paleti</strong>, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd>, her şeye adıyla ulaşmak için.</li>
+    </ul>
+    <p>Paneli sen düzenlersin: denetimlerini ekle, çıkar, sürükle; yalnızca kullandıkların kalsın.</p>
+
+    <h3 id="requirements"><a href="#requirements">Gereksinimler</a></h3>
+    <ul>
+      <li>macOS 14 Sonoma ya da üstü, Apple Silicon işlemcili bir Mac</li>
+      <li>Harici monitörde DDC parlaklık: Apple Silicon</li>
+      <li>%100’ün üstünde parlaklık: HDR payı olan bir ekran</li>
+      <li>Uygulama başına ses: macOS 14.2 ya da üstü</li>
+    </ul>
+
+    <h3 id="build"><a href="#build">Kaynaktan derleme</a></h3>
+    <div class="code code--copy"><pre><code>brew install xcodegen
+git clone https://github.com/aliakpoyraz/lithe.git
+cd lithe
+./build.sh          # → dist/Lithe.app</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p>Xcode gerekir; yalnızca Command Line Tools ile uygulama paketi derlenemez. Testler <a href="#development">Geliştirme</a> bölümünde.</p>
+
+    <!-- ========== Features ========== -->
+
+    <h2 id="features"><a href="#features">Özellikler</a></h2>
+
+    <h3 id="displays"><a href="#displays">Ekranlar</a></h3>
+    <ul>
+      <li><strong>Her monitörde yeniden Retina.</strong> Lithe pencere sunucusunun gizli mod listesini okur. Bu liste Sistem Ayarları’nın gösterdiğinden uzundur (27 inç 1440p bir monitörde 139’a karşı 304 mod) ve macOS’un kapak kapalıyken sakladığı HiDPI modlarını da içerir.</li>
+      <li><strong>macOS’un HiDPI vermediği yerde HiDPI</strong> (deneysel). macOS’un ölçeklemeyi reddettiği monitörler 2× bir sanal ekran üzerinden yansıtılır.</li>
+      <li><strong>Hangi mod keskin, bil.</strong> Her mod <em>piksel piksel</em>, <em>temiz 2×</em> ya da <em>ölçekli · yumuşak</em> diye etiketlenir; en keskin seçeneğe tek tıkla geçilir.</li>
+      <li><strong>Kablonun ne taşıdığını gör.</strong> Renk biçimi ve bit derinliği, örneğin <code>10-bit YCbCr 4:2:2</code>; bağlantı 4:2:2’ye düştüğünde uyarı.</li>
+      <li><strong>Kapak açıkken dahili ekranı kapat.</strong> MacBook yanında açık dururken harici monitörde çalış, kendi ekranı karanlıkta kalsın.</li>
+      <li><strong>Her masaya bir profil.</strong> Modlar, ses çıkışı ve DPI, bağlı ekran takımına göre kaydedilir; o takım yeniden bağlanınca kendiliğinden uygulanır.</li>
+      <li>Her mod için yenileme hızı, tek anahtarla yüksek yenileme ve 60 Hz arasında geçiş.</li>
+    </ul>
+
+    <h3 id="brightness"><a href="#brightness">Parlaklık</a></h3>
+    <p>Her ekrana tek bir kaydırıcı düşer; Lithe ışık kimdeyse onunla konuşur:</p>
+    <div class="table"><table>
+      <thead><tr><th>Ekran</th><th>Yol</th></tr></thead>
+      <tbody>
+        <tr><td>MacBook’un kendi paneli, Apple ekranları</td><td>Sistem parlaklığı, parlaklık tuşlarının oynattığının aynısı</td></tr>
+        <tr><td>Harici monitör</td><td>DDC/CI üzerinden monitörün kendi arka ışığı</td></tr>
+        <tr><td>İkisine de yanıt vermeyen bir ekran</td><td>Görüntü karartılır, kaydırıcı da bunu belirtir</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>Sıfırın altı.</strong> Arka ışık en düşüğe indikten sonra görüntünün kendisi kararır; en düşük ayarı bile gece fazla parlak kalan monitör için. Seçtiğin sınırın altına hiç inmez.</li>
+      <li><strong>XDR’de %100’ün üstü.</strong> MacBook Pro’nun Liquid Retina XDR’si gibi HDR payı olan ekranlarda kaydırıcı güneşli odalar için %150’ye uzanır.</li>
+      <li>Kısayollar odaktaki ekranı değil, imlecin altındaki ekranı ayarlar.</li>
+    </ul>
+
+    <h3 id="sound"><a href="#sound">Ses</a></h3>
+    <ul>
+      <li><strong>Gerçek mikrofon kapatma.</strong> Bir uygulamanın düğmesi değil, giriş cihazının kendisi; sistem genelinde, kapalıyken menü çubuğunda gösterge. <kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd>.</li>
+      <li><strong>İyi mikrofon yerinde kalsın.</strong> AirPods bağlanınca macOS girişi onlara alır, müziğin telefon kalitesine düşer. Lithe bu otomatik geçişi geri alır; senin yaptığın seçime dokunmaz.</li>
+      <li><strong>Tek tıkla kulaklık.</strong> Eşleşmiş Bluetooth kulaklıklar pil seviyeleriyle panelde durur. Tıkla, bağlansın ve ses ona geçsin.</li>
+      <li><strong>Uygulama başına ses</strong> ve cihaz başına ses seviyesi hafızası.</li>
+    </ul>
+
+    <h3 id="mouse-windows"><a href="#mouse-windows">Fare ve pencereler</a></h3>
+    <ul>
+      <li><strong>Akıcı tekerlek kaydırma</strong>, ekranın kendi yenileme hızında oynatılır. Trackpad ve Magic Mouse’a hiç dokunulmaz. Varsayılan olarak kapalıdır.</li>
+      <li><strong>Farenin yönü ayrı.</strong> Tekerleği dikeyde ya da yatayda ters çevir, trackpad doğal kaydırmada kalsın.</li>
+      <li><strong>Fare tuşları.</strong> Orta, geri ve ileri tuşları Geri, İleri, Mission Control, Uygulama Exposé, Launchpad ya da Masaüstünü Göster yapabilir.</li>
+      <li><strong>Pencere döşeme.</strong> Yarımlar, orta ve tam ekran, klavyeden. Ayrıntılar <a href="#shortcuts">kısayollarda</a>.</li>
+      <li>Gizli Finder ve ekran görüntüsü ayarları, Dock gecikmesi ve tüm harici diskleri tek düğmeyle çıkarma.</li>
+    </ul>
+
+    <h3 id="dock"><a href="#dock">Dock konumu</a></h3>
+    <p>macOS, Dock’u imlecin Dock kenarında dayandığı ekrana taşır. Laptop harici bir monitörün altındaysa o kenar laptopun alt kenarıdır; imleci aşağı ittiğinde tam da oraya iner. Lithe sana üç mod sunar:</p>
+    <div class="table"><table>
+      <thead><tr><th>Mod</th><th>Ne yapar</th></tr></thead>
+      <tbody>
+        <tr><td>Kapalı</td><td>macOS’un kendi davranışı</td></tr>
+        <tr><td>Ana ekranda</td><td>Diğer ekranların Dock kenarı boyunca yapılan imleç hareketleri Dock’a hiç ulaşmaz, böylece Dock ana ekranda kalır</td></tr>
+        <tr><td>Kenara dokununca</td><td>Herhangi bir ekranın Dock kenarına dokunman Dock’u oraya getirmeye yeter, bastırmana gerek yok</td></tr>
+      </tbody>
+    </table></div>
+    <p>Lithe hiçbir modda imleci oynatmaz.</p>
+
+    <h3 id="power"><a href="#power">Güç</a></h3>
+    <ul>
+      <li><strong>Uyanık tut</strong>: bir süreliğine, sen kapatana dek ya da seçtiğin uygulamalar çalışırken.</li>
+      <li><strong>Kapak kapalıyken bile, pilde bile.</strong> Çantada bitmesi gereken dışa aktarma için. Pil eşiğinin altına inince normal uyku geri gelir; eşik varsayılan olarak %10.</li>
+      <li><strong>Sunum modu.</strong> Dock’u ve masaüstü simgelerini gizler, diğer ekranları karartır, uykuyu erteler; işin bitince hepsini geri koyar.</li>
+      <li><strong>Zamanlayıcılarla</strong> sonra uyut, ekranı kapat ya da bilgisayarı kapat.</li>
+    </ul>
+
+    <h3 id="upkeep"><a href="#upkeep">Bakım</a></h3>
+    <ul>
+      <li><strong>Disk analizi.</strong> Bir milyon dosya ve 180 GB, 13 saniyede ölçülür; en büyüğü başta, <code>du</code> nasıl sayıyorsa öyle sayılır.</li>
+      <li><strong>Temizlik.</strong> Önbellekler, günlükler, derleme çıktıları, çökme raporları ve eski kurulum dosyaları. Yalnızca sistemin kendiliğinden yeniden ürettikleri önceden seçili gelir ve her şey Çöp Sepeti’ne gider.</li>
+      <li><strong>Kaldırıcı.</strong> Artıklar ada göre değil, paket kimliğine göre bulunur.</li>
+      <li><strong>Beş onarım</strong>, her biri gerçek bir belirti için:</li>
+    </ul>
+    <div class="table"><table>
+      <thead><tr><th>İş</th><th>Ne zaman</th><th>Yönetici</th></tr></thead>
+      <tbody>
+        <tr><td>DNS önbelleğini temizle</td><td>Site sunucu değiştirdi ama Mac’in hâlâ eskisine gidiyor</td><td>Evet</td></tr>
+        <tr><td>Birlikte Aç listesini onar</td><td>Silinen uygulamalar hâlâ menüde, dosya simgeleri yanlış</td><td></td></tr>
+        <tr><td>Hızlı Bakış’ı sıfırla</td><td>Boşluk tuşuyla açılan önizleme eski bir sürümü gösteriyor</td><td></td></tr>
+        <tr><td>Finder ve Dock’u yeniden başlat</td><td>Takılan pencereler, yenilenmeyen simgeler</td><td></td></tr>
+        <tr><td>Spotlight dizinini yeniden oluştur</td><td>Arama hiçbir şey bulmuyor (saatler sürer)</td><td>Evet</td></tr>
+      </tbody>
+    </table></div>
+    <p>“RAM boşalt” düğmesi yok. macOS belleği zaten yönetir; zorla boşaltmak yalnızca bir sonraki açılışı yavaşlatır.</p>
+
+    <h3 id="network"><a href="#network">Ağ</a></h3>
+    <ul>
+      <li><strong>DPI ile engellenen siteleri aç.</strong> Bazı ağlar bir siteyi bağlantının ilk paketindeki adını okuyarak engeller. Listelediğin alan adları için, yalnızca onlar için, Lithe’nin yerel vekil sunucusu o paketi böler ve süzgeç adı kaçırır; sunucuya giden baytlar aynı kalır.</li>
+      <li><strong>VPN değil.</strong> Uzak sunucu yok, hiçbir şey yavaşlamaz; listelemediğin her şey olduğu gibi geçer, bu yüzden gün boyu açık kalabilir.</li>
+      <li><strong>Kurallar</strong> onu uygulamaya, Wi-Fi ağına ya da günün saatine göre açar.</li>
+      <li><strong>Test</strong> bir sitenin açılıp açılmadığını ve nedenini tek cümleyle söyler.</li>
+      <li><strong>DNS seçici</strong> tüm ağ servislerine tek seferde uygulanır.</li>
+    </ul>
+    <p>IP adresiyle engellenen siteler bu yolla açılmaz; onlar için VPN gerekir.</p>
+
+    <h3 id="in-reach"><a href="#in-reach">Sağlık, palet ve panel</a></h3>
+    <ul>
+      <li><strong>Sağlık.</strong> “Bu neden çalışmıyor?” sorusunun tek sayfalık cevabı: eksik bir izin, 4:2:2’de çalışan bir bağlantı, başka bir uygulamanın kaptığı bir kısayol. Her satırda onu düzelten düğme var.</li>
+      <li><strong>Komut paleti.</strong> Her yerden <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd>, sonra istediğin ayarın adını yaz.</li>
+      <li><strong>Senin panelin, senin sıran.</strong> Menü çubuğu panelindeki denetimleri ekle, çıkar, sürükle.</li>
+    </ul>
+
+    <!-- ========== Shortcuts ========== -->
+
+    <h2 id="shortcuts"><a href="#shortcuts">Klavye kısayolları</a></h2>
+    <p>Sistem genelinde çalışır, <strong>Ayarlar → Klavye Kısayolları</strong> bölümünden değiştirilebilir.</p>
+    <div class="table"><table>
+      <thead><tr><th>Kısayol</th><th>İşlem</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd></td><td>Komut paleti</td></tr>
+        <tr><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd></td><td>Mikrofonu kapat ya da aç</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>H</kbd></td><td>Son kulaklığı bağla ya da ayır</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> <kbd>↓</kbd></td><td>İmlecin altındaki ekranın parlaklığı</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd></td><td>Ek karartmayı ve XDR artışını kaldır</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd> <kbd>→</kbd></td><td>Pencereyi sola ya da sağa yerleştir</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd> <kbd>↓</kbd></td><td>Üst ya da alt yarı</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>C</kbd></td><td>Ortala</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↩</kbd></td><td>Ekranı doldur</td></tr>
+      </tbody>
+    </table></div>
+
+    <!-- ========== Privacy ========== -->
+
+    <h2 id="privacy"><a href="#privacy">İzinler ve gizlilik</a></h2>
+    <p>Lithe’de hesap, analitik ve güncelleme yoklaması yok. Kendiliğinden yaptığı tek istek 1.1.1.1 ya da 8.8.8.8 üzerinden DNS-over-HTTPS’tir; o da yalnızca kuralı bunu isteyen engelli alan adları için.</p>
+    <p>İzinler, ihtiyaç duyan özelliği ilk kullandığında istenir; açılışta asla.</p>
+    <div class="table"><table>
+      <thead><tr><th>İzin</th><th>Ne için</th></tr></thead>
+      <tbody>
+        <tr><td>Erişilebilirlik</td><td>Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu</td></tr>
+        <tr><td>Bluetooth</td><td>Kulaklıkları listelemek ve bağlamak; Ses sayfasındaki bir düğmeden istenir</td></tr>
+        <tr><td>Ses kaydı</td><td>Uygulama başına ses mikseri</td></tr>
+        <tr><td>Konum</td><td>Wi-Fi adını okumak, yalnızca bir ağ kuralı onu kullanıyorsa</td></tr>
+        <tr><td>Yönetici</td><td>Kapak kapalıyken uyanık tutma ve iki onarım; macOS’un kendi parola kutusuyla</td></tr>
+      </tbody>
+    </table></div>
+
+    <!-- ========== Safety ========== -->
+
+    <h2 id="safety"><a href="#safety">Geri alınabilsin diye yapıldı</a></h2>
+    <p>Lithe, macOS’un yanlış dokunulunca Mac’i kötü durumda bırakabilecek köşelerine uzanıyor. Bu yüzden her birinin bir dönüş yolu var.</p>
+    <ul>
+      <li>macOS’un doğrulamadığı <strong>ekran modları</strong>, tutmayı seçmezsen 15 saniye sonra geri döner.</li>
+      <li><strong>Karartma</strong> seçtiğin sınırın altına inmez, <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> ile kalkar, Lithe kapanır ya da çökerse kendiliğinden gider.</li>
+      <li><strong>XDR parlaklığı</strong> pil azaldığında ya da Mac ısındığında %100’e iner ve diske hiç yazılmaz.</li>
+      <li><strong>Yanan son ekran</strong> asla kapatılmaz. Kapatılan dahili ekran, Lithe kapanınca da çöktükten sonra da geri açılır.</li>
+      <li><strong>Kapak kapalıyken uyanık tutma</strong>, küçük bir root bekçisiyle korunur: Lithe giderse ya da pil eşiğin altına inerse normal uyku geri gelir.</li>
+      <li><strong>Temizlik</strong> dosyaları silmez, Çöp Sepeti’ne taşır. Finder’daki <em>Geri Koy</em> işi geri alır.</li>
+      <li><strong>Sistem vekil ayarı</strong> Lithe kapanınca eski hâline döner.</li>
+      <li><strong>Sanal HiDPI ekranı</strong>, açılışta <kbd>⇧</kbd> basılı tutularak atlanabilir.</li>
+    </ul>
+
+    <!-- ========== Troubleshooting ========== -->
+
+    <h2 id="troubleshooting"><a href="#troubleshooting">Sorun giderme</a></h2>
+
+    <h3 id="faq-free"><a href="#faq-free">Lithe gerçekten ücretsiz mi?</a></h3>
+    <p>Evet. MIT lisanslı; Pro sürümü, deneme süresi ya da hesap yok. Sana birkaç uygulama satın alımı kazandırdıysa GitHub’da bir yıldız en güzel teşekkür.</p>
+
+    <h3 id="faq-app-store"><a href="#faq-app-store">Neden Mac App Store’da yok?</a></h3>
+    <p>App Store kum havuzu (sandbox) şartı koyuyor ve Lithe’nin yaptığı işlerin çoğu orada yasak: pencere sunucusunun gizli mod listesi, olay dinleyicileri, sistem vekil ayarı, DDC, ev klasörü genelinde temizlik, yönetici yetkili betikler.</p>
+
+    <h3 id="faq-vpn"><a href="#faq-vpn">DPI özelliği bir VPN mi?</a></h3>
+    <p>Hayır. Hiçbir şey Mac’inden üçüncü taraf bir sunucu üzerinden çıkmaz. Lithe yalnızca listelenen bir siteye giden ilk paketin nasıl bölündüğünü değiştirir. IP adresiyle engellenen siteler bu yolla açılmaz; onlar için VPN gerekir.</p>
+
+    <h3 id="faq-site-fails"><a href="#faq-site-fails">Listedeki bir site hâlâ açılmıyor.</a></h3>
+    <p>Önce o site için <strong>Test</strong> çalıştır. Yine açılmazsa yöntemi <strong>Standart</strong> yerine <strong>Alternatif 1</strong> (rastgele kesim) ya da <strong>Alternatif 2</strong> (TLS kayıt parçalama) yap.</p>
+
+    <h3 id="faq-dark"><a href="#faq-dark">Ekran fazla karanlık kaldı.</a></h3>
+    <p><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> tuşlarına bas ya da Lithe’den çık. Görüntü ayarlarda seçtiğin sınırın altına hiç inmez.</p>
+
+    <h3 id="faq-soft"><a href="#faq-soft">Harici monitörde yazılar yumuşak görünüyor.</a></h3>
+    <p>İki nedeni de Ekranlar sayfası gösterir. Ya mod kesirli bir ölçektir (<em>ölçekli · yumuşak</em> etiketli: bir <em>temiz 2×</em> seç), ya da kablo bağlantısı YCbCr 4:2:2’ye düşmüştür. Bunu hiçbir yazılım değiştiremez; monitörün kendi menüsünü, başka bir kabloyu ya da başka bir girişi dene. Ayrıntılar <a href="#pixel-grid">piksel ızgarası denetimi</a> ve <a href="#cable-signal">kablo sinyali göstergesi</a> bölümlerinde.</p>
+
+    <h3 id="faq-accessibility"><a href="#faq-accessibility">Güncellemeden sonra kaydırma ya da döşeme çalışmıyor.</a></h3>
+    <p>macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Her sürüm aynı imzayı taşıdığı için izin güncellemeden sonra da korunur; kendi derlediğin sürüm farklı imzalanır ve izni yeniden ister. Lithe’yi <strong>Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik</strong> altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler.</p>
+
+    <h3 id="faq-uninstall"><a href="#faq-uninstall">Nasıl kaldırırım?</a></h3>
+    <p>Lithe’den çık ve Çöp Sepeti’ne taşı. Lithe kapanırken sistem vekil ayarını geri koyar, geride çalışan bir şey kalmaz. Tertemiz bir başlangıç için <code>~/Library/Application Support</code> altındaki klasörünü de sil.</p>
+
+    <!-- ========== How it works ========== -->
+
+    <h2 id="how-it-works"><a href="#how-it-works">Nasıl çalışır</a></h2>
+    <p>Özelliklerin arkasındaki mühendislik notları: macOS ne sunuyor, nerede yetersiz kalıyor ve Lithe bu konuda ne yapıyor. Lithe yerel Swift ve SwiftUI ile yazıldı; paketlenmiş ikili dosya yok, kapak kapalıyken uyanık tutan bekçi dışında yardımcı arka plan servisi yok.</p>
+
+    <h3 id="private-mode-list"><a href="#private-mode-list">Gizli mod listesi</a></h3>
+    <p><code>CGDisplayCopyAllDisplayModes</code> yalnızca IOKit’in “safe” bayrağını taşıyan modları döndürür. Pencere sunucusu SkyLight daha uzun bir liste tutar ve kapağı kapalı bir MacBook’ta geri tuttuğu modlar, tam da işe yarayanlardır. Kapağı kapalı bir MacBook Pro’ya bağlı 27 inç 1440p bir monitörde ölçüldü:</p>
+    <div class="code code--copy"><pre><code>CoreGraphics :  139 modes, largest HiDPI is 1280 × 720 (2560 × 1440 px)
+SkyLight     :  304 modes, including 2560 × 1440 HiDPI (5120 × 2880 px) at 180 Hz</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p>Bütün sorun o eksik mod. Lithe onu SkyLight’ın listesinde bulur ve <code>CGSConfigureDisplayMode</code> ile uygular. Çağrı olağan bir <code>CGDisplayConfiguration</code> işleminin içinde hazırlanır; böylece atomik olur ve diğer mod değişiklikleriyle aynı kalıcılık kurallarına uyar.</p>
+    <p>Bu modlarda “safe” bayrağı yoktur, bu yüzden birini seçmek kendi penceresinde 15 saniyelik bir <strong>“Görüntü düzgün mü?”</strong> geri sayımı başlatır. Hiçbir şey yapmazsan önceki mod geri gelir.</p>
+
+    <h3 id="virtual-hidpi"><a href="#virtual-hidpi">Sanal ekranla HiDPI</a></h3>
+    <p>Bazı monitörlere iki listede de hiç HiDPI modu çıkmaz. Lithe bunlar için <code>CGVirtualDisplay</code> ile modları 2× olan bir sanal ekran oluşturur ve fiziksel monitörü ona yansıtır: macOS sanal ekran için iki kat çözünürlükte çizer, sonra bunu gerçek ekrana küçülterek sığdırır.</p>
+    <ul>
+      <li>Ekran başına bir anahtardır ve görünür boyutu sen seçersin. Mod listesinde istediğin HiDPI modu zaten varsa Lithe bunu söyler ve hiçbir şey önermez.</li>
+      <li>Açmak, aynı 15 saniyelik onayla ya da geri al geri sayımını başlatır.</li>
+      <li>Onaylanan kurulum ekran düzenine göre saklanır ve açılışta yeniden kurulur. Atlamak için Lithe açılırken <kbd>⇧</kbd> tuşunu basılı tut. Bir macOS güncellemesinden sonra yeniden sorar.</li>
+      <li>Yansıtma yalnızca oturum boyunca sürer: Lithe kapanınca ya da monitörün kablosu çıkınca sanal ekran da gider.</li>
+      <li>Pencere sunucusu yansıtmayı reddederse (hata 1010), Lithe pes etmek yerine adım adım yeniden dener.</li>
+      <li><code>CGVirtualDisplay</code> zayıf bağlanır (weak link); bulunmadığı sistemde özellik de görünmez.</li>
+    </ul>
+
+    <h3 id="pixel-grid"><a href="#pixel-grid">Piksel ızgarası denetimi</a></h3>
+    <p>HiDPI geçişi mantıksal masaüstü boyutunu korur, yalnızca arka belleği (backing store) değiştirir. Hangi birleşime denk geldiğin, sonucun ne kadar keskin olacağını belirler:</p>
+    <div class="table"><table>
+      <thead><tr><th>Mantıksal</th><th>Arka bellek</th><th>2560 × 1440 bir panelde</th><th>Etiket</th></tr></thead>
+      <tbody>
+        <tr><td>2560 × 1440</td><td>2560 × 1440</td><td>1:1</td><td>piksel piksel</td></tr>
+        <tr><td>2560 × 1440</td><td>5120 × 2880</td><td>tam 2× küçültme</td><td>temiz 2×</td></tr>
+        <tr><td>1920 × 1080</td><td>3840 × 2160</td><td>1,5× kesirli küçültme</td><td>ölçekli · yumuşak</td></tr>
+      </tbody>
+    </table></div>
+    <p>Üçüncü satır kazara kolayca seçilir ve “HiDPI bulanık görünüyor” şikâyetinin olağan nedenidir. Lithe her modu etiketler ve kesirli bir moddayken en keskin seçeneğe tek tıkla geçmeyi önerir. Etkin mod, monitörün bildirdiği bir mod değil de macOS’un kendi ürettiği bir modsa bunu da söyler.</p>
+
+    <h3 id="cable-signal"><a href="#cable-signal">Kablo sinyali göstergesi</a></h3>
+    <p>Bu satır bilerek salt okunurdur:</p>
+    <div class="code code--copy"><pre><code>Cable signal
+10-bit YCbCr 4:2:2 · 10-bit framebuffer</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p><code>YCbCr 4:2:2</code> yatay renk çözünürlüğünü yarıya indirir: yazı kenarları yumuşar, renk saçakları görünebilir. Lithe’nin geliştirildiği makinede bağlantı, aynı çözünürlük ve yenileme hızında, kapak açıkken 8-bit YCbCr 4:4:4, kapalıyken 10-bit YCbCr 4:2:2 çalışıyor. Lithe 4:2:2 gördüğünde uyarır.</p>
+    <p><strong>Bunu değiştirmenin desteklenen bir yolu yok.</strong> Bu, enine boyuna denendi:</p>
+    <ul>
+      <li>Hiçbir ekran modu kanal başına 8 bitten fazlasını bildirmiyor; demek ki kaldıraç mod değil.</li>
+      <li>HDR kapalı (EDR 1.0 bildiriyor); demek ki 10 bitlik framebuffer’ı dayatan HDR değil.</li>
+      <li>Yenileme hızını 165, 144 ya da 120 Hz’e düşürmek biçimi değiştirmiyor; demek ki mesele bağlantının bant genişliği değil.</li>
+      <li>SkyLight <code>SLSGetDisplayPixelEncodingOfLength</code> ve <code>SLSCopyDisplayModePixelEncoding</code> işlevlerini dışa açıyor: ikisi de yalnızca okuyor. Değeri ayarlayan bir işlev yok.</li>
+      <li>DDC/CI’da bağlantının piksel kodlaması için standart bir VCP kodu yok.</li>
+    </ul>
+    <p>Bu yüzden Lithe değeri denetliyormuş gibi yapmak yerine olduğu gibi bildirir. Gerçekten işe yarayanlar monitörün kendi menüsü (DisplayPort sürümü, giriş renk biçimi), başka bir kablo ya da başka bir giriş.</p>
+
+    <h3 id="built-in-off"><a href="#built-in-off">Dahili ekranı kapatmak</a></h3>
+    <p>Kapak açıkken dahili panel kapatılabilir; böylece tek ekran harici monitör olur. SkyLight’ın <code>SLSConfigureDisplayEnabled</code> işlevi <code>dlsym</code> ile çözülür ve uygulamayla sınırlı bir <code>CGBeginDisplayConfiguration</code> işleminin içinde, <a href="#architecture">bekçi</a> gözetiminde uygulanır. Burada çağrının kendisinden çok korkuluklar önemli:</p>
+    <ul>
+      <li>Yanan son ekran asla kapatılmaz. Lithe çağrıdan hemen önce pencere sunucusunun kendi listesine bakar.</li>
+      <li>Açık başka ekran kalmazsa, yeniden yapılandırma geri çağrısı dahili ekranı hemen geri açar.</li>
+      <li>Çıkışta ve <code>SIGTERM</code> / <code>SIGINT</code> geldiğinde ekran yeniden açılır.</li>
+      <li>Lithe ekranı kapatmadan önce bir durum dosyası yazar; bir çökmeden sonra sonraki açılış bu dosyayı okur ve ekranı geri açar.</li>
+    </ul>
+
+    <h3 id="beyond-the-panel"><a href="#beyond-the-panel">Panelin sınırlarını aşan parlaklık</a></h3>
+    <p>Harici yol, monitörün arka ışığıyla <code>IOAVService</code> üzerinden DDC/CI ile konuşur. Üç yolun hesabı da tek bir test edilmiş modelde durur: <code>BrightnessScale</code>.</p>
+    <p><strong>Sıfırın altı.</strong> Kaydırıcının sol üçte biri taralıdır. Arka ışık en düşüğe inince tutamaç o bölgeye girer ve görüntünün kendisi karartılır.</p>
+    <ul>
+      <li><strong>Bir sınırı var.</strong> Görüntü, seçtiğin en düşük görünürlüğün (%40, %30 ya da %20) altına hiç inmez; böylece kaydırıcıyı geri çekemeyeceğin kadar koyu bir siyaha düşemezsin.</li>
+      <li><strong>Kendiliğinden gelir, kendiliğinden gider.</strong> Karartma uykudan ve ekran değişikliklerinden sonra geri yüklenir. Lithe kapanır ya da çökerse ekran normale döner. Arka ışığı parlaklık tuşlarıyla yükseltirsen karartma da kalkar.</li>
+      <li><strong>İki yöntem.</strong> Varsayılan yöntem, her şeyin üstünde duran ve tıklamaları geçiren siyah bir karartma penceresidir: her ekranda çalışır, ekran görüntülerine ve ekran paylaşımına girmez, imleç de parlak kalır. Diğeri ekranın renk tablosunu ölçekler ve imleci de karartır, ama her panel buna uymaz.</li>
+    </ul>
+    <p><strong>%100’ün üstü.</strong> EDR payı olan bir ekranda kaydırıcı %150’ye uzanır; sıfırın altındaki bölgenin aynası gibi. macOS bu payı yalnızca ekranda HDR içerik varken açar, bu yüzden Lithe ona biraz HDR içerik verir: sol alt köşede genişletilmiş aralıkta tek bir piksel. Pay açık kaldıkça ekranın aktarım tablosu (<code>CGSetDisplayTransferByTable</code>) çarpanla ölçeklenir ve her tikte yeniden yazılır; artış bitince özgün tablo geri konur.</p>
+    <ul>
+      <li>Çarpan, ekranın o an bildirdiği payla sınırlıdır; pay 10 saniye içinde açılmazsa Lithe vazgeçer.</li>
+      <li>Pil %20’nin altındayken ya da Mac ısıl baskı bildirdiğinde %100’e iner.</li>
+      <li>Artış diske hiç yazılmaz ve <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> onu kaldırır.</li>
+    </ul>
+    <p>İlk denemede çarpma filtresiyle birleştirilen tam ekran bir Metal katmanı kullanıldı. 14 inç bir XDR panelde bütün ekranı beyaza boyadı: pencere sunucusu bir pencerenin katman filtresini altındaki pencerelerle harmanlamıyor.</p>
+
+    <h3 id="good-mic"><a href="#good-mic">İyi mikrofonu korumak</a></h3>
+    <p>Bluetooth kulaklık bağlanınca macOS girişi onun mikrofonuna alır; bu da kulaklığı headset profiline zorlar ve çalan sesi telefon kalitesine düşürür. Lithe yalnızca otomatik geçişi, yani cihaz geldikten sonraki 3 saniye içinde olanı geri alır. Lithe’de ya da Sistem Ayarları’nda kendin yaptığın seçim, o cihaz bağlı kaldığı sürece korunur. Tercih edilen bir mikrofon ayarlanmamışsa kilit hiçbir şey yapmaz. Karar mantığı test edilmiş bir modeldir: <code>MicLockPolicy</code>.</p>
+
+    <h3 id="smooth-scrolling"><a href="#smooth-scrolling">Akıcı kaydırma</a></h3>
+    <p>Varsayılan olarak kapalıdır. Kaydırma tekerleğini okumak bir olay dinleyicisi (event tap) demek, olay dinleyicisi de Erişilebilirlik izni demek.</p>
+    <p>Tekerleğin bir çentiğindeki tek sıçramanın yerine aynı mesafeyi sonraki karelere yayar ve ekranın kendi dikey eşitlemesine göre oynatır. Hissi doğru kılan dört ayrıntı var: bir çentiğin ne kadar yol alacağına bir alt sınır, tek bir sönüm yerine iki aşamalı bir filtre, hareketin kendi olayının imlecin altındaki sürece yeniden gönderilmesi ve kaydırma evrelerinin hiç kullanılmaması (bunlar uygulamaların üstüne ikinci bir eylemsizlik katmanı eklemesine yol açar).</p>
+    <p>Trackpad ve Magic Mouse olayları doğrudan geçer. Onlar zaten piksel piksel kaydırır; yeniden canlandırmak sürücünün kendi eylemsizliğiyle çatışırdı.</p>
+    <p>Aynı dinleyici, yumuşatmadan önce tekerleğin yönünü dikeyde ya da yatayda ters çevirir; böylece fare ve trackpad farklı yönlerde kaydırabilir. Fare tuşları kendi iş parçacığındaki ayrı bir oturum dinleyicisinde çalışır: geri çağrı yalnızca olayı okuyup eylemi kuyruğa alır, eşlenmiş bir tuşun basma, sürükleme ve bırakma olayları da tek bir birim olarak yutulur.</p>
+
+    <h3 id="dock-lock"><a href="#dock-lock">Dock kilidi</a></h3>
+    <p><em>Ana ekranda</em> modunda, diğer ekranların Dock kenarı boyunca uzanan 10 noktalık bir şeritteki imleç hareketleri atılır. Bir kenarın, başka bir ekranın devam ettiği kısımları (laptopun üstündeki monitörün alt kenarı gibi) geçit sayılır ve bunlara dokunulmaz. macOS’un ekranlara ayrı Spaces veren ayarını kapatmak artık sıçramayı durdurmuyor; bu özellik de bu yüzden var.</p>
+    <p>Yalnızca olay atan, oturum düzeyinde bir olay dinleyicisiyle çalışır. İlk denemede dinleyici HID düzeyine kondu ve imleci geri çağrının içinden geri ışınladı; ışınlama pencere sunucusunu, pencere sunucusu da dinleyiciyi bekledi ve bütün ekranlar dondu.</p>
+
+    <h3 id="lid-awake"><a href="#lid-awake">Kapak kapalıyken uyanık</a></h3>
+    <p>macOS, kapağı kapalı bir MacBook’u güce ve harici bir ekrana bağlı değilse uyutur. Lithe’nin uyanık tutma özelliği bunu pilde de aşabilir: <code>pmset -a disablesleep 1</code> komutu macOS’un kendi yönetici onayıyla girilir.</p>
+    <p>Aynı onay küçük bir root bekçisini de başlatır; böylece özelliği kapatmak için ikinci kez parola gerekmez. Bekçi şu durumlarda ayarı yeniden <code>disablesleep 0</code> yapar:</p>
+    <ul>
+      <li>Lithe bir bırakma dosyası bırakırsa (çıkışta, <code>SIGTERM</code> ya da <code>SIGINT</code> geldiğinde),</li>
+      <li>Lithe süreci ortadan kaybolursa (çökme, zorla çıkma) ya da</li>
+      <li>pil eşiğinin altına inerse (varsayılan %10); bu durumda bir bildirim de gelir.</li>
+    </ul>
+    <p>Bir çökme ya da yeniden başlatmadan sonra, sonraki açılış kendi durum kaydını ve <code>pmset -g</code> çıktısını okur, yalnızca Lithe’nin kendisinin açtığı ayarı geri alır. Etkin olduğu sürece menü çubuğu simgesinde bir rozet durur, ayarlar da kapalı bir çantadaki ısı konusunda uyarır. Kurallar ve bekçi betiği test edilmiş bir modeldir: <code>LidAwakePolicy</code>. Testler bekçiyi sahte bir <code>pmset</code> ile çalıştırır.</p>
+
+    <h3 id="blocked-sites"><a href="#blocked-sites">Engelli siteleri açmak</a></h3>
+    <p>Bazı ağlar siteleri TLS el sıkışmasındaki sunucu adını (SNI) okuyarak engeller. Lithe yerel bir HTTP vekil sunucusu çalıştırır ve yalnızca listelediğin alan adları için o ilk paketi farklı yazar: bayt parçaları, sunucu adının ortasından bir kesim, TLS kayıt parçalama ya da rastgele bir kesim. Sunucuya ulaşan baytlar aynıdır.</p>
+    <ul>
+      <li>Listelemediğin her şey dokunulmadan geçer; bu yüzden vekil sunucu açık kalabilir ve ödeme sayfaları etkilenmez.</li>
+      <li>Kurallar onu uygulamaya, ağa ya da günün saatine göre açar.</li>
+      <li>Kurallar DNS-over-HTTPS isteyebilir (sunucuya IP adresiyle gidilir); böylece engellenen bir adın yanıtı, o ad hakkında yalan söyleyen çözümleyiciden gelmez. İki sunucu da yanıt vermezse sistemin çözümleyicisi kullanılır.</li>
+      <li><strong>Test</strong> her adresi önce doğrudan, sonra Lithe üzerinden dener ve ne olduğunu tek cümleyle bildirir.</li>
+      <li>Motor Lithe’nin kendi Swift kodudur; paketlenmiş ikili dosya ya da alt süreç yok.</li>
+      <li>Sistem vekil ayarı Lithe kapanınca eski hâline döner.</li>
+    </ul>
+
+    <h3 id="upkeep-safety"><a href="#upkeep-safety">Bakımda güvenlik</a></h3>
+    <ul>
+      <li><strong>Hiçbir şey silinmez.</strong> Her şey Çöp Sepeti’ne gider (<code>FileManager.trashItem</code>), bu yüzden Finder’daki <em>Geri Koy</em> işi geri alır.</li>
+      <li><strong>Tek bir kapı</strong> (<code>Safety.swift</code>) neye dokunulabileceğine karar verir ve testleri onu sınar.</li>
+      <li><strong>Disk analizi</strong> <code>du</code> gibi sayar: ayrılmış bloklar, sabit bağlantılar bir kez, sembolik bağlantılar izlenmeden. 1,01 milyon dosyalık, 180 GB’lık bir ev klasörü yaklaşık 13 saniye sürer.</li>
+      <li><strong>Kaldırma</strong> artıkları ada göre değil, paket kimliğine göre bulur.</li>
+      <li><strong>Bilerek yok:</strong> <code>purge</code> ya da herhangi bir “RAM boşalt” düğmesi. macOS belleği zaten yönetir; zorla boşaltmak yalnızca bir sonraki erişimin diskten gelmesine yol açar.</li>
+    </ul>
+
+    <h3 id="diagnostics"><a href="#diagnostics">Tanılama</a></h3>
+    <div class="code code--copy"><pre><code>/Applications/Lithe.app/Contents/MacOS/Lithe --dump</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p>Bağlı her ekranı, etkin modunu, kablo sinyalini, DDC okumasını, parlaklığının hangi yoldan ayarlandığını ve IOKit bayraklarıyla birlikte tam mod listesini yazdırır. Etkin mod panelin doğal zamanlaması değilse bunu ayrıca belirtir.</p>
+    <div class="code code--copy"><pre><code>External display
+  displayID   3
+  uuid        A1B2C3D4-0000-0000-0000-000000000000
+  active mode 2560 × 1440 (5120 × 2880 px)       180 Hz   [HiDPI,skylight-only,unverified] id=193
+  native mode 2560 × 1440 (2560 × 1440 px)       180 Hz   [native] id=130
+  link        10-bit YCbCr 4:2:2
+  DDC         brightness 100% (100/100), contrast 75% (75/100)</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p>Uygulamanın içinde <strong>Sağlık</strong> sayfası aynı tabloyu gösterir; her sorunun yanında onu düzelten düğme durur.</p>
+
+    <h3 id="profiles"><a href="#profiles">Profiller</a></h3>
+    <p>Lithe’nin <code>~/Library/Application Support</code> altındaki klasöründe, DPI kurallarının yanında düz JSON olarak saklanır; okumak, yedeklemek ya da başka bir Mac’e taşımak kolaydır.</p>
+    <p>Profilin anahtarı <strong>ekran düzeni</strong>: bağlı panel UUID’lerinin sıralı kümesi. macOS da her ekran dizilimi için kendi ayarlarını aynı anahtarla tutar. Kapak açık ve kapalı durumların iki ayrı kayıt olması, birinin doğru ötekinin yanlış olabilmesi bu yüzdendir. Bir profil ses çıkışını, DPI modunu ve uyanık tutmayı da taşıyabilir.</p>
+    <p>Modlar geometriye göre saklanır, asla <code>IODisplayModeID</code> ile değil: pencere sunucusu bu kimlikleri bir yeniden yapılandırmadan sonra yeniden numaralar, saklanan kimlik de geçersiz kalır.</p>
+
+    <h3 id="architecture"><a href="#architecture">Mimari</a></h3>
+    <div class="code code--copy"><pre><code>App target
+  Core/        ScreenMode · ScreenInfo · CommandCatalog · Watchdog · Diagnostics · Shell
+  Services/    ModeService       CoreGraphics enumeration and application
+               SkyLightModes     the private mode list
+               VirtualDisplayService  HiDPI through a mirrored virtual display
+               BuiltInDisplayService  the built-in panel on and off
+               LinkInfo          cable signal and framebuffer readings
+               DisplayCenter     state, reconfiguration callback, auto-apply
+               BrightnessService one scale per display: system, DDC or dimming
+               SystemBrightness · Dimmer · XDRBoost · DDCService
+               AudioService · AppAudioMixer · MicLockService · HeadsetService
+               ScrollService · MouseButtonService · DockLockService · WindowService
+               CaffeineService · LidAwakeService · PresentationMode · PowerTimer
+               DiskService · NetworkTools · SystemTweaks · HealthService
+               ProfileStore · AppSettings · HotkeyService · LaunchAtLogin
+  Views/       the panel · the window · the command palette, one view per page
+  Bridging/    IOAVService and CGS declarations
+
+Packages/
+  UI           design language, strings, and the pure, tested models:
+               BrightnessScale · PanelLayout · MicLockPolicy · MouseRules
+               LidAwakePolicy · VirtualHiDPI · HeadsetMatching
+  Upkeep       disk scan, cleaning, uninstalling, repairs
+  Network      the DPI engine, as its own module
+    Core/      Supervisor · Engine · SystemProxyController
+    Proxy/     ProxyServer · ProxySession · UpstreamSocket · Fragmenter
+               TLSClientHello · DoHResolver
+    Watchers/  AppWatcher · NetworkWatcher · ScheduleWatcher
+    Facade     the only surface the app target may touch</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p>Üç yüzey var ve her şey bunlardan yalnızca birinde durur: günlük anahtarlar için panel, oturup yaptığın işler için pencere, her şeye adıyla ulaşmak için komut paleti.</p>
+    <p>İlginç biçimlerde yanılabilecek karar mantığı (parlaklık ölçeği, mikrofon kilidi, fare kuralları, kapak bekçisi, panel düzeni), sistem çağrılarından uzakta, UI paketinde saf modeller olarak durur; böylece donanım olmadan test edilebilir. Ağ motoru, tek bir cepheyle (facade) dışa açılan kendi modülüdür; böylece vekil sunucu, uygulamanın geri kalanı olmadan anlaşılabilir ve test edilebilir.</p>
+    <p>Pencere sunucusuna yapılan her çağrı <code>Watchdog</code> üzerinden geçer. <code>CGCompleteDisplayConfiguration</code> bir yeniden yapılandırma sırasında süresiz takılabilir; Lithe de tam o sırada işini yapıyordur ve menü çubuğu donmamalıdır.</p>
+    <p><strong>Gizli API notları</strong></p>
+    <ul>
+      <li><code>CGSConfigureDisplayMode</code> işlevinin ilk parametresi bir <code>CGDisplayConfigRef</code> değeridir; bu değer bir CGS bağlantı kimliğinden değil, <code>CGBeginDisplayConfiguration</code> çağrısından gelir. Bağlantı kimliği verirsen SkyLight onu yapılandırma nesnesi sanıp içeriğine erişmeye çalışır ve segfault ile çöker.</li>
+      <li><code>CGSGetDisplayModeDescriptionOfLength</code> 212 baytlık (<code>0xD4</code>) bir yapı bekler. Ofsetler: mod numarası <code>0x00</code>, bayraklar <code>0x04</code>, genişlik <code>0x08</code>, yükseklik <code>0x0C</code>, derinlik <code>0x10</code>, yenileme hızı <code>0xBE</code> (<code>uint16</code>), yoğunluk <code>0xD0</code> (<code>float</code>).</li>
+      <li>SkyLight yalnızca dyld paylaşımlı önbelleğinin içinde bulunur, bu yüzden <code>SLS*</code> sembollerine bağlanılamaz. <code>dlopen</code> ve <code>dlsym</code> ile çözülürler, bulunamazlarsa “kullanılamaz” durumuna düşerler.</li>
+      <li>Bir <code>ScrollView</code>, <code>MenuBarExtra</code> penceresinin içindeyken ideal yüksekliği sıfır çıkar ve içeriğini sessizce yutar.</li>
+    </ul>
+
+    <h3 id="development"><a href="#development">Geliştirme</a></h3>
+    <div class="code code--copy"><pre><code>./build.sh            # Release build → dist/
+./build.sh Debug
+
+./scripts/check-design.sh   # do the views keep to the design scale
+
+for p in Packages/*/; do (cd "$p" &amp;&amp; swift test); done</code></pre><button class="code__copy" type="button" aria-label="Kodu kopyala">Kopyala</button><span class="sr-only" role="status"></span></div>
+    <p>Paket testleri çevrimdışı çalışır; modelleri (parlaklık, mikrofon kilidi, fare, kapak uyanıklığı, panel düzeni), bakımın güvenlik kapılarını, vekil sunucuyu, paket parçalamayı ve DoH çözümlemesini kapsar.</p>
+    <ul>
+      <li>Xcode projesi <code>project.yml</code> dosyasından üretilir; sürüm numarası yalnızca orada durur (<code>MARKETING_VERSION</code>).</li>
+      <li>Metinler <code>tr.lproj</code> ve <code>en.lproj</code> içinde durur; her anahtar ikisinde de bulunmalı.</li>
+      <li>Görsel dil, UI paketinin tasarım dosyasındaki bir avuç kuraldan ibarettir: renk konuyu değil durumu anlatır, boşluk ve yazı tek bir ölçekten gelir, her seçim türünün tek bir denetimi vardır. <code>scripts/check-design.sh</code> ölçeğin dışına çıkan bir görünümü yakalar ve CI’da derlemeden önce çalışır.</li>
+      <li>CI her push’ta derler ve çevrimdışı testleri çalıştırır.</li>
+      <li>Yerel derlemeler ad hoc imzalanır ve macOS Erişilebilirlik iznini imzaya bağlar; bu yüzden her yeniden derlemede izin, yeniden verilene kadar kaybolur.</li>
+    </ul>
+
+    <h3 id="not-included"><a href="#not-included">Bilerek dışarıda kalanlar</a></h3>
+    <p>Ek ekran olarak sanal ekranlar (Lithe sanal ekranı yalnızca HiDPI elde etmek için kullanır), renk sıcaklığı, ICC profili değiştirme, çentik gizleme, parlaklık tuşlarını (F1/F2) yakalama (Lithe bunun yerine parlaklığa kendi kısayolunu verir), yalnızca root ile çalışan DPI teknikleri (sahte TTL, desync) ve “RAM boşalt” türünden sahte hızlandırmalar.</p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p class="foot__brand"><img src="../../assets/lithe-icon.svg" alt="" width="24" height="24"><span><i>lithe</i> (İng.) hafif, esnek, çevik.</span></p>
+    <nav class="foot__nav" aria-label="Alt menü">
+      <a class="link" href="./">Belgeler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe">GitHub</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/releases">Sürümler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe#license">MIT Lisansı</a>
+    </nav>
+    <p class="foot__copy">© 2026 Ali Akpoyraz</p>
+  </div>
+</footer>
+</body>
+</html>

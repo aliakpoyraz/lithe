@@ -1,0 +1,823 @@
+/* Language picker */
+"language" = "Language";
+"language.system" = "System";
+
+/* Header */
+"app.name" = "Lithe";
+"header.clamshell" = "Lid closed";
+"tab.display" = "Display";
+"tab.home" = "Lithe";
+"tab.audio" = "Sound";
+"tab.system" = "System";
+"tab.dpi" = "DPI";
+"header.displayCount.one" = "1 display";
+"header.displayCount.many" = "%d displays";
+"header.noDisplays" = "No displays found";
+"header.rescan" = "Rescan displays";
+"header.settings" = "Settings";
+"header.about" = "About";
+"footer.quit" = "Quit";
+"empty.displays" = "No connected display could be read.";
+
+/* Display card */
+"display.builtIn" = "Built-in Display";
+"display.unnamed" = "Display %u";
+"display.badge.main" = "main";
+"display.badge.mirrored" = "mirrored";
+"display.badge.derived" = "synthesized";
+"display.badge.derived.help" = "This timing does not come from the monitor's EDID — macOS synthesized it.";
+"display.currentUnknown" = "Could not read the active mode.";
+
+/* Resolution */
+"resolution" = "Resolution";
+"resolution.change" = "Change";
+"resolution.monitorMode" = "Monitor's own";
+"resolution.monitorMode.help" = "The best timing the monitor reports in its EDID: %@";
+"mode.suffix.soft" = " · soft";
+"mode.suffix.hiddenHiDPI" = " · hidden HiDPI";
+"mode.suffix.derived" = " · synthesized";
+"mode.suffix.neverShown" = " · hidden";
+
+/* HiDPI + refresh */
+"hidpi" = "HiDPI (Retina)";
+"hidpi.badge.hidden" = "hidden mode";
+"hidpi.badge.hidden.help" = "macOS does not list this mode; Lithe finds it in the window server's own list.";
+"hidpi.noCounterpart" = "This display has no opposite scale at %@.";
+"hidpi.turnOn" = "Turn on: %@ px drawing resolution, %@";
+"hidpi.turnOff" = "Turn off: %@ px drawing resolution, %@";
+"refresh" = "High refresh rate";
+"refresh.on" = "On: %d Hz";
+"refresh.off" = "Off: drops to 60 Hz";
+
+/* Pixel grid */
+"grid.exact" = "pixel for pixel";
+"grid.supersampled" = "clean %dx";
+"grid.fractional" = "scaled · soft";
+"grid.warning" = "Drawing resolution is %@ px, the panel is %d × %d px. It is being shrunk by a fractional %.2f×, which is why text looks soft.";
+"grid.switchTo" = "Switch to %@ HiDPI";
+
+/* Link */
+"link" = "Cable signal";
+"link.unknown" = "unknown";
+"link.help" = "Colour format on the cable and bits per channel in the framebuffer. Read-only: macOS provides no supported way to choose these.";
+"link.subsampled.help" = "%@ halves horizontal colour resolution. Text edges soften and can fringe. macOS negotiates this itself and offers no setting for it.";
+"link.framebuffer" = "%d-bit framebuffer";
+
+/* DDC */
+"ddc.probing" = "Querying DDC…";
+"ddc.noResponse" = "This display does not answer DDC/CI.";
+"ddc.brightness" = "Brightness";
+"ddc.contrast" = "Contrast";
+
+/* Confirm or revert */
+"revert.title" = "Does the picture look right?";
+"revert.body" = "%1$@ · %2$@\nReverting to the previous mode in %3$d seconds.";
+"revert.keep" = "Keep this mode";
+"revert.undo" = "Undo";
+
+/* Profiles */
+"profiles" = "Profiles";
+"profiles.none" = "No profile saved for this display layout.";
+"profiles.otherLayouts" = "%d for other layouts";
+"profiles.autoColumn" = "auto";
+"profiles.apply" = "Apply";
+"profiles.delete" = "Delete profile";
+"profiles.autoApply.help" = "Apply automatically when this layout is connected";
+"profiles.saveCurrent" = "Save current setup";
+"profiles.summary.brightness" = " · brightness";
+
+/* Save sheet */
+"save.title" = "Save profile";
+"save.name" = "Profile name";
+"save.autoApply" = "Apply automatically when this layout is connected";
+"save.includeBrightness" = "Save brightness too";
+"save.includeBrightness.help" = "Each display's brightness, any extra dimming and its contrast go into the scene.";
+"save.cancel" = "Cancel";
+"save.confirm" = "Save";
+"save.defaultName.clamshell" = "Lid closed";
+"save.defaultName.count" = "%d displays";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.autoApply" = "Apply profile when the layout changes";
+"settings.persist" = "Make changes permanent";
+"settings.persist.help" = "When off, a change lasts only for this login session. When on, it overwrites the window server's saved layout settings — that is how a bad remembered lid-closed setup gets fixed.";
+"settings.showLowRes" = "Show the non-HiDPI twin of each resolution";
+"settings.showHidden" = "Show hidden modes";
+"settings.showHidden.help" = "Hidden modes are timings macOS marks \"never show\". The display may go dark.";
+"settings.launchAtLogin" = "Launch at login";
+
+/* About */
+"about.title" = "About Lithe";
+"about.tagline" = "Displays, sound, upkeep and blocked sites, from the menu bar.";
+"about.version" = "Version %@ (%@)";
+"about.repository" = "Source code";
+"about.license" = "MIT License";
+"about.credits" = "Free and open source. Reaches display modes CoreGraphics does not list through undocumented SkyLight calls. The DPI engine runs inside the app; nothing else is installed.";
+"about.copyright" = "© 2026 Ali Akpoyraz";
+
+/* Status line */
+"status.applied" = "%1$@: %2$@";
+"status.applyFailed" = "%@: could not apply mode";
+"status.applying" = "Applying settings";
+
+/* Lithe home */
+"home.command.clear" = "Clear search";
+"home.noResults" = "There is no matching action yet.";
+"home.action.awake" = "Keep awake";
+"home.action.microphone" = "Microphone";
+"home.state.off" = "off";
+"home.state.muted" = "muted";
+"home.state.ready" = "ready";
+"home.command.dpi.detail" = "Sites, running mode and rules";
+"home.command.toggleAwake" = "Toggle keep awake";
+"home.command.toggleMic" = "Mute or unmute the microphone";
+"home.command.refresh.detail" = "Detect connected displays again";
+"home.feedback.awakeOn" = "The Mac will stay awake.";
+"home.feedback.awakeOff" = "Keep awake is off.";
+"home.feedback.micOff" = "Microphone muted.";
+"home.feedback.micOn" = "Microphone unmuted.";
+"home.feedback.refreshed" = "Displays rescanned.";
+
+/* Local tools */
+"status.kept" = "%1$@: kept %2$@";
+"status.reverted" = "%@: went back to the previous mode";
+"status.revertFailed" = "%@: could not restore the previous mode";
+"status.displayGone" = "%@: display is no longer connected";
+"status.profileSaved" = "Profile saved: %@";
+"status.profileApplied" = "Profile applied: %@";
+"status.profileFailed" = "Could not apply profile: %@";
+"status.profileMissingModes" = "%1$@: no matching mode for %2$@";
+
+/* Smooth scrolling */
+"scroll.enable" = "Smooth mouse scrolling";
+"scroll.enable.help" = "A mouse wheel scrolls in whole lines, one jump per detent. Lithe replays each detent as pixel-by-pixel movement, the way a trackpad already scrolls. Trackpads and the Magic Mouse are left untouched.";
+"scroll.permission.title" = "Accessibility permission needed";
+"scroll.permission.body" = "macOS only lets an approved app read the scroll wheel. Grant Lithe access, then reopen this panel. Approval is tied to the app's signature, so a self-built Lithe has to be approved again after every rebuild.";
+"scroll.permission.grant" = "Ask for permission";
+"scroll.permission.open" = "Open System Settings";
+
+/* Sound */
+"audio" = "Sound";
+"audio.output" = "Output";
+"audio.input" = "Input";
+"audio.none.short" = "none";
+"audio.none" = "No output device found.";
+"audio.memory.help" = "Each device keeps its own level: switch back to headphones and they come back at the volume you left them. A greyed-out input slider means that microphone reports its level but will not take a new one.";
+
+/* Stay awake */
+"on" = "on";
+"caffeine" = "Keep awake";
+"caffeine.now" = "Keep awake now";
+"caffeine.help" = "Holds off idle sleep, the way the caffeinate command does. The screen and the screen saver run on their own timers — tick the box below for those. Released when Lithe quits.";
+"caffeine.indefinite" = "Until off";
+"caffeine.minutes" = "%d min";
+"caffeine.remaining" = "%d min left";
+"caffeine.untilOff" = "until turned off";
+"caffeine.display" = "Keep the screen on and the screen saver away";
+
+/* Scene extras */
+"dpi.mode.auto" = "automatic";
+"dpi.mode.on" = "always on";
+"dpi.mode.off" = "off";
+"save.includeAudio" = "Also save the sound output (%@)";
+"save.includeDPI" = "Also save the DPI mode (%@)";
+"save.includeCaffeine" = "Also save the stay-awake switch";
+"profiles.summary.caffeine" = " · awake";
+
+/* Microphone */
+"audio.mute" = "Microphone muted";
+"audio.mute.help" = "A real system-wide mute: the device's own mute where it has one, its level driven to zero where it does not. Works whatever meeting app is in front.";
+"mixer.title" = "Volume Mixer";
+"mixer.subtitle" = "Control every app that is playing sound";
+"mixer.open" = "Open volume mixer";
+"mixer.empty.title" = "No apps are playing audio";
+"mixer.empty.detail" = "Start audio in an app and it will appear here.";
+"mixer.reset" = "Reset all";
+"mixer.refresh" = "Refresh the list";
+"mixer.mute" = "Mute";
+"mixer.unmute" = "Unmute";
+"mixer.unsupported" = "The volume mixer requires macOS 14.2 or later.";
+"mixer.error" = "Audio routing could not start for %@. Check the System Audio Recording permission.";
+"mixer.error.detail" = "Audio routing could not start (%@).";
+
+/* Keep awake rule */
+"caffeine.rule" = "Also stay awake while these are running";
+"caffeine.rule.add" = "Add an app…";
+"caffeine.rule.help" = "Sleep is held off while any of them is open and released the moment the last one quits.";
+"caffeine.byRule" = "held by a rule";
+
+/* Presentation */
+"presentation" = "Presentation";
+"presentation.on" = "Presentation mode";
+"presentation.blackout" = "Black out the other screens";
+"presentation.help" = "Hides the Dock and the desktop icons and keeps the Mac awake. Everything is put back when you turn it off or quit.";
+
+/* Timer */
+"timer" = "Timer";
+"timer.sleep" = "Sleep";
+"timer.displayOff" = "Screen off";
+"timer.shutdown" = "Shut down";
+"timer.minutes" = "In %d minutes";
+"timer.remaining" = "%1$d min → %2$@";
+"timer.arm" = "Start";
+"timer.cancel" = "Cancel";
+
+/* Windows */
+"windows" = "Window placement";
+"windows.left" = "Left half";
+"windows.right" = "Right half";
+"windows.top" = "Top half";
+"windows.bottom" = "Bottom half";
+"windows.center" = "Centre";
+"windows.full" = "Fill the screen";
+"windows.help" = "Moves the frontmost window. Uses the same accessibility permission smooth scrolling asks for.";
+
+/* DNS */
+"dns" = "DNS";
+"dns.automatic" = "Automatic";
+"dns.fromRouter" = "from the router";
+"dns.help" = "Applied to every connected service, so it follows you from Wi-Fi to cable. Automatic hands the choice back to the router.";
+
+/* Disks */
+"disks" = "External disks";
+"disks.none" = "No external disk mounted.";
+"disks.ejectAll" = "Eject all";
+"disks.ejected" = "Ejected.";
+"disks.busy" = "Still in use: %@";
+
+/* defaults flags */
+"tweaks" = "Hidden switches";
+"tweaks.hiddenFiles" = "Show hidden files in Finder";
+"tweaks.extensions" = "Show all filename extensions";
+"tweaks.screenshotShadow" = "Keep the shadow on window screenshots";
+"tweaks.instantDock" = "Dock appears instantly";
+"tweaks.dockLock" = "Dock position";
+"tweaks.dockLock.help" = "Main display: the Dock stays off other displays. On edge touch: touch the Dock edge of any display to bring the Dock there, no push needed. Lithe never moves the pointer. Needs accessibility permission.";
+"tweaks.screenshotFormat" = "Screenshot format";
+"tweaks.screenshotFolder" = "Screenshot folder";
+"tweaks.help" = "These are the same settings as the defaults commands people keep in a notes file. Finder and the Dock restart when one changes, which takes a second.";
+
+/* Shortcuts */
+"hotkeys" = "Keyboard shortcuts";
+"hotkey.commandPalette" = "Command box";
+"hotkey.muteInput" = "Mute microphone";
+"hotkey.tileLeft" = "Window: left half";
+"hotkey.tileRight" = "Window: right half";
+"hotkey.tileTop" = "Window: top half";
+"hotkey.tileBottom" = "Window: bottom half";
+"hotkey.tileCenter" = "Window: centre";
+"hotkey.tileFull" = "Window: fill screen";
+"hotkey.help" = "Click a key box and press the new combination. Esc cancels, ✕ switches the shortcut off, the arrow restores the default.";
+"hotkey.recording" = "Press…";
+"hotkey.record.help" = "Record a new shortcut";
+"hotkey.disable" = "Switch this shortcut off";
+"hotkey.reset" = "Restore the default";
+"hotkey.problem.taken" = "Another application already owns this combination.";
+"hotkey.problem.duplicate" = "Same combination as “%@”.";
+
+/* Command box */
+"palette.placeholder" = "What should Lithe do?";
+"home.command.output" = "Sound output: %@";
+"home.feedback.output" = "Sound output is now %@.";
+"home.command.dpiMode" = "DPI: %@";
+"home.feedback.dpiMode" = "DPI set to %@.";
+"home.command.scene" = "Scene: %@";
+"home.command.scene.detail" = "Applies a saved display arrangement.";
+"home.feedback.sceneApplied" = "“%@” applied.";
+"home.feedback.sceneFailed" = "“%@” could not be applied.";
+"home.feedback.presentationOn" = "Presentation mode on.";
+"home.feedback.presentationOff" = "Presentation mode off.";
+"home.feedback.windowPlaced" = "Window placed.";
+"home.feedback.windowFailed" = "Could not place the window — accessibility permission is required.";
+
+/* System health */
+"health.title" = "System health";
+"health.subtitle" = "Which feature is not working, and why, on one page.";
+"health.open.settings" = "Open Settings";
+"health.accessibility" = "Accessibility permission";
+"health.accessibility.ok" = "Granted — window placement and smooth scrolling work.";
+"health.accessibility.missing" = "Missing. Window shortcuts and smooth scrolling silently do nothing.";
+"health.audioCapture" = "Audio capture permission";
+"health.audioCapture.ok" = "Granted — the per-app mixer works.";
+"health.audioCapture.denied" = "macOS refused audio capture (status %@). The mixer stays silent.";
+"health.audioCapture.unknown" = "Nothing is playing, so the permission could not be tested.";
+"health.hotkeys" = "Keyboard shortcuts";
+"health.hotkeys.ok" = "%d shortcuts registered, no conflicts.";
+"health.ddc" = "DDC (monitor brightness)";
+"health.ddc.unsupported" = "No DDC interface on this machine.";
+"health.ddc.noExternal" = "No external monitor connected.";
+"health.ddc.ok" = "Available on %d external monitors.";
+"health.dpi" = "DPI engine";
+"health.dpi.running" = "Running.";
+"health.dpi.idle" = "Ready, mode: %@.";
+"health.scroll" = "Smooth scrolling";
+"health.scroll.running" = "On and running.";
+"health.scroll.blocked" = "On, but the event tap cannot be installed without accessibility permission.";
+"health.scroll.off" = "Off.";
+"health.install" = "Install location";
+"health.install.elsewhere" = "%@ — running from outside /Applications. An ad-hoc signature loses permissions on every rebuild.";
+
+/* Mixer */
+"mixer.device.system" = "System output";
+
+/* v2 interface */
+"scroll" = "Smooth scrolling";
+"home.feedback.scrollOn" = "Smooth scrolling on.";
+"home.feedback.scrollOff" = "Smooth scrolling off.";
+"home.more" = "+%d more";
+"profiles.none.short" = "none saved";
+"profiles.count" = "%d scenes";
+"a11y.expand" = "Expand";
+"a11y.collapse" = "Collapse";
+
+/* Live monitoring */
+"monitor" = "Monitor";
+"monitor.summary" = "CPU %%%d · Memory %%%d";
+"monitor.summary.idle" = "CPU, memory and processes";
+"monitor.cpu" = "CPU";
+"monitor.memory" = "Memory";
+"monitor.gpu" = "GPU";
+"monitor.disk" = "Disk";
+"monitor.disk.free" = "%@ free";
+"monitor.perSecond" = "s";
+"monitor.measuring" = "Measuring…";
+"monitor.pressure.warning" = "Memory pressure is elevated.";
+"monitor.pressure.critical" = "Memory pressure is critical. Close something.";
+
+/* Upkeep */
+"upkeep.title" = "Upkeep";
+"upkeep.subtitle" = "What is taking up space, and what can go.";
+"upkeep.open" = "Disk analysis…";
+"upkeep.disk.scan" = "Scan home folder";
+"upkeep.disk.scanning" = "Scanning…";
+"upkeep.disk.hint" = "Start a scan: your home folder is measured directory by directory, largest first. The system volume is left alone.";
+"upkeep.disk.progress" = "%d files · %@";
+"upkeep.disk.total" = "%@ total · %d files";
+"upkeep.reveal" = "Show in Finder";
+"upkeep.trash.action" = "Move to Trash";
+"upkeep.trash.confirm" = "Move “%@” to the Trash?";
+"upkeep.trash.explain" = "Nothing is deleted — it goes to the Trash, and you can put it back from Finder.";
+"cancel" = "Cancel";
+
+/* Upkeep — tabs */
+"upkeep.tab.disk" = "Disk";
+"upkeep.tab.clean" = "Clean";
+"upkeep.tab.uninstall" = "Uninstall";
+
+/* Clean */
+"upkeep.clean.scan" = "Scan for cleanable files";
+"upkeep.clean.scanning" = "Scanning…";
+"upkeep.clean.hint" = "Start a scan: caches, logs, build output and installers are found. Only things the machine rebuilds on its own arrive pre-ticked.";
+"upkeep.clean.selected" = "%d selected · %@";
+"upkeep.clean.action" = "Clean selected";
+"upkeep.clean.confirm" = "Move %d items (%@) to the Trash?";
+"upkeep.clean.explain.trash" = "Your selection includes the Trash: its contents are deleted PERMANENTLY, everything else is moved to the Trash.";
+"upkeep.cat.caches" = "Caches";
+"upkeep.cat.logs" = "Logs";
+"upkeep.cat.savedState" = "Saved window state";
+"upkeep.cat.crashReports" = "Crash reports";
+"upkeep.cat.derivedData" = "Xcode derived data";
+"upkeep.cat.deviceSupport" = "iOS device support";
+"upkeep.cat.simulator" = "Simulator caches";
+"upkeep.cat.installers" = "Installers";
+"upkeep.cat.projectArtifacts" = "Project build output";
+"upkeep.cat.trash" = "Trash";
+
+/* Uninstall */
+"upkeep.uninstall.search" = "Search apps";
+"upkeep.uninstall.hint" = "Pick an app on the left.\nEverything it leaves behind is listed, and nothing moves until you confirm.";
+"upkeep.uninstall.running" = "Running";
+"upkeep.uninstall.selected" = "%d selected · %@";
+"upkeep.uninstall.action" = "Uninstall";
+"upkeep.uninstall.confirm" = "Uninstall %@?";
+"upkeep.uninstall.explain" = "%d items (%@) go to the Trash. Nothing is deleted; you can put it back from Finder.";
+"upkeep.kind.bundle" = "Application";
+"upkeep.kind.support" = "App data";
+"upkeep.kind.caches" = "Caches";
+"upkeep.kind.preferences" = "Preferences";
+"upkeep.kind.container" = "Container";
+"upkeep.kind.savedState" = "Window state";
+"upkeep.kind.logs" = "Logs";
+"upkeep.kind.launchAgent" = "Launch item";
+"upkeep.kind.webData" = "Web data";
+"upkeep.kind.scripts" = "Scripts";
+
+/* Upkeep — panel */
+"upkeep.summary" = "Disk, cleaning, uninstalling, repairs";
+"upkeep.inWindow" = "Open in window";
+"upkeep.more" = "+%d more";
+
+/* Repairs */
+"repair.run" = "Run";
+"repair.admin" = "admin";
+"repair.flushDNS" = "Flush the DNS cache";
+"repair.flushDNS.detail" = "When a domain has moved to a new server, the Mac keeps answering with the old one. Clears the cache and reloads the resolver.";
+"repair.rebuildLaunchServices" = "Repair the Open With list";
+"repair.rebuildLaunchServices.detail" = "For apps you removed that still appear in the menu, or files showing the wrong icon: the app registration database is rebuilt.";
+"repair.resetQuickLook" = "Reset Quick Look";
+"repair.resetQuickLook.detail" = "When the space-bar preview keeps showing an older version of a file.";
+"repair.restartFinderDock" = "Restart Finder and Dock";
+"repair.restartFinderDock.detail" = "For stuck windows and icons that will not refresh. The desktop blanks for a second.";
+"repair.reindexSpotlight" = "Rebuild the Spotlight index";
+"repair.reindexSpotlight.detail" = "When search returns nothing. EXPENSIVE: reindexing takes hours and the Mac is slower throughout.";
+
+/* The Lithe window */
+"window.open" = "Lithe window";
+"window.group.mac" = "Mac";
+"window.group.care" = "Care";
+"window.group.lithe" = "Lithe";
+"window.section.displays" = "Displays";
+"window.section.audio" = "Sound";
+"window.section.system" = "System";
+"window.section.upkeep" = "Upkeep";
+"window.section.dpi" = "DPI";
+"window.section.health" = "Health";
+"window.section.settings" = "Settings";
+"window.section.about" = "About";
+"window.subtitle.displays" = "Connected displays, resolution and scenes.";
+"window.subtitle.audio" = "Output and input device, levels, per-app sound.";
+"window.subtitle.system" = "Settings you touch rarely: stay awake, presentation, timer, windows, DNS.";
+"window.subtitle.upkeep" = "Disk analysis, cleaning, uninstalling and repairs.";
+"window.subtitle.dpi" = "Blocked sites, rules and logs.";
+"window.subtitle.health" = "Why is a feature not working?";
+"window.subtitle.settings" = "Language, display preferences, shortcuts and about.";
+"window.subtitle.about" = "Version, source code and licence.";
+"upkeep.tab.repair" = "Repairs";
+"upkeep.state" = "Disk, cleaning, uninstall";
+"palette.title" = "Command palette";
+"about.engine" = "DPI engine";
+"about.engine.value" = "Lithe's own proxy";
+"about.engine.listening" = "Listening on %@";
+"about.files" = "Files";
+"about.files.config" = "Settings folder";
+"about.files.log" = "Log folder";
+
+/* The DPI section */
+"dpi.config.alternative-1" = "Alternative 1";
+"dpi.config.alternative-2" = "Alternative 2";
+"dpi.config.custom" = "Custom";
+"dpi.config.last-resort" = "Last resort.";
+"dpi.config.set-values-manually" = "You set the values manually.";
+"dpi.config.standard-recommended" = "Standard (recommended)";
+"dpi.config.try-this-if-standard" = "Try this if standard fails.";
+"dpi.config.works-most-blocks" = "Works for most blocks.";
+"dpi.engine.app-did-not-quit" = "The app did not quit. Close it manually and try again.";
+"dpi.engine.app-not-found" = "App not found.";
+"dpi.engine.could-not-open-app" = "Could not open the app: %@";
+"dpi.engine.lithe-could-not-start" = "Lithe could not start, the app was not relaunched.";
+"dpi.log.open-log-folder" = "Open log folder";
+"dpi.panel.add" = "Add";
+"dpi.panel.always-on" = "Always on";
+"dpi.panel.automatic" = "Automatic";
+"dpi.panel.blocked-site-com" = "blocked-site.com";
+"dpi.panel.choose-another-app" = "Choose another app…";
+"dpi.panel.could-not-start" = "Could not start.";
+"dpi.panel.dpi-settings" = "DPI settings…";
+"dpi.panel.if-app-cannot-update" = "If an app cannot update";
+"dpi.panel.my-sites" = "My sites";
+"dpi.panel.nothing-needs-right-now" = "Nothing needs it right now.";
+"dpi.panel.off" = "Off";
+"dpi.panel.on" = "On";
+"dpi.panel.relaunch-with-lithe" = "Relaunch with Lithe";
+"dpi.panel.relay-open" = "%@ now forwards directly, so terminals started while DPI was on keep working.";
+"dpi.panel.running" = "Running.";
+"dpi.panel.running-because" = "Rule in effect: %@";
+"dpi.panel.sites" = "Sites";
+"dpi.panel.some-apps-read-network" = "Some apps read network settings only at launch. This restarts the app inside Lithe's environment.";
+"dpi.panel.turn-off-now" = "Turn off now";
+"dpi.panel.turned-off-manually" = "Turned off manually.";
+"dpi.panel.turned-on-manually" = "Turned on manually.";
+"dpi.settings.advanced" = "Advanced";
+"dpi.settings.apply" = "Apply";
+"dpi.settings.compatibility" = "Compatibility";
+"dpi.settings.connected-via" = "Connected via: %@";
+"dpi.settings.default-18080-common-ports" = "Default is 18080. Common ports like 8080 clash with other programs.";
+"dpi.settings.extra-support-some-apps" = "Extra support for some apps";
+"dpi.settings.few-apps-like-discord" = "A few apps, like the Discord updater, ignore the system network settings. This option tells them separately. Leave it off unless you have trouble.";
+"dpi.settings.restart-terminals" = "Terminals started while this is on keep the proxy address until they close. Restart them after you quit Lithe.";
+"dpi.settings.general" = "General";
+"dpi.settings.log" = "Log";
+"dpi.settings.no-active-network-found" = "No active network found.";
+"dpi.settings.port" = "Port";
+"dpi.settings.settings-follow-when-switch" = "Settings follow you when you switch from Wi-Fi to cable.";
+"dpi.settings.show-advanced-settings" = "Show advanced settings";
+"dpi.settings.sites" = "Sites";
+"dpi.settings.status" = "Status";
+"dpi.settings.switch-port-automatically-if" = "Switch port automatically if busy";
+"dpi.settings.test" = "Test";
+"dpi.settings.when" = "When";
+"dpi.sites.add" = "Add";
+"dpi.sites.addresses" = "%@ addresses";
+"dpi.sites.addresses.header" = "Addresses";
+"dpi.sites.apply" = "Apply";
+"dpi.sites.blocked-site-com" = "blocked-site.com";
+"dpi.sites.chunk-size" = "Chunk size: %@";
+"dpi.sites.fragmentation" = "Fragmentation";
+"dpi.sites.how-unblock" = "How to unblock";
+"dpi.sites.if-site-still-will" = "If the site still will not open, work through the other methods, then check from the Test section.";
+"dpi.sites.list-name" = "List name";
+"dpi.sites.method" = "Method";
+"dpi.sites.name-resolution" = "Name resolution";
+"dpi.sites.new-list" = "New list";
+"dpi.sites.no-addresses-yet-type" = "No addresses yet. Type the site that will not open; its subdomains are covered too.";
+"dpi.sites.select-list" = "Select a list";
+"dpi.sites.use-this-list" = "Use this list";
+"dpi.test.already-works-lithe-not" = "Already works, Lithe not needed.";
+"dpi.test.blocked-but-lithe-opens" = "Blocked, but Lithe opens it.";
+"dpi.test.blocked-turn-lithe-on" = "Blocked (%@). Turn Lithe on and test again.";
+"dpi.test.each-address-tried-normally" = "Each address is tried normally first, then through Lithe.";
+"dpi.test.lithe-off-only-normal" = "Lithe is off, only the normal connection will be tested.";
+"dpi.test.no-test-yet" = "No test yet";
+"dpi.test.still-blocked-with-lithe" = "Still blocked with Lithe (%@). Try another method from the Sites section.";
+"dpi.test.test-sites" = "Test sites";
+"dpi.test.testing" = "Testing…";
+"dpi.test.waiting" = "Waiting…";
+"dpi.test.works-either-way" = "Works either way.";
+"dpi.when.add-current-network" = "Add current network (%@)";
+"dpi.when.app-s" = "%@ app(s)";
+"dpi.when.cannot-read-wi-fi" = "Cannot read the Wi-Fi name. macOS requires location permission for it; otherwise pick a connection type below.";
+"dpi.when.choose-app" = "Choose app…";
+"dpi.when.connection-type" = "Connection type";
+"dpi.when.days" = "Days";
+"dpi.when.during-certain-hours" = "During certain hours";
+"dpi.when.end" = "End: %@";
+"dpi.when.hours" = "Hours";
+"dpi.when.if-end-earlier-than" = "If the end is earlier than the start, the range crosses midnight.";
+"dpi.when.if-pick-no-days" = "If you pick no days, it applies every day.";
+"dpi.when.name" = "Name";
+"dpi.when.network-s" = "%@ network(s)";
+"dpi.when.new-rule" = "New rule";
+"dpi.when.no-app-chosen" = "No app chosen";
+"dpi.when.no-network-chosen" = "No network chosen";
+"dpi.when.on-certain-network" = "On a certain network";
+"dpi.when.select-rule" = "Select a rule";
+"dpi.when.start" = "Start: %@";
+"dpi.when.turns-on-moment-app" = "Turns on the moment the app opens and off when it closes.";
+"dpi.when.use-plus-button-on" = "Use the plus button on the left to add one.";
+"dpi.when.use-this-rule" = "Use this rule";
+"dpi.when.while-app-open" = "While an app is open";
+"dpi.when.while-open" = "While %@ is open";
+"dpi.when.while-these-apps-open" = "While these apps are open";
+"dpi.when.wi-fi-network" = "Wi-Fi network";
+"dpi.when.day.1" = "Sun";
+"dpi.when.day.2" = "Mon";
+"dpi.when.day.3" = "Tue";
+"dpi.when.day.4" = "Wed";
+"dpi.when.day.5" = "Thu";
+"dpi.when.day.6" = "Fri";
+"dpi.when.day.7" = "Sat";
+"dpi" = "DPI";
+"dpi.page.sites" = "Sites";
+"dpi.page.when" = "When";
+"dpi.page.test" = "Test";
+"dpi.page.log" = "Log";
+"dpi.page.general" = "General";
+
+"home.action.dockLock" = "Dock lock";
+"home.state.needsPermission" = "Needs permission";
+"dock.mode.off" = "Off";
+"dock.mode.main" = "Main display";
+"home.feedback.dockMode" = "Dock: %@";
+"dock.mode.touch" = "On edge touch";
+
+/* 1.2: panel, pencere ve parlaklık */
+"quick.mic" = "Mic";
+"quick.awake" = "Awake";
+"quick.presentation" = "Present";
+"quick.scroll" = "Scroll";
+"quick.dock" = "Dock";
+"quick.dpi" = "DPI";
+"display.builtIn.short" = "Built-in";
+"panel.search" = "Search";
+"panel.warnings" = "%d to fix";
+"panel.allSettings" = "All settings";
+"panel.back" = "Back";
+"brightness.extra" = "Extra dimming %d%%";
+"brightness.lift" = "Lift dimming";
+"brightness.softwareOnly" = "This display's backlight cannot be set; the picture is darkened instead.";
+"brightness.section" = "Extra dimming";
+"brightness.belowZero" = "Let brightness go below zero";
+"brightness.floor" = "Lowest visibility";
+"brightness.method" = "Method";
+"brightness.method.gamma" = "Colour table";
+"brightness.method.overlay" = "Dimming window";
+"brightness.reset" = "Lift dimming now";
+"brightness.reset.done" = "Dimming lifted";
+"brightness.help" = "Once the backlight is at its lowest the slider enters the hatched zone and the picture itself is darkened. The screen never goes below the lowest visibility. The dimming window works on every display and stays out of screenshots; the pointer stays bright. The colour table dims the pointer too but does not take effect everywhere: on the MacBook's own display it changes nothing you can see.";
+"hotkey.brightnessDown" = "Brightness: down (display under the pointer)";
+"hotkey.brightnessUp" = "Brightness: up (display under the pointer)";
+"hotkey.resetDimming" = "Brightness: lift dimming";
+"window.group.tools" = "Tools";
+"window.section.desktop" = "Desktop";
+"window.section.power" = "Power";
+"window.section.network" = "Network";
+"window.subtitle.desktop" = "Window placement, the Dock, scrolling and Finder switches.";
+"window.subtitle.power" = "Stay awake, presentation mode and the timer.";
+"window.subtitle.network" = "DNS, blocked sites and rules.";
+"health.section.attention" = "Needs attention";
+"health.section.fine" = "All good";
+"audio.device" = "Device";
+"caffeine.span" = "Duration";
+"timer.ending" = "When time is up";
+
+/* Mic lock & Bluetooth */
+"micLock.title" = "Microphone lock";
+"micLock.toggle" = "Keep the microphone";
+"micLock.toggle.detail" = "When Bluetooth headphones connect, macOS moves the input to their microphone and the sound drops to phone quality. Lithe undoes that switch.";
+"micLock.preferred" = "Preferred microphone";
+"micLock.preferred.builtIn" = "Built-in microphone";
+"micLock.preferred.builtInMissing" = "Built-in microphone (this Mac has none)";
+"micLock.preferred.missing" = "Your microphone (not connected)";
+"micLock.state.guarding" = "Holding the input on: %@";
+"micLock.state.chosen" = "Keeping the microphone you picked: %@. Once it disconnects, the preferred microphone takes over again.";
+"micLock.state.waiting" = "The preferred microphone is not connected; the lock is doing nothing for now.";
+"micLock.state.noBuiltIn" = "This Mac has no built-in microphone. Pick another one from the list.";
+"micLock.lastRevert" = "Last undone (%1$@): %2$@ → %3$@";
+"micLock.switchNow" = "Switch now";
+"micLock.help" = "Only the switch the system makes in the first few seconds after a device connects is undone. When you pick a microphone yourself (here, in the panel or in System Settings), that choice stands: the lock keeps it while the device stays connected and returns to the preferred microphone once it goes.";
+"micLock.badge" = "Microphone locked";
+"micLock.command.on" = "Keep the microphone";
+"micLock.command.off" = "Stop keeping the microphone";
+"micLock.feedback.on" = "Microphone lock on.";
+"micLock.feedback.off" = "Microphone lock off.";
+"headsets.title" = "Headphones";
+"headsets.panel.permission" = "Connect your headphones from here";
+"headsets.permission.request" = "Allow";
+"headsets.permission.needed" = "Seeing your paired headphones needs the Bluetooth permission.";
+"headsets.permission.denied" = "Bluetooth access is off. Turn Lithe on under Privacy & Security > Bluetooth.";
+"headsets.permission.open" = "Open System Settings";
+"headsets.empty" = "No Bluetooth headphones or speakers are paired. Pair them first in System Settings > Bluetooth.";
+"headsets.help" = "The ones switched on show in the panel. Click one there to connect it and send the sound to it; click it again while connected to disconnect. The shortcut connects or disconnects the headphones you used last.";
+"headsets.disconnect" = "Disconnect";
+"headsets.connect.help" = "Connect and play sound here";
+"headsets.state.connecting" = "Connecting…";
+"headsets.state.disconnecting" = "Disconnecting…";
+"headsets.state.failed" = "Could not connect";
+"headsets.state.connected" = "Connected";
+"headsets.state.disconnected" = "Not connected";
+"headsets.state.battery" = "Connected · %d%%";
+"headsets.command.connect" = "Connect headphones: %@";
+"headsets.command.disconnect" = "Disconnect headphones: %@";
+"headsets.command.detail" = "Bluetooth";
+"headsets.feedback.connecting" = "Connecting: %@";
+"headsets.feedback.disconnecting" = "Disconnecting: %@";
+"headsets.feedback.none" = "No headphones to connect.";
+"hotkey.toggleHeadset" = "Connect / disconnect last headphones";
+/* Virtual HiDPI display */
+"vhidpi.title" = "Virtual HiDPI";
+"vhidpi.badge.experimental" = "experimental";
+"vhidpi.badge.notNeeded" = "not needed";
+"vhidpi.target" = "Looks like";
+"vhidpi.help" = "Gives this display the HiDPI macOS does not offer on it: the desktop is drawn on a virtual display at twice the resolution, and this display mirrors it. If you do not confirm within 15 seconds, everything goes back. Once confirmed, it is set up again at every launch in this display arrangement; hold Shift while Lithe opens to skip that once.";
+"vhidpi.notNeeded.help" = "These sizes are already in this display's own mode list as HiDPI; pick one from the resolution menu.";
+"vhidpi.virtualNote" = "A virtual display made by Lithe. Mirrored by: %@. To turn it off, use the Virtual HiDPI switch on that display.";
+"vhidpi.error.mirrored" = "This display is mirroring another one; turn mirroring off first.";
+"vhidpi.error.create" = "Could not create the virtual display.";
+"vhidpi.error.mode" = "The virtual display did not offer the requested HiDPI mode.";
+"vhidpi.error.mirror" = "Could not set up mirroring; the display was left as it was.";
+/* Built-in display & XDR */
+"builtin.section" = "Built-in display";
+"builtin.off" = "Turn off the MacBook display";
+"builtin.help" = "Work on the external display alone with the lid open. The MacBook display comes back by itself when the external display is unplugged or Lithe quits.";
+"builtin.detail.off" = "Comes back when the external display is unplugged";
+"builtin.needsExternal" = "Connect an external display to turn this one off.";
+"builtin.mirrored" = "Can't be turned off while it is mirrored.";
+"builtin.unavailable" = "This version of macOS doesn't allow turning the display off.";
+"builtin.failed" = "The window server didn't apply the change.";
+"xdr.section" = "Above 100 (XDR)";
+"xdr.allow" = "Let brightness go above 100";
+"xdr.help" = "On displays with HDR (the MacBook Pro's XDR display, Pro Display XDR, monitors with HDR on) the slider reaches 150; the hatched stretch above 100 lifts the picture into the brightness the display keeps for HDR. It drops back to 100 by itself when the battery falls under 20% or the Mac runs hot, and the picture is back to normal when Lithe quits. Staying in this stretch for long warms the display and the Mac and drains the battery faster.";
+"xdr.extra" = "Extra brightness %d%%";
+"xdr.lift" = "Back to 100";
+"xdr.stopped.battery" = "Extra brightness turned off: the battery is low.";
+"xdr.stopped.heat" = "Extra brightness turned off: the Mac is hot.";
+"xdr.stopped.unavailable" = "The display didn't switch to HDR brightness; extra brightness turned off.";
+/* Mouse & lid-closed awake */
+"mouse" = "Mouse";
+"mouse.reverse.vertical" = "Reverse vertical scrolling";
+"mouse.reverse.vertical.help" = "Mouse wheel only: the trackpad and Magic Mouse keep the system direction.";
+"mouse.reverse.horizontal" = "Reverse horizontal scrolling";
+"mouse.button.middle" = "Middle button";
+"mouse.button.back" = "Back button";
+"mouse.button.forward" = "Forward button";
+"mouse.action.none" = "None";
+"mouse.action.back" = "Back (⌘[)";
+"mouse.action.forward" = "Forward (⌘])";
+"mouse.action.missionControl" = "Mission Control";
+"mouse.action.appExpose" = "App Exposé";
+"mouse.action.launchpad" = "Launchpad / Apps";
+"mouse.action.showDesktop" = "Show Desktop";
+"mouse.help" = "A button set to None works as it always did. Reversing works with smooth scrolling off too; both need Accessibility permission.";
+"lid.enable" = "Stay awake with the lid closed";
+"lid.enable.help" = "While Keep awake is on, closing the lid won't put the Mac to sleep, even on battery. Turning it on asks for an administrator password.";
+"lid.threshold" = "Let go when battery drops below";
+"lid.percent" = "%d%%";
+"lid.status" = "Status";
+"lid.status.off" = "Off";
+"lid.status.waiting" = "Starts with Keep awake";
+"lid.status.idle" = "Not in effect";
+"lid.status.engaging" = "Waiting for the password…";
+"lid.status.on" = "On: the Mac won't sleep when the lid closes";
+"lid.status.releasing" = "Turning off…";
+"lid.status.stuck" = "Still on";
+"lid.revert" = "Undo now";
+"lid.heat" = "Don't put a Mac that is awake with its lid closed in a bag: it gets no air and heats up.";
+"lid.badge" = "Awake with the lid closed";
+"lid.prompt.engage" = "Lithe will change a system setting so the Mac stays awake with the lid closed while Keep awake is on.";
+"lid.prompt.revert" = "Lithe will undo the system setting so the Mac can sleep with the lid closed again.";
+"lid.prompt.recover" = "Lithe quit unexpectedly while keeping the Mac awake with the lid closed. It will undo the setting so the Mac can sleep again.";
+"lid.notice.declined" = "No password was entered, so nothing changed.";
+"lid.notice.failed" = "The setting could not be changed: %@";
+"lid.notice.lowBattery" = "Not turned on: the battery is below the threshold.";
+"lid.notice.released" = "The battery dropped below the threshold; the Mac can sleep with the lid closed again.";
+"lid.notice.lost" = "The setting was undone outside Lithe; the Mac sleeps when the lid closes.";
+"lid.notice.stuck" = "Sleep is still off with the lid closed. Undo it now; it asks for the password.";
+"lid.notice.recovered" = "It was left on when Lithe quit unexpectedly; now undone.";
+"lid.notify.title" = "Lid-closed awake turned off";
+"lid.notify.body" = "Battery: %d%%. The Mac will sleep when you close the lid.";
+
+/* Upkeep page head and tiles */
+"upkeep.summary.used" = "%d%% full";
+"upkeep.summary.free" = "%1$@ free of %2$@";
+"upkeep.summary.cleanable" = "Can be cleaned";
+"upkeep.summary.notScanned" = "Not scanned yet";
+"upkeep.summary.lastScan" = "Last scan: %@";
+"upkeep.tile.apps" = "%d apps";
+"upkeep.tile.repairs" = "%d repairs";
+
+/* Sidebar footer links */
+"links.github" = "GitHub";
+"links.website" = "Website";
+"links.docs" = "Documentation";
+
+/* Panel items: short labels, names and what each does */
+"quick.keepMic" = "Keep mic";
+"quick.headphones" = "Headphones";
+"quick.displayOff" = "Display off";
+"quick.xdr" = "XDR";
+"panelItem.brightness.name" = "Brightness";
+"panelItem.brightness.detail" = "The display chosen at the top of the panel";
+"panelItem.volume.name" = "Volume";
+"panelItem.volume.detail" = "The output device, and headphones one click away";
+"panelItem.micMute.name" = "Microphone mute";
+"panelItem.micMute.detail" = "Mutes and unmutes the input";
+"panelItem.keepAwake.name" = "Keep awake";
+"panelItem.keepAwake.detail" = "With its time menu and staying awake with the lid closed";
+"panelItem.presentation.name" = "Presentation";
+"panelItem.presentation.detail" = "Hides the Dock and desktop icons and stays awake";
+"panelItem.smoothScroll.name" = "Smooth scrolling";
+"panelItem.smoothScroll.detail" = "Smooth mouse wheel scrolling";
+"panelItem.dockLock.name" = "Dock position";
+"panelItem.dockLock.detail" = "Keeps the Dock on one display";
+"panelItem.dpi.name" = "DPI";
+"panelItem.dpi.detail" = "Blocked sites: automatic, always on or off";
+"panelItem.keepMic.name" = "Keep microphone";
+"panelItem.keepMic.detail" = "Stops headphones from taking over the input";
+"panelItem.headphones.name" = "Headphones";
+"panelItem.headphones.detail" = "Connects or disconnects the headphones used last";
+"panelItem.builtInDisplayOff.name" = "Built-in display off";
+"panelItem.builtInDisplayOff.detail" = "Turns off the MacBook display with the lid open";
+"panelItem.xdrBoost.name" = "XDR boost";
+"panelItem.xdrBoost.detail" = "Brightness past 100 on displays with HDR";
+"panelItem.display.name" = "Display";
+"panelItem.display.detail" = "Resolution, HiDPI and refresh rate";
+"panelItem.profiles.name" = "Profiles";
+"panelItem.profiles.detail" = "Scenes for the connected displays, one click each";
+"panelItem.monitor.name" = "Monitor";
+"panelItem.monitor.detail" = "CPU, memory and processes";
+
+/* Editing the panel */
+"panel.edit" = "Edit panel";
+"panel.edit.done" = "Done";
+"panel.edit.reset" = "Reset";
+"panel.edit.available" = "Available";
+"panel.edit.available.help" = "Hidden items wait here. The plus puts one back.";
+"panel.edit.hide" = "Remove %@";
+"panel.edit.show" = "Add %@";
+"panel.edit.empty" = "The panel is empty. Add something from Available.";
+
+/* Menu Bar page */
+"window.section.menuBar" = "Menu Bar";
+"window.subtitle.menuBar" = "Choose what the panel under the menu bar icon shows, and in which order.";
+"menuBar.sliders" = "Sliders";
+"menuBar.switches" = "Quick switches";
+"menuBar.subjects" = "Subjects";
+"menuBar.shown" = "%1$d of %2$d shown";
+"menuBar.add" = "Add";
+"menuBar.restore" = "Restore defaults";
+"menuBar.footer" = "The panel fits four switches in a row and starts another row after that. Drag a row by its handle to change the order; what you hide waits under Available.";
+"menuBar.moveUp" = "Move up";
+"menuBar.moveDown" = "Move down";
+
+/* XDR without headroom */
+"xdr.unavailable" = "None of the connected displays has HDR headroom right now. It becomes available with the lid open on a MacBook's XDR display, or on a monitor with High Dynamic Range turned on in System Settings › Displays.";
+"xdr.openDisplays" = "Open Displays settings";
+
+/* Colour subsampling on the cable */
+"link.subsampled.note" = "Colour subsampling (%@) makes text look blurry or jagged. It is not a HiDPI problem: try a DisplayPort cable (USB-C to DP), a lower refresh rate, or the input and colour settings in the monitor's own menu.";
+
+/* Panel footer and health */
+"panel.edit.open" = "Edit Menu…";
+"panel.settings" = "Settings… ⌘,";
+"health.audioCapture.silent" = "The sound is off, so the permission could not be tested. That is not a problem.";

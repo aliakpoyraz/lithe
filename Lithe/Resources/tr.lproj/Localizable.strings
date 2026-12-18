@@ -1,0 +1,824 @@
+/* Dil seçimi */
+"language" = "Dil";
+"language.system" = "Sistem";
+
+/* Başlık */
+"app.name" = "Lithe";
+"header.clamshell" = "Kapak kapalı";
+"tab.display" = "Ekran";
+"tab.home" = "Lithe";
+"tab.audio" = "Ses";
+"tab.system" = "Sistem";
+"tab.dpi" = "DPI";
+"header.displayCount.one" = "1 ekran";
+"header.displayCount.many" = "%d ekran";
+"header.noDisplays" = "Ekran bulunamadı";
+"header.rescan" = "Ekranları yeniden tara";
+"header.settings" = "Ayarlar";
+"header.about" = "Hakkında";
+"footer.quit" = "Çık";
+"empty.displays" = "Bağlı ekran okunamadı.";
+
+/* Ekran kartı */
+"display.builtIn" = "Dahili Ekran";
+"display.unnamed" = "Ekran %u";
+"display.badge.main" = "ana";
+"display.badge.mirrored" = "yansıtma";
+"display.badge.derived" = "üretilmiş";
+"display.badge.derived.help" = "Bu sinyal monitörün EDID'sinden gelmiyor, macOS kendisi üretti.";
+"display.currentUnknown" = "Kullanılan mod okunamadı.";
+
+/* Çözünürlük */
+"resolution" = "Çözünürlük";
+"resolution.change" = "Değiştir";
+"resolution.monitorMode" = "Monitörün modu";
+"resolution.monitorMode.help" = "Monitörün EDID'sinde bildirdiği en iyi mod: %@";
+"mode.suffix.soft" = " · yumuşak";
+"mode.suffix.hiddenHiDPI" = " · gizli HiDPI";
+"mode.suffix.derived" = " · üretilmiş";
+"mode.suffix.neverShown" = " · gizli";
+
+/* HiDPI + yenileme hızı */
+"hidpi" = "HiDPI (Retina)";
+"hidpi.badge.hidden" = "gizli mod";
+"hidpi.badge.hidden.help" = "macOS bu modu listelemiyor; Lithe onu pencere sunucusunun kendi listesinden buluyor.";
+"hidpi.noCounterpart" = "Bu ekranda %@ için karşıt ölçek yok.";
+"hidpi.turnOn" = "Aç: %@ px çizim çözünürlüğü, %@";
+"hidpi.turnOff" = "Kapat: %@ px çizim çözünürlüğü, %@";
+"refresh" = "Yüksek yenileme hızı";
+"refresh.on" = "Açık: %d Hz";
+"refresh.off" = "Kapalı: 60 Hz'e düşer";
+
+/* Piksel eşleşmesi */
+"grid.exact" = "birebir";
+"grid.supersampled" = "tam %d×";
+"grid.fractional" = "küsuratlı · yumuşak";
+"grid.warning" = "Çizim çözünürlüğü %@ px, panel ise %d × %d px. Araya %.2f× küsuratlı küçültme giriyor; metnin yumuşak görünmesinin sebebi bu.";
+"grid.switchTo" = "%@ HiDPI'ye geç";
+
+/* Bağlantı */
+"link" = "Kablo sinyali";
+"link.unknown" = "bilinmiyor";
+"link.help" = "Kablodaki renk biçimi ve çerçeve tamponundaki kanal başına bit sayısı. Salt okunur: macOS bunları seçmek için desteklenen bir yol sunmuyor.";
+"link.subsampled.help" = "%@ yatay renk çözünürlüğünü yarıya indirir. Metin kenarları yumuşar, renk taşması olabilir. macOS bunu kendisi seçiyor ve ayarı yok.";
+"link.framebuffer" = "%d-bit çerçeve tamponu";
+
+/* DDC */
+"ddc.probing" = "DDC sorgulanıyor…";
+"ddc.noResponse" = "Bu ekran DDC/CI ile yanıt vermiyor.";
+"ddc.brightness" = "Parlaklık";
+"ddc.contrast" = "Kontrast";
+
+/* Onay ve geri alma */
+"revert.title" = "Görüntü düzgün mü?";
+"revert.body" = "%1$@ · %2$@\n%3$d saniye içinde eski moda dönülecek.";
+"revert.keep" = "Bu modu koru";
+"revert.undo" = "Geri al";
+
+/* Profiller */
+"profiles" = "Profiller";
+"profiles.none" = "Bu ekran düzeni için kayıtlı profil yok.";
+"profiles.otherLayouts" = "%d tanesi başka düzen için";
+"profiles.autoColumn" = "kendiliğinden";
+"profiles.apply" = "Uygula";
+"profiles.delete" = "Profili sil";
+"profiles.autoApply.help" = "Bu ekran düzeni bağlandığında kendiliğinden uygula";
+"profiles.saveCurrent" = "Şu anki ayarları kaydet";
+"profiles.summary.brightness" = " · parlaklık";
+
+/* Kaydetme penceresi */
+"save.title" = "Profili kaydet";
+"save.name" = "Profil adı";
+"save.autoApply" = "Bu ekran düzeni bağlandığında kendiliğinden uygula";
+"save.includeBrightness" = "Parlaklığı da kaydet";
+"save.includeBrightness.help" = "Her ekranın parlaklığı, varsa ek karartması ve kontrastı senaryoya girer.";
+"save.cancel" = "Vazgeç";
+"save.confirm" = "Kaydet";
+"save.defaultName.clamshell" = "Kapak kapalı";
+"save.defaultName.count" = "%d ekran";
+
+/* Ayarlar */
+"settings.title" = "Ayarlar";
+"settings.autoApply" = "Ekran düzeni değişince profili uygula";
+"settings.persist" = "Değişiklikleri kalıcı yap";
+"settings.persist.help" = "Kapalıyken değişiklik yalnızca bu oturum boyunca geçerli olur. Açıkken pencere sunucusunun kayıtlı düzen ayarının üzerine yazılır — kapak kapalıyken hatırlanan bozuk ayarı düzeltmenin yolu budur.";
+"settings.showLowRes" = "Her çözünürlüğün HiDPI olmayan eşini de göster";
+"settings.showHidden" = "Gizli modları göster";
+"settings.showHidden.help" = "Gizli modlar macOS'un \"asla gösterme\" diye işaretlediği modlardır; ekran kararabilir.";
+"settings.launchAtLogin" = "Girişte başlat";
+
+/* Hakkında */
+"about.title" = "Lithe Hakkında";
+"about.tagline" = "Menü çubuğundan ekran, ses, bakım ve engelli siteler.";
+"about.version" = "Sürüm %@ (%@)";
+"about.repository" = "Kaynak kodu";
+"about.license" = "MIT Lisansı";
+"about.credits" = "Ücretsiz ve açık kaynak. CoreGraphics'in listelemediği ekran modlarına ulaşmak için belgelenmemiş SkyLight çağrıları kullanır. DPI motoru uygulamanın içinde çalışır; ayrıca bir şey kurulmaz.";
+"about.copyright" = "© 2026 Ali Akpoyraz";
+
+/* Durum satırı */
+"status.applied" = "%1$@: %2$@";
+"status.applyFailed" = "%@: mod uygulanamadı";
+"status.applying" = "Ayarlar uygulanıyor";
+
+/* Lithe ana ekranı */
+"home.command.clear" = "Aramayı temizle";
+"home.noResults" = "Buna uygun bir eylem henüz yok.";
+"home.action.awake" = "Uyanık tut";
+"home.action.microphone" = "Mikrofon";
+"home.state.off" = "kapalı";
+"home.state.muted" = "susturuldu";
+"home.state.ready" = "hazır";
+"home.command.dpi.detail" = "Siteler, çalışma modu ve kurallar";
+"home.command.toggleAwake" = "Uyanık tutmayı aç veya kapat";
+"home.command.toggleMic" = "Mikrofonu aç veya sustur";
+"home.command.refresh.detail" = "Bağlı ekranları yeniden algıla";
+"home.feedback.awakeOn" = "Mac uyanık tutuluyor.";
+"home.feedback.awakeOff" = "Uyanık tutma kapatıldı.";
+"home.feedback.micOff" = "Mikrofon susturuldu.";
+"home.feedback.micOn" = "Mikrofon açıldı.";
+"home.feedback.refreshed" = "Ekranlar yeniden tarandı.";
+
+/* Yerel araçlar */
+"status.kept" = "%1$@: %2$@ korundu";
+"status.reverted" = "%@: eski moda dönüldü";
+"status.revertFailed" = "%@: eski mod geri getirilemedi";
+"status.displayGone" = "%@: ekran artık bağlı değil";
+"status.profileSaved" = "Profil kaydedildi: %@";
+"status.profileApplied" = "Profil uygulandı: %@";
+"status.profileFailed" = "Profil uygulanamadı: %@";
+"status.profileMissingModes" = "%1$@: %2$@ için eşleşen mod yok";
+
+/* Kesintisiz kaydırma */
+"scroll.enable" = "Kesintisiz fare kaydırması";
+"scroll.enable.help" = "Fare tekerleği satır satır kaydırır, her çentikte bir sıçrar. Lithe her çentiği trackpad'in zaten yaptığı gibi piksel piksel harekete çevirir. Trackpad ve Magic Mouse'a dokunulmaz.";
+"scroll.permission.title" = "Erişilebilirlik izni gerekiyor";
+"scroll.permission.body" = "macOS kaydırma tekerleğini yalnızca onaylı uygulamalara okutur. Lithe'ye izin ver, sonra bu paneli yeniden aç. Onay uygulamanın imzasına bağlıdır; kendin derlediğin Lithe her yeniden derlemede tekrar onay ister.";
+"scroll.permission.grant" = "İzin iste";
+"scroll.permission.open" = "Sistem Ayarları'nı aç";
+
+/* Ses */
+"audio" = "Ses";
+"audio.output" = "Çıkış";
+"audio.input" = "Giriş";
+"audio.none.short" = "yok";
+"audio.none" = "Çıkış cihazı bulunamadı.";
+"audio.memory.help" = "Her cihaz kendi seviyesini saklar: kulaklığa geri döndüğünde bıraktığın sesle açılır. Giriş kaydırıcısı soluksa o mikrofon seviyesini bildiriyor ama değiştirtmiyor demektir.";
+
+/* Uyanık tut */
+"on" = "açık";
+"caffeine" = "Uyanık tut";
+"caffeine.now" = "Şimdi uyanık tut";
+"caffeine.help" = "caffeinate komutunun yaptığı gibi boşta uykuyu engeller. Ekran ve ekran koruyucu ayrı sayaçlardır; onlar için alttaki kutuyu işaretle. Lithe kapanınca kendiliğinden bırakılır.";
+"caffeine.indefinite" = "Kapatana dek";
+"caffeine.minutes" = "%d dk";
+"caffeine.remaining" = "%d dk kaldı";
+"caffeine.untilOff" = "kapatana dek";
+"caffeine.display" = "Ekran açık kalsın, ekran koruyucu gelmesin";
+
+/* Senaryo ekleri */
+"dpi.mode.auto" = "otomatik";
+"dpi.mode.on" = "sürekli açık";
+"dpi.mode.off" = "kapalı";
+"save.includeAudio" = "Ses çıkışını da kaydet (%@)";
+"save.includeDPI" = "DPI modunu da kaydet (%@)";
+"save.includeCaffeine" = "Uyanık tut durumunu da kaydet";
+"profiles.summary.caffeine" = " · uyanık";
+
+/* Mikrofon */
+"audio.mute" = "Mikrofon kapalı";
+"audio.mute.help" = "Gerçek sistem geneli susturma: cihazın kendi susturması varsa o, yoksa seviyesi sıfıra çekilir. Önde hangi toplantı uygulaması olursa olsun çalışır.";
+"mixer.title" = "Ses Karıştırıcısı";
+"mixer.subtitle" = "Ses çalan uygulamaları ayrı ayrı yönet";
+"mixer.open" = "Ses karıştırıcısını aç";
+"mixer.empty.title" = "Ses çalan uygulama yok";
+"mixer.empty.detail" = "Bir uygulamada ses başlatınca burada görünecek.";
+"mixer.reset" = "Tümünü sıfırla";
+"mixer.refresh" = "Listeyi yenile";
+"mixer.mute" = "Sustur";
+"mixer.unmute" = "Sesi aç";
+"mixer.unsupported" = "Ses karıştırıcısı macOS 14.2 veya üzerini gerektirir.";
+"mixer.error" = "%@ için ses yönlendirmesi başlatılamadı. Sistem Ses Kaydı iznini kontrol et.";
+"mixer.error.detail" = "Ses yönlendirmesi başlatılamadı (%@).";
+
+/* Uyanık tutma kuralı */
+"caffeine.rule" = "Şunlar açıkken de uyanık kal";
+"caffeine.rule.add" = "Uygulama ekle…";
+"caffeine.rule.help" = "Bunlardan biri açıkken uyku engellenir, sonuncusu kapanınca kendiliğinden bırakılır.";
+"caffeine.byRule" = "kural gereği açık";
+
+/* Sunum */
+"presentation" = "Sunum";
+"presentation.on" = "Sunum modu";
+"presentation.blackout" = "Diğer ekranları karart";
+"presentation.help" = "Dock'u ve masaüstü simgelerini gizler, makineyi uyanık tutar. Kapatınca ya da çıkınca hepsi eski haline döner.";
+
+/* Zamanlayıcı */
+"timer" = "Zamanlayıcı";
+"timer.sleep" = "Uyut";
+"timer.displayOff" = "Ekranı kapat";
+"timer.shutdown" = "Kapat";
+"timer.minutes" = "%d dakika sonra";
+"timer.remaining" = "%1$d dk → %2$@";
+"timer.arm" = "Kur";
+"timer.cancel" = "İptal";
+
+/* Pencereler */
+"windows" = "Pencere yerleştirme";
+"windows.left" = "Sol yarı";
+"windows.right" = "Sağ yarı";
+"windows.top" = "Üst yarı";
+"windows.bottom" = "Alt yarı";
+"windows.center" = "Ortala";
+"windows.full" = "Ekranı doldur";
+"windows.help" = "Öndeki pencereyi taşır. Kesintisiz kaydırmanın istediği Erişilebilirlik iznini kullanır, ek izin istemez.";
+
+/* DNS */
+"dns" = "DNS";
+"dns.automatic" = "Otomatik";
+"dns.fromRouter" = "modemden";
+"dns.help" = "Bağlı olan her ağ servisine uygulanır, Wi-Fi'dan kabloya geçince seninle gelir. Otomatik, kararı modeme geri verir.";
+
+/* Diskler */
+"disks" = "Harici diskler";
+"disks.none" = "Bağlı harici disk yok.";
+"disks.ejectAll" = "Hepsini çıkar";
+"disks.ejected" = "Çıkarıldı.";
+"disks.busy" = "Hâlâ kullanımda: %@";
+
+/* Gizli anahtarlar */
+"tweaks" = "Gizli anahtarlar";
+"tweaks.hiddenFiles" = "Finder'da gizli dosyaları göster";
+"tweaks.extensions" = "Tüm dosya uzantılarını göster";
+"tweaks.screenshotShadow" = "Pencere ekran görüntülerinde gölge kalsın";
+"tweaks.instantDock" = "Dock anında açılsın";
+"tweaks.dockLock" = "Dock konumu";
+"tweaks.dockLock.help" = "Ana ekranda: Dock diğer ekranlara kaymaz. Kenara dokununca: Dock'u istediğin ekranın alt kenarına dokunman yeter, bastırmana gerek yok. Lithe imleci hiç oynatmaz. Erişilebilirlik izni ister.";
+"tweaks.screenshotFormat" = "Ekran görüntüsü biçimi";
+"tweaks.screenshotFolder" = "Ekran görüntüsü klasörü";
+"tweaks.help" = "Bunlar insanların bir not dosyasında sakladığı defaults komutlarının aynısı. Biri değişince Finder ve Dock yeniden başlar, bir saniye sürer.";
+
+/* Kısayollar */
+"hotkeys" = "Klavye kısayolları";
+"hotkey.commandPalette" = "Komut kutusu";
+"hotkey.muteInput" = "Mikrofonu sustur";
+"hotkey.tileLeft" = "Pencere: sol yarı";
+"hotkey.tileRight" = "Pencere: sağ yarı";
+"hotkey.tileTop" = "Pencere: üst yarı";
+"hotkey.tileBottom" = "Pencere: alt yarı";
+"hotkey.tileCenter" = "Pencere: ortala";
+"hotkey.tileFull" = "Pencere: ekranı doldur";
+"hotkey.help" = "Kutuya tıklayıp yeni kısayolu tuşla. Esc vazgeçer, ✕ kısayolu kapatır, ok işareti varsayılana döndürür.";
+"hotkey.recording" = "Tuşla…";
+"hotkey.record.help" = "Yeni kısayolu kaydet";
+"hotkey.disable" = "Kısayolu kapat";
+"hotkey.reset" = "Varsayılana dön";
+"hotkey.problem.taken" = "Başka bir uygulama bu kombinasyonu tutuyor.";
+"hotkey.problem.duplicate" = "Aynı kombinasyon “%@” ile çakışıyor.";
+
+/* Komut kutusu */
+"palette.placeholder" = "Lithe'ye ne yaptırayım?";
+"home.command.output" = "Ses çıkışı: %@";
+"home.feedback.output" = "Ses çıkışı %@ oldu.";
+"home.command.dpiMode" = "DPI: %@";
+"home.feedback.dpiMode" = "DPI %@ moduna alındı.";
+"home.command.scene" = "Senaryo: %@";
+"home.command.scene.detail" = "Kayıtlı ekran düzenini uygular.";
+"home.feedback.sceneApplied" = "“%@” uygulandı.";
+"home.feedback.sceneFailed" = "“%@” uygulanamadı.";
+"home.feedback.presentationOn" = "Sunum modu açık.";
+"home.feedback.presentationOff" = "Sunum modu kapalı.";
+"home.feedback.windowPlaced" = "Pencere yerleştirildi.";
+"home.feedback.windowFailed" = "Pencere yerleştirilemedi — Erişilebilirlik izni gerekiyor.";
+
+/* Sistem sağlığı */
+"health.title" = "Sistem sağlığı";
+"health.subtitle" = "Hangi özellik neden çalışmıyor, tek sayfada.";
+"health.open.settings" = "Ayarları aç";
+"health.accessibility" = "Erişilebilirlik izni";
+"health.accessibility.ok" = "Verildi — pencere yerleştirme ve kesintisiz kaydırma çalışır.";
+"health.accessibility.missing" = "Yok. Pencere kısayolları ve kesintisiz kaydırma sessizce çalışmaz.";
+"health.audioCapture" = "Ses yakalama izni";
+"health.audioCapture.ok" = "Verildi — uygulama başına ses karıştırıcı çalışır.";
+"health.audioCapture.denied" = "macOS ses yakalamayı reddetti (durum %@). Karıştırıcı sessiz kalır.";
+"health.audioCapture.unknown" = "Şu an ses çalan uygulama yok, izin sınanamadı.";
+"health.hotkeys" = "Klavye kısayolları";
+"health.hotkeys.ok" = "%d kısayol kayıtlı, çakışma yok.";
+"health.ddc" = "DDC (monitör parlaklığı)";
+"health.ddc.unsupported" = "Bu makinede DDC arayüzü bulunamadı.";
+"health.ddc.noExternal" = "Bağlı harici monitör yok.";
+"health.ddc.ok" = "%d harici monitörde kullanılabilir.";
+"health.dpi" = "DPI motoru";
+"health.dpi.running" = "Çalışıyor.";
+"health.dpi.idle" = "Hazır, mod: %@.";
+"health.scroll" = "Kesintisiz kaydırma";
+"health.scroll.running" = "Açık ve çalışıyor.";
+"health.scroll.blocked" = "Açık ama Erişilebilirlik izni olmadan olay dinleyicisi kurulamıyor.";
+"health.scroll.off" = "Kapalı.";
+"health.install" = "Kurulum yeri";
+"health.install.elsewhere" = "%@ — /Applications dışından çalışıyor. Ad-hoc imza her yeniden derlemede izinleri düşürür.";
+
+/* Karıştırıcı */
+"mixer.device.system" = "Sistem çıkışı";
+
+/* v2 arayüz */
+"scroll" = "Kesintisiz kaydırma";
+"home.feedback.scrollOn" = "Kesintisiz kaydırma açık.";
+"home.feedback.scrollOff" = "Kesintisiz kaydırma kapalı.";
+"home.more" = "+%d sonuç daha";
+"profiles.none.short" = "kayıt yok";
+"profiles.count" = "%d senaryo";
+"a11y.expand" = "Aç";
+"a11y.collapse" = "Kapat";
+
+/* Canlı izleme */
+"monitor" = "İzleme";
+"monitor.summary" = "CPU %%%d · Bellek %%%d";
+"monitor.summary.idle" = "CPU, bellek ve süreçler";
+"monitor.cpu" = "CPU";
+"monitor.memory" = "Bellek";
+"monitor.gpu" = "GPU";
+"monitor.disk" = "Disk";
+"monitor.disk.free" = "%@ boş";
+"monitor.perSecond" = "sn";
+"monitor.measuring" = "Ölçülüyor…";
+"monitor.pressure.warning" = "Bellek baskısı yükseldi.";
+"monitor.pressure.critical" = "Bellek baskısı kritik. Bir şeyler kapat.";
+
+/* Bakım */
+"upkeep.title" = "Bakım";
+"upkeep.subtitle" = "Diskte ne yer kaplıyor, ne temizlenebilir.";
+"upkeep.open" = "Disk analizi…";
+"upkeep.disk.scan" = "Ev klasörünü tara";
+"upkeep.disk.scanning" = "Taranıyor…";
+"upkeep.disk.hint" = "Taramayı başlat: ev klasörün dizin dizin ölçülür, en çok yer kaplayanlar üste çıkar. Sistem birimine dokunulmaz.";
+"upkeep.disk.progress" = "%d dosya · %@";
+"upkeep.disk.total" = "Toplam %@ · %d dosya";
+"upkeep.reveal" = "Finder'da göster";
+"upkeep.trash.action" = "Çöp kutusuna taşı";
+"upkeep.trash.confirm" = "“%@” çöp kutusuna taşınsın mı?";
+"upkeep.trash.explain" = "Silinmez, çöp kutusuna taşınır. Fikrini değiştirirsen Finder'dan geri koyabilirsin.";
+"cancel" = "Vazgeç";
+
+/* Bakım — sekmeler */
+"upkeep.tab.disk" = "Disk";
+"upkeep.tab.clean" = "Temizlik";
+"upkeep.tab.uninstall" = "Kaldır";
+
+/* Temizlik */
+"upkeep.clean.scan" = "Temizlenebilirleri tara";
+"upkeep.clean.scanning" = "Taranıyor…";
+"upkeep.clean.hint" = "Taramayı başlat: önbellek, günlük, derleme çıktısı ve kurulum dosyaları bulunur. Yalnızca makinenin kendi yeniden ürettiği şeyler baştan işaretli gelir.";
+"upkeep.clean.selected" = "%d seçili · %@";
+"upkeep.clean.action" = "Seçilenleri temizle";
+"upkeep.clean.confirm" = "%d öğe (%@) çöp kutusuna taşınsın mı?";
+"upkeep.clean.explain.trash" = "Seçimde çöp kutusu var: onun içindekiler KALICI olarak silinir, gerisi çöp kutusuna taşınır.";
+"upkeep.cat.caches" = "Önbellek";
+"upkeep.cat.logs" = "Günlükler";
+"upkeep.cat.savedState" = "Kaydedilmiş pencere durumu";
+"upkeep.cat.crashReports" = "Çökme raporları";
+"upkeep.cat.derivedData" = "Xcode türetilmiş veri";
+"upkeep.cat.deviceSupport" = "iOS cihaz destek dosyaları";
+"upkeep.cat.simulator" = "Simülatör önbelleği";
+"upkeep.cat.installers" = "Kurulum dosyaları";
+"upkeep.cat.projectArtifacts" = "Proje derleme çıktıları";
+"upkeep.cat.trash" = "Çöp kutusu";
+
+/* Kaldırma */
+"upkeep.uninstall.search" = "Uygulama ara";
+"upkeep.uninstall.hint" = "Soldan bir uygulama seç.
+Geride bıraktığı dosyalar listelenir, sen onaylamadan hiçbir şey taşınmaz.";
+"upkeep.uninstall.running" = "Açık";
+"upkeep.uninstall.selected" = "%d seçili · %@";
+"upkeep.uninstall.action" = "Kaldır";
+"upkeep.uninstall.confirm" = "%@ kaldırılsın mı?";
+"upkeep.uninstall.explain" = "%d öğe (%@) çöp kutusuna taşınır. Silinmez; Finder'dan geri koyabilirsin.";
+"upkeep.kind.bundle" = "Uygulama";
+"upkeep.kind.support" = "Uygulama verisi";
+"upkeep.kind.caches" = "Önbellek";
+"upkeep.kind.preferences" = "Ayarlar";
+"upkeep.kind.container" = "Kap";
+"upkeep.kind.savedState" = "Pencere durumu";
+"upkeep.kind.logs" = "Günlük";
+"upkeep.kind.launchAgent" = "Açılış görevi";
+"upkeep.kind.webData" = "Web verisi";
+"upkeep.kind.scripts" = "Betikler";
+
+/* Bakım — panel */
+"upkeep.summary" = "Disk, temizlik, kaldırma, onarım";
+"upkeep.inWindow" = "Pencerede aç";
+"upkeep.more" = "+%d tane daha";
+
+/* Onarım */
+"repair.run" = "Çalıştır";
+"repair.admin" = "yönetici";
+"repair.flushDNS" = "DNS önbelleğini temizle";
+"repair.flushDNS.detail" = "Bir alan adı yeni sunucuya taşındıysa makine eskisini tutmayı sürdürür. Önbellek boşaltılır ve çözümleyici yeniden yüklenir.";
+"repair.rebuildLaunchServices" = "Birlikte Aç listesini onar";
+"repair.rebuildLaunchServices.detail" = "Kaldırılmış uygulamalar menüde kalıyorsa ya da dosya ikonları yanlışsa: uygulama kayıt veritabanı sıfırdan kurulur.";
+"repair.resetQuickLook" = "Önizlemeyi sıfırla";
+"repair.resetQuickLook.detail" = "Boşluk tuşuyla açılan önizleme dosyanın eski hâlini gösteriyorsa.";
+"repair.restartFinderDock" = "Finder ve Dock'u yeniden başlat";
+"repair.restartFinderDock.detail" = "Takılı pencereler ve güncellenmeyen ikonlar için. Masaüstü bir saniye kararır.";
+"repair.reindexSpotlight" = "Spotlight dizinini yeniden kur";
+"repair.reindexSpotlight.detail" = "Arama sonuç vermiyorsa. PAHALI: yeniden dizinleme saatler sürer ve o süre boyunca makine yavaşlar.";
+
+/* Lithe penceresi */
+"window.open" = "Lithe penceresi";
+"window.group.mac" = "Mac";
+"window.group.care" = "Bakım";
+"window.group.lithe" = "Lithe";
+"window.section.displays" = "Ekran";
+"window.section.audio" = "Ses";
+"window.section.system" = "Sistem";
+"window.section.upkeep" = "Bakım";
+"window.section.dpi" = "DPI";
+"window.section.health" = "Sağlık";
+"window.section.settings" = "Ayarlar";
+"window.section.about" = "Hakkında";
+"window.subtitle.displays" = "Bağlı ekranlar, çözünürlük ve senaryolar.";
+"window.subtitle.audio" = "Çıkış ve giriş cihazı, seviyeler, uygulama sesleri.";
+"window.subtitle.system" = "Seyrek dokunulan ayarlar: uyanık tut, sunum, zamanlayıcı, pencere, DNS.";
+"window.subtitle.upkeep" = "Disk analizi, temizlik, uygulama kaldırma ve onarımlar.";
+"window.subtitle.dpi" = "Engellenen siteler, kurallar ve kayıtlar.";
+"window.subtitle.health" = "Bir özellik neden çalışmıyor?";
+"window.subtitle.settings" = "Dil, ekran tercihleri, kısayollar ve hakkında.";
+"window.subtitle.about" = "Sürüm, kaynak kod ve lisans.";
+"upkeep.tab.repair" = "Onarım";
+"upkeep.state" = "Disk, temizlik, kaldır";
+"palette.title" = "Komut paleti";
+"about.engine" = "DPI motoru";
+"about.engine.value" = "Lithe'nin kendi proxy'si";
+"about.engine.listening" = "Dinlenen adres %@";
+"about.files" = "Dosyalar";
+"about.files.config" = "Ayar klasörü";
+"about.files.log" = "Kayıt klasörü";
+
+/* DPI bölümü */
+"dpi.config.alternative-1" = "Alternatif 1";
+"dpi.config.alternative-2" = "Alternatif 2";
+"dpi.config.custom" = "Özel";
+"dpi.config.last-resort" = "Son çare.";
+"dpi.config.set-values-manually" = "Değerleri elle ayarladın.";
+"dpi.config.standard-recommended" = "Standart (önerilen)";
+"dpi.config.try-this-if-standard" = "Standart yetmezse bunu dene.";
+"dpi.config.works-most-blocks" = "Çoğu engelde çalışır.";
+"dpi.engine.app-did-not-quit" = "Uygulama kapanmadı, elle kapatıp tekrar dene.";
+"dpi.engine.app-not-found" = "Uygulama bulunamadı.";
+"dpi.engine.could-not-open-app" = "Uygulama açılamadı: %@";
+"dpi.engine.lithe-could-not-start" = "Lithe başlatılamadı, uygulama yeniden başlatılmadı.";
+"dpi.log.open-log-folder" = "Kayıt klasörünü aç";
+"dpi.panel.add" = "Ekle";
+"dpi.panel.always-on" = "Sürekli açık";
+"dpi.panel.automatic" = "Otomatik";
+"dpi.panel.blocked-site-com" = "engellenen-site.com";
+"dpi.panel.choose-another-app" = "Başka uygulama seç…";
+"dpi.panel.could-not-start" = "Başlatılamadı.";
+"dpi.panel.dpi-settings" = "DPI ayarları…";
+"dpi.panel.if-app-cannot-update" = "Uygulama güncellenemiyorsa";
+"dpi.panel.my-sites" = "Benim sitelerim";
+"dpi.panel.nothing-needs-right-now" = "Şu an gereken bir durum yok.";
+"dpi.panel.off" = "Kapalı";
+"dpi.panel.on" = "Açık";
+"dpi.panel.relaunch-with-lithe" = "Lithe ile yeniden başlat";
+"dpi.panel.relay-open" = "%@ doğrudan iletiyor: DPI açıkken başlatılan terminaller çalışmayı sürdürür.";
+"dpi.panel.running" = "Çalışıyor.";
+"dpi.panel.running-because" = "Geçerli kural: %@";
+"dpi.panel.sites" = "Siteler";
+"dpi.panel.some-apps-read-network" = "Bazı uygulamalar ağ ayarını yalnızca açılışta okur. Bu düğme, uygulamayı Lithe ortamıyla yeniden başlatır.";
+"dpi.panel.turn-off-now" = "Hemen kapat";
+"dpi.panel.turned-off-manually" = "Elle kapattın.";
+"dpi.panel.turned-on-manually" = "Elle açtın.";
+"dpi.settings.advanced" = "Gelişmiş";
+"dpi.settings.apply" = "Uygula";
+"dpi.settings.compatibility" = "Uyumluluk";
+"dpi.settings.connected-via" = "Bağlı ağ: %@";
+"dpi.settings.default-18080-common-ports" = "Varsayılan 18080. 8080 gibi yaygın portlar başka programlarla çakışır.";
+"dpi.settings.extra-support-some-apps" = "Bazı uygulamalar için ek destek";
+"dpi.settings.few-apps-like-discord" = "Discord güncelleyicisi gibi birkaç uygulama bilgisayarın ağ ayarını okumaz. Bu seçenek onlara ayrıca haber verir. Sorun yaşamıyorsan kapalı bırak.";
+"dpi.settings.restart-terminals" = "Bu açıkken başlatılan terminaller proxy adresini kapanana kadar tutar. Lithe'den çıktıktan sonra onları yeniden başlat.";
+"dpi.settings.general" = "Genel";
+"dpi.settings.log" = "Kayıtlar";
+"dpi.settings.no-active-network-found" = "Bağlı ağ bulunamadı.";
+"dpi.settings.port" = "Port";
+"dpi.settings.settings-follow-when-switch" = "Wi-Fi'dan kabloya geçtiğinde ayar kendiliğinden taşınır.";
+"dpi.settings.show-advanced-settings" = "Gelişmiş ayarları göster";
+"dpi.settings.sites" = "Siteler";
+"dpi.settings.status" = "Durum";
+"dpi.settings.switch-port-automatically-if" = "Port doluysa otomatik değiştir";
+"dpi.settings.test" = "Test";
+"dpi.settings.when" = "Ne zaman";
+"dpi.sites.add" = "Ekle";
+"dpi.sites.addresses" = "%@ adres";
+"dpi.sites.addresses.header" = "Adresler";
+"dpi.sites.apply" = "Uygula";
+"dpi.sites.blocked-site-com" = "engellenen-site.com";
+"dpi.sites.chunk-size" = "Parça boyutu: %@";
+"dpi.sites.fragmentation" = "Parçalama";
+"dpi.sites.how-unblock" = "Nasıl açılsın";
+"dpi.sites.if-site-still-will" = "Site hâlâ açılmıyorsa sırayla diğer yöntemleri dene, sonra Test bölümünden kontrol et.";
+"dpi.sites.list-name" = "Liste adı";
+"dpi.sites.method" = "Yöntem";
+"dpi.sites.name-resolution" = "Ad çözümleme";
+"dpi.sites.new-list" = "Yeni liste";
+"dpi.sites.no-addresses-yet-type" = "Henüz adres yok. Açılmayan sitenin adresini yaz, alt adresler de kendiliğinden kapsanır.";
+"dpi.sites.select-list" = "Bir liste seç";
+"dpi.sites.use-this-list" = "Bu liste kullanılsın";
+"dpi.test.already-works-lithe-not" = "Zaten açılıyor, Lithe gerekmiyor.";
+"dpi.test.blocked-but-lithe-opens" = "Engelli ama Lithe ile açılıyor.";
+"dpi.test.blocked-turn-lithe-on" = "Açılmıyor (%@). Lithe'yi açıp tekrar test et.";
+"dpi.test.each-address-tried-normally" = "Listendeki her adres önce doğrudan, sonra Lithe üzerinden denenir.";
+"dpi.test.lithe-off-only-normal" = "Lithe kapalı, yalnızca normal bağlantı denenecek.";
+"dpi.test.no-test-yet" = "Henüz test yapılmadı";
+"dpi.test.still-blocked-with-lithe" = "Lithe ile de açılmadı (%@). Siteler bölümünden başka bir yöntem dene.";
+"dpi.test.test-sites" = "Siteleri test et";
+"dpi.test.testing" = "Test sürüyor…";
+"dpi.test.waiting" = "Bekleniyor…";
+"dpi.test.works-either-way" = "Her iki durumda da açılıyor.";
+"dpi.when.add-current-network" = "Şu anki ağı ekle (%@)";
+"dpi.when.app-s" = "%@ uygulama";
+"dpi.when.cannot-read-wi-fi" = "Wi-Fi adı okunamıyor. macOS bunun için konum izni istiyor; izin vermezsen aşağıdan bağlantı türünü seçebilirsin.";
+"dpi.when.choose-app" = "Uygulama seç…";
+"dpi.when.connection-type" = "Bağlantı türü";
+"dpi.when.days" = "Günler";
+"dpi.when.during-certain-hours" = "Belirli saatlerde";
+"dpi.when.end" = "Bitiş: %@";
+"dpi.when.hours" = "Saat aralığı";
+"dpi.when.if-end-earlier-than" = "Bitiş saati başlangıçtan küçükse aralık gece yarısını aşar.";
+"dpi.when.if-pick-no-days" = "Hiç gün seçmezsen her gün geçerli olur.";
+"dpi.when.name" = "Ad";
+"dpi.when.network-s" = "%@ ağ";
+"dpi.when.new-rule" = "Yeni kural";
+"dpi.when.no-app-chosen" = "Uygulama seçilmedi";
+"dpi.when.no-network-chosen" = "Ağ seçilmedi";
+"dpi.when.on-certain-network" = "Belirli bir ağdayken";
+"dpi.when.select-rule" = "Bir kural seç";
+"dpi.when.start" = "Başlangıç: %@";
+"dpi.when.turns-on-moment-app" = "Uygulama açılır açılmaz devreye girer, kapanınca kendiliğinden durur.";
+"dpi.when.use-plus-button-on" = "Soldaki artı ile yeni kural ekleyebilirsin.";
+"dpi.when.use-this-rule" = "Bu kural çalışsın";
+"dpi.when.while-app-open" = "Bir uygulama açıkken";
+"dpi.when.while-open" = "%@ açıkken";
+"dpi.when.while-these-apps-open" = "Bu uygulamalar açıkken";
+"dpi.when.wi-fi-network" = "Wi-Fi ağı";
+"dpi.when.day.1" = "Paz";
+"dpi.when.day.2" = "Pzt";
+"dpi.when.day.3" = "Sal";
+"dpi.when.day.4" = "Çar";
+"dpi.when.day.5" = "Per";
+"dpi.when.day.6" = "Cum";
+"dpi.when.day.7" = "Cmt";
+"dpi" = "DPI";
+"dpi.page.sites" = "Siteler";
+"dpi.page.when" = "Ne zaman";
+"dpi.page.test" = "Test";
+"dpi.page.log" = "Kayıtlar";
+"dpi.page.general" = "Genel";
+
+"home.action.dockLock" = "Dock kilidi";
+"home.state.needsPermission" = "İzin gerekli";
+"dock.mode.off" = "Kapalı";
+"dock.mode.main" = "Ana ekranda";
+"home.feedback.dockMode" = "Dock: %@";
+"dock.mode.touch" = "Kenara dokununca";
+
+/* 1.2: panel, pencere ve parlaklık */
+"quick.mic" = "Mikrofon";
+"quick.awake" = "Uyanık";
+"quick.presentation" = "Sunum";
+"quick.scroll" = "Kaydırma";
+"quick.dock" = "Dock";
+"quick.dpi" = "DPI";
+"display.builtIn.short" = "Dahili";
+"panel.search" = "Ara";
+"panel.warnings" = "%d uyarı";
+"panel.allSettings" = "Tüm ayarlar";
+"panel.back" = "Geri";
+"brightness.extra" = "Ek karartma %%%d";
+"brightness.lift" = "Karartmayı kaldır";
+"brightness.softwareOnly" = "Bu ekranın ışığı ayarlanamıyor; görüntü karartılıyor.";
+"brightness.section" = "Ek karartma";
+"brightness.belowZero" = "Parlaklık sıfırın altına inebilsin";
+"brightness.floor" = "En düşük görünürlük";
+"brightness.method" = "Yöntem";
+"brightness.method.gamma" = "Renk tablosu";
+"brightness.method.overlay" = "Karartma penceresi";
+"brightness.reset" = "Karartmayı hemen kaldır";
+"brightness.reset.done" = "Karartma kaldırıldı";
+"brightness.help" = "Ekranın ışığı en düşüğe indikten sonra kaydırıcı çizgili bölgeye girer ve görüntünün kendisi karartılır. Ekran hiçbir zaman en düşük görünürlüğün altına inmez. Karartma penceresi her ekranda çalışır ve ekran görüntülerine yansımaz; imleç parlak kalır. Renk tablosu imleci de karartır ama her ekranda etkili değildir: MacBook'un kendi ekranında görünür bir etkisi yoktur.";
+"hotkey.brightnessDown" = "Parlaklık: azalt (imlecin olduğu ekran)";
+"hotkey.brightnessUp" = "Parlaklık: artır (imlecin olduğu ekran)";
+"hotkey.resetDimming" = "Parlaklık: karartmayı kaldır";
+"window.group.tools" = "Araçlar";
+"window.section.desktop" = "Masaüstü";
+"window.section.power" = "Güç";
+"window.section.network" = "Ağ";
+"window.subtitle.desktop" = "Pencere yerleştirme, Dock, kaydırma ve Finder anahtarları.";
+"window.subtitle.power" = "Uyanık tut, sunum modu ve zamanlayıcı.";
+"window.subtitle.network" = "DNS, engellenen siteler ve kurallar.";
+"health.section.attention" = "İlgi bekleyenler";
+"health.section.fine" = "Sorun yok";
+"audio.device" = "Cihaz";
+"caffeine.span" = "Süre";
+"timer.ending" = "Süre dolunca";
+
+/* Mic lock & Bluetooth */
+"micLock.title" = "Mikrofonu sabitle";
+"micLock.toggle" = "Mikrofonu sabitle";
+"micLock.toggle.detail" = "Bluetooth kulaklık bağlanınca macOS girişi kulaklığın mikrofonuna alır ve ses telefon kalitesine düşer. Lithe bu geçişi geri alır.";
+"micLock.preferred" = "Tercih edilen mikrofon";
+"micLock.preferred.builtIn" = "Dahili mikrofon";
+"micLock.preferred.builtInMissing" = "Dahili mikrofon (bu Mac'te yok)";
+"micLock.preferred.missing" = "Seçtiğin mikrofon (bağlı değil)";
+"micLock.state.guarding" = "Korunan mikrofon: %@";
+"micLock.state.chosen" = "Elle seçtiğin mikrofon korunuyor: %@. Bağlantısı kesilince tercih edilen mikrofona dönülür.";
+"micLock.state.waiting" = "Tercih edilen mikrofon bağlı değil; kilit şu an bir şey yapmıyor.";
+"micLock.state.noBuiltIn" = "Bu Mac'te dahili mikrofon yok. Listeden başka bir mikrofon seç.";
+"micLock.lastRevert" = "Son geri alma (%1$@): %2$@ → %3$@";
+"micLock.switchNow" = "Şimdi geç";
+"micLock.help" = "Yalnızca bir cihaz bağlandıktan sonraki ilk birkaç saniyede sistemin yaptığı geçiş geri alınır. Mikrofonu kendin seçersen (burada, panelde ya da Sistem Ayarları'nda) o seçime dokunulmaz: seçtiğin cihaz bağlı kaldıkça kilit onu korur, bağlantısı kesilince tercih edilen mikrofona döner.";
+"micLock.badge" = "Mikrofon sabit";
+"micLock.command.on" = "Mikrofonu sabitle";
+"micLock.command.off" = "Mikrofon sabitlemeyi kapat";
+"micLock.feedback.on" = "Mikrofon sabitlendi.";
+"micLock.feedback.off" = "Mikrofon sabitleme kapandı.";
+"headsets.title" = "Kulaklıklar";
+"headsets.panel.permission" = "Kulaklıklarını buradan bağla";
+"headsets.permission.request" = "İzin ver";
+"headsets.permission.needed" = "Eşleşmiş kulaklıkları görmek için Bluetooth izni gerekiyor.";
+"headsets.permission.denied" = "Bluetooth izni kapalı. Gizlilik ve Güvenlik > Bluetooth'tan Lithe'yi aç.";
+"headsets.permission.open" = "Sistem Ayarları'nı aç";
+"headsets.empty" = "Eşleşmiş Bluetooth kulaklık ya da hoparlör yok. Önce Sistem Ayarları > Bluetooth'tan eşleştir.";
+"headsets.help" = "Anahtarı açık olanlar panelde görünür. Paneldeki bir kulaklığa tıklayınca bağlanır ve ses çıkışı ona geçer; bağlıyken tıklayınca bağlantı kesilir. Kısayol son kullandığın kulaklığı bağlar ya da bağlantısını keser.";
+"headsets.disconnect" = "Bağlantıyı kes";
+"headsets.connect.help" = "Bağlan ve sesi buraya al";
+"headsets.state.connecting" = "Bağlanıyor…";
+"headsets.state.disconnecting" = "Bağlantı kesiliyor…";
+"headsets.state.failed" = "Bağlanamadı";
+"headsets.state.connected" = "Bağlı";
+"headsets.state.disconnected" = "Bağlı değil";
+"headsets.state.battery" = "Bağlı · %%%d";
+"headsets.command.connect" = "Kulaklığı bağla: %@";
+"headsets.command.disconnect" = "Kulaklığın bağlantısını kes: %@";
+"headsets.command.detail" = "Bluetooth";
+"headsets.feedback.connecting" = "Bağlanıyor: %@";
+"headsets.feedback.disconnecting" = "Bağlantı kesiliyor: %@";
+"headsets.feedback.none" = "Bağlanacak kulaklık yok.";
+"hotkey.toggleHeadset" = "Son kulaklığı bağla / bağlantısını kes";
+/* Virtual HiDPI display */
+"vhidpi.title" = "Sanal HiDPI";
+"vhidpi.badge.experimental" = "deneysel";
+"vhidpi.badge.notNeeded" = "gerek yok";
+"vhidpi.target" = "Görünen boyut";
+"vhidpi.help" = "macOS'un bu ekranda sunmadığı HiDPI'yi sanal bir ekranla sağlar: masaüstü iki kat çözünürlükte çizilir, bu ekran da onu yansıtarak gösterir. Açtıktan sonra 15 saniye içinde onaylamazsan her şey eski hâline döner. Onayladığın ayar bu ekran düzeninde her açılışta yeniden kurulur; bir kereliğine atlamak için Lithe açılırken Shift tuşunu basılı tut.";
+"vhidpi.notNeeded.help" = "Bu boyutların HiDPI hâli ekranın kendi mod listesinde zaten var; çözünürlük menüsünden seçebilirsin.";
+"vhidpi.virtualNote" = "Lithe'nin oluşturduğu sanal ekran. Görüntüsünü yansıtan ekran: %@. Kapatmak için o ekrandaki Sanal HiDPI anahtarını kullan.";
+"vhidpi.error.mirrored" = "Bu ekran başka bir ekranı yansıtıyor; önce yansıtmayı kapat.";
+"vhidpi.error.create" = "Sanal ekran oluşturulamadı.";
+"vhidpi.error.mode" = "Sanal ekran istenen HiDPI modunu sunmadı.";
+"vhidpi.error.mirror" = "Yansıtma kurulamadı; ekran eski hâlinde kaldı.";
+/* Built-in display & XDR */
+"builtin.section" = "Dahili ekran";
+"builtin.off" = "MacBook ekranını kapat";
+"builtin.help" = "Kapak açıkken yalnız harici ekranı kullanırsın. Harici ekran ayrılınca ya da Lithe kapanınca MacBook ekranı kendiliğinden geri açılır.";
+"builtin.detail.off" = "Harici ekran ayrılınca geri açılır";
+"builtin.needsExternal" = "Kapatabilmen için bir harici ekran bağlı olmalı.";
+"builtin.mirrored" = "Ekran yansıtılırken kapatılamaz.";
+"builtin.unavailable" = "Bu macOS sürümü ekranı kapatmaya izin vermiyor.";
+"builtin.failed" = "Ekran sunucusu değişikliği uygulamadı.";
+"xdr.section" = "100'ün üstü (XDR)";
+"xdr.allow" = "Parlaklık 100'ün üstüne çıkabilsin";
+"xdr.help" = "HDR destekli ekranlarda (MacBook Pro'nun XDR ekranı, Pro Display XDR, HDR'ı açık monitörler) kaydırıcı 150'ye uzar; 100'ün üstündeki çizgili bölge görüntüyü ekranın HDR için ayırdığı parlaklığa taşır. Pil %20'nin altına inince ya da Mac ısınınca kendiliğinden 100'e döner, Lithe kapanınca görüntü normale döner. Uzun süre bu bölgede kalmak ekranı ve Mac'i ısıtır, pili daha hızlı bitirir.";
+"xdr.extra" = "Ek parlaklık %%%d";
+"xdr.lift" = "100'e dön";
+"xdr.stopped.battery" = "Pil azaldığı için ek parlaklık kapandı.";
+"xdr.stopped.heat" = "Mac ısındığı için ek parlaklık kapandı.";
+"xdr.stopped.unavailable" = "Ekran HDR parlaklığına geçemedi, ek parlaklık kapandı.";
+/* Mouse & lid-closed awake */
+"mouse" = "Fare";
+"mouse.reverse.vertical" = "Dikey kaydırmayı ters çevir";
+"mouse.reverse.vertical.help" = "Yalnız fare tekerleği; trackpad ve Magic Mouse sistemdeki yönde kalır.";
+"mouse.reverse.horizontal" = "Yatay kaydırmayı ters çevir";
+"mouse.button.middle" = "Orta tuş";
+"mouse.button.back" = "Geri tuşu";
+"mouse.button.forward" = "İleri tuşu";
+"mouse.action.none" = "Hiçbiri";
+"mouse.action.back" = "Geri (⌘[)";
+"mouse.action.forward" = "İleri (⌘])";
+"mouse.action.missionControl" = "Mission Control";
+"mouse.action.appExpose" = "Uygulama Exposé";
+"mouse.action.launchpad" = "Launchpad / Uygulamalar";
+"mouse.action.showDesktop" = "Masaüstünü göster";
+"mouse.help" = "Hiçbiri seçili tuş her zamanki gibi çalışır. Ters çevirme kesintisiz kaydırma kapalıyken de çalışır; ikisi de Erişilebilirlik izni ister.";
+"lid.enable" = "Kapak kapalıyken de uyuma";
+"lid.enable.help" = "Uyanık tut açıkken kapağı kapatsan da Mac uyumaz, pildeyken bile. Açarken yönetici parolası sorulur.";
+"lid.threshold" = "Pil şunun altına inince bırak";
+"lid.percent" = "%%%d";
+"lid.status" = "Durum";
+"lid.status.off" = "Kapalı";
+"lid.status.waiting" = "Uyanık tut açılınca devreye girer";
+"lid.status.idle" = "Devrede değil";
+"lid.status.engaging" = "Parola bekleniyor…";
+"lid.status.on" = "Açık: kapak kapansa da uyumaz";
+"lid.status.releasing" = "Geri alınıyor…";
+"lid.status.stuck" = "Hâlâ açık";
+"lid.revert" = "Şimdi geri al";
+"lid.heat" = "Kapağı kapalı ama uyumayan bir Mac'i çantaya koyma: hava alamaz ve ısınır.";
+"lid.badge" = "Kapak kapalıyken de uyanık";
+"lid.prompt.engage" = "Lithe, Uyanık tut açıkken kapak kapansa da Mac'in uyumaması için bir sistem ayarını değiştirecek.";
+"lid.prompt.revert" = "Lithe, kapak kapanınca Mac'in yeniden uyuyabilmesi için sistem ayarını geri alacak.";
+"lid.prompt.recover" = "Lithe, kapak kapalıyken uyumama ayarı açıkken beklenmedik biçimde kapandı. Mac'in yeniden uyuyabilmesi için ayarı geri alacak.";
+"lid.notice.declined" = "Parola girilmedi; hiçbir şey değişmedi.";
+"lid.notice.failed" = "Ayar değiştirilemedi: %@";
+"lid.notice.lowBattery" = "Açılmadı: pil eşiğin altında.";
+"lid.notice.released" = "Pil eşiğin altına indi; kapak kapanınca Mac artık uyuyabilir.";
+"lid.notice.lost" = "Ayar Lithe dışında geri alındı; kapak kapanınca Mac uyur.";
+"lid.notice.stuck" = "Kapak kapalıyken uyumama hâlâ açık. Şimdi geri al; parola sorulur.";
+"lid.notice.recovered" = "Lithe beklenmedik biçimde kapandığında açık kalmıştı; geri alındı.";
+"lid.notify.title" = "Kapak kapalıyken uyuma kapatıldı";
+"lid.notify.body" = "Pil seviyesi: %%%d. Kapağı kapatırsan Mac artık uyur.";
+
+/* Bakım sayfasının başı ve karoları */
+"upkeep.summary.used" = "%%%d dolu";
+"upkeep.summary.free" = "Boş: %1$@ · Toplam: %2$@";
+"upkeep.summary.cleanable" = "Temizlenebilir";
+"upkeep.summary.notScanned" = "Henüz taranmadı";
+"upkeep.summary.lastScan" = "Son tarama: %@";
+"upkeep.tile.apps" = "%d uygulama";
+"upkeep.tile.repairs" = "%d onarım";
+
+/* Kenar çubuğu alt bilgi bağlantıları */
+"links.github" = "GitHub";
+"links.website" = "Web sitesi";
+"links.docs" = "Belgeler";
+
+/* Panel öğeleri: kısa adlar, adlar ve ne işe yaradıkları */
+"quick.keepMic" = "Mik. kilidi";
+"quick.headphones" = "Kulaklık";
+"quick.displayOff" = "Ekran kapalı";
+"quick.xdr" = "XDR";
+"panelItem.brightness.name" = "Parlaklık";
+"panelItem.brightness.detail" = "Panelin üstünde seçtiğin ekran";
+"panelItem.volume.name" = "Ses düzeyi";
+"panelItem.volume.detail" = "Çıkış aygıtı; kulaklıklar tek tıkla bağlanır";
+"panelItem.micMute.name" = "Mikrofonu sustur";
+"panelItem.micMute.detail" = "Girişi susturur ya da açar";
+"panelItem.keepAwake.name" = "Uyanık tut";
+"panelItem.keepAwake.detail" = "Süre menüsü ve kapak kapalıyken uyumama içinde";
+"panelItem.presentation.name" = "Sunum modu";
+"panelItem.presentation.detail" = "Dock'u ve masaüstü simgelerini gizler, uyanık tutar";
+"panelItem.smoothScroll.name" = "Kesintisiz kaydırma";
+"panelItem.smoothScroll.detail" = "Fare tekerleği yumuşak kayar";
+"panelItem.dockLock.name" = "Dock konumu";
+"panelItem.dockLock.detail" = "Dock'u bir ekranda tutar";
+"panelItem.dpi.name" = "DPI";
+"panelItem.dpi.detail" = "Engellenen siteler: otomatik, sürekli açık ya da kapalı";
+"panelItem.keepMic.name" = "Mikrofonu sabitle";
+"panelItem.keepMic.detail" = "Kulaklık bağlanınca girişin ona geçmesini engeller";
+"panelItem.headphones.name" = "Kulaklık";
+"panelItem.headphones.detail" = "Son kullandığın kulaklığı bağlar ya da bağlantısını keser";
+"panelItem.builtInDisplayOff.name" = "Dahili ekranı kapat";
+"panelItem.builtInDisplayOff.detail" = "Kapak açıkken MacBook ekranını kapatır";
+"panelItem.xdrBoost.name" = "XDR parlaklığı";
+"panelItem.xdrBoost.detail" = "HDR destekli ekranlarda 100'ün üstünde parlaklık";
+"panelItem.display.name" = "Ekran";
+"panelItem.display.detail" = "Çözünürlük, HiDPI ve yenileme hızı";
+"panelItem.profiles.name" = "Profiller";
+"panelItem.profiles.detail" = "Bağlı ekranlar için senaryolar, her biri tek tık";
+"panelItem.monitor.name" = "İzleme";
+"panelItem.monitor.detail" = "İşlemci, bellek ve işlemler";
+
+/* Paneli düzenleme */
+"panel.edit" = "Paneli düzenle";
+"panel.edit.done" = "Bitti";
+"panel.edit.reset" = "Sıfırla";
+"panel.edit.available" = "Eklenebilir";
+"panel.edit.available.help" = "Gizlediklerin burada bekler. Artı, birini geri koyar.";
+"panel.edit.hide" = "Kaldır: %@";
+"panel.edit.show" = "Ekle: %@";
+"panel.edit.empty" = "Panel boş. Eklenebilir bölümünden bir şey ekle.";
+
+/* Menü Çubuğu sayfası */
+"window.section.menuBar" = "Menü Çubuğu";
+"window.subtitle.menuBar" = "Menü çubuğu simgesinin altındaki panelde neyin, hangi sırayla görüneceğini seç.";
+"menuBar.sliders" = "Kaydırıcılar";
+"menuBar.switches" = "Hızlı anahtarlar";
+"menuBar.subjects" = "Konular";
+"menuBar.shown" = "Görünen: %1$d / %2$d";
+"menuBar.add" = "Ekle";
+"menuBar.restore" = "Varsayılana dön";
+"menuBar.footer" = "Panel bir satıra dört anahtar sığdırır, sonra yeni satıra geçer. Sırayı değiştirmek için satırı tutamağından sürükle; gizlediklerin Eklenebilir altında bekler.";
+"menuBar.moveUp" = "Yukarı taşı";
+"menuBar.moveDown" = "Aşağı taşı";
+
+/* HDR payı olmadan XDR */
+"xdr.unavailable" = "Bağlı ekranlarda şu an HDR payı yok. MacBook'un XDR ekranında kapağı açınca ya da HDR destekleyen bir monitörde Sistem Ayarları › Ekranlar'da 'Yüksek Dinamik Aralık'ı açınca kullanılabilir.";
+"xdr.openDisplays" = "Ekranlar ayarını aç";
+
+/* Kablodaki renk alt örnekleme */
+"link.subsampled.note" = "Renk alt örnekleme (%@) metni bulanık ya da pürüzlü gösterir. Bu HiDPI'nin sorunu değil: DisplayPort kablo (USB-C→DP), daha düşük yenileme hızı ya da monitörün kendi menüsündeki giriş ve renk ayarlarını dene.";
+
+/* Panel alt bilgisi ve sağlık */
+"panel.edit.open" = "Menüyü düzenle…";
+"panel.settings" = "Ayarlar… ⌘,";
+"health.audioCapture.silent" = "Ses kapalı, bu yüzden izin denenemedi. Bu bir sorun değil.";

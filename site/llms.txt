@@ -1,0 +1,26 @@
+# Lithe
+
+> Lithe is a free, open-source (MIT) menu bar app for macOS that adds what macOS leaves out: Retina (HiDPI) on any monitor, brightness past 100% and below zero, a real microphone mute, keep-awake with the lid closed, smooth wheel scrolling, a Dock that stays on one display, and access to sites your network blocks. It runs on macOS 14 Sonoma or later on Apple Silicon Macs.
+
+Install with Homebrew (`brew install --cask aliakpoyraz/tap/lithe`) or download the zip from GitHub Releases. Lithe has no account, no analytics and no update pings; its only request of its own is DNS-over-HTTPS to 1.1.1.1 or 8.8.8.8, and only for blocked domains whose rule asks for it. A command palette (⌥⌘K) reaches every feature.
+
+## Docs
+
+- [Lithe docs](https://lithe.aliakpoyraz.com/docs/): install, every feature, shortcuts, permissions, troubleshooting and how it works underneath
+- [Getting started](https://lithe.aliakpoyraz.com/docs/#getting-started): download, Homebrew install, first launch, requirements
+- [Features](https://lithe.aliakpoyraz.com/docs/#features): displays, brightness, sound, mouse and windows, Dock position, power, upkeep, network
+- [Permissions and privacy](https://lithe.aliakpoyraz.com/docs/#privacy): what Lithe asks for and why
+- [Troubleshooting](https://lithe.aliakpoyraz.com/docs/#troubleshooting): common problems and FAQ
+- [How it works](https://github.com/aliakpoyraz/lithe/blob/main/docs/how-it-works.md): the techniques behind each feature
+
+## Source
+
+- [GitHub repository](https://github.com/aliakpoyraz/lithe): source code, issues and README
+- [Releases](https://github.com/aliakpoyraz/lithe/releases/latest): the app as a zip
+- [Changelog](https://github.com/aliakpoyraz/lithe/blob/main/CHANGELOG.md)
+
+## Optional
+
+- [Türkçe site](https://lithe.aliakpoyraz.com/tr/): the same site in Turkish
+- [Türkçe belgeler](https://lithe.aliakpoyraz.com/tr/docs/)
+- [README in Turkish](https://github.com/aliakpoyraz/lithe/blob/main/README.tr.md)

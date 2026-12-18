@@ -1,0 +1,7 @@
+// Signing defaults. A release overrides these on the command line:
+//
+//   LITHE_SIGN_IDENTITY="Developer ID Application: ..." LITHE_TEAM_ID=ABCDE12345 ./release.sh
+//
+// Left as ad-hoc here so a fresh clone builds with no account and no setup.
+LITHE_SIGN_IDENTITY = -
+LITHE_TEAM_ID =
