@@ -57,6 +57,11 @@ struct LitheApp: App {
                 if lid.isEngaged {
                     Image(systemName: "laptopcomputer")
                 }
+                // A new version waiting: the one reminder that shows without
+                // opening anything, until the update window has been seen.
+                if UpdateService.shared.pendingVersion != nil {
+                    Image(systemName: "arrow.down.circle.fill")
+                }
             }
             .accessibilityLabel("Lithe")
         }

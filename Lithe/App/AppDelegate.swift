@@ -34,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         HeadsetService.shared.activateIfAllowed()
         VirtualDisplayService.shared.start()
         LidAwake.shared.recoverAtLaunch()
+        UpdateService.shared.start()
     }
 
     /// `lithe://window?section=<name>` opens the window on a given page,

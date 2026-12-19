@@ -398,7 +398,8 @@ The package tests run offline and cover the models (brightness, mic lock, mouse,
 lid-awake, panel layout), the upkeep safety gates, and the proxy, fragmenting and DoH.
 
 - The Xcode project is generated from `project.yml` by **xcodegen**; the version
-  number lives only there (`MARKETING_VERSION`).
+  number lives only there (`MARKETING_VERSION`, and `CURRENT_PROJECT_VERSION`, the
+  build number Sparkle compares).
 - Strings live in `tr.lproj` and `en.lproj`; every key must exist in both.
 - The visual language is a handful of rules at the top of `LitheDesign.swift`: colour
   says state rather than subject, spacing and type come from one scale, each kind of
@@ -406,18 +407,27 @@ lid-awake, panel layout), the upkeep safety gates, and the proxy, fragmenting an
   the scale and runs in CI before the build.
 - CI (`.github/workflows/ci.yml`) builds and runs the offline tests on every push.
 - Local builds are signed ad hoc, and macOS ties the Accessibility grant to the
-  signature, so every rebuild loses it until it is granted again.
+  signature, so every rebuild loses it until it is granted again. They also run
+  without the hardened runtime, whose library validation would refuse the ad-hoc
+  Sparkle.framework, and they never update themselves.
 
 ### Releasing
 
 ```bash
-./release.sh 1.0.0
+./release.sh 1.0.1
 ```
 
-Signs, notarizes, staples and zips the app into `dist/`. It needs, once, a
-**Developer ID Application** certificate and a notarization credential stored with
-`xcrun notarytool store-credentials`; the steps are at the top of `release.sh`. It
-packs with `ditto` rather than `zip`, which breaks the signature.
+Bump both versions in `project.yml` first. The script signs (Sparkle's helpers
+included), notarizes, staples and zips the app into `dist/`, and writes
+`dist/appcast.xml` with the zip's EdDSA signature. It needs, once, a **Developer ID
+Application** certificate, a notarization credential stored with
+`xcrun notarytool store-credentials`, and a Sparkle key made with `generate_keys
+--account lithe`; the steps are at the top of `release.sh`. It packs with `ditto`
+rather than `zip`, which breaks the signature.
+
+Upload the zip, its `.sha256` and `appcast.xml` to the GitHub release. Installed
+copies read `releases/latest/download/appcast.xml` once a day; an optional
+`release-notes/<version>.html` is what their update window shows.
 
 ## Not included
 

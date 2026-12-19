@@ -17,7 +17,17 @@
 #
 #      The app-specific password is made at appleid.apple.com, not your real one.
 #
-# Then:  ./release.sh 1.0
+#   3. A Sparkle EdDSA key in the keychain, under the account "lithe". Its
+#      public half is SUPublicEDKey in project.yml; every update is signed with
+#      the private half, and without it no installed copy will take an update:
+#
+#        build/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys --account lithe
+#
+#      Back the private key up (generate_keys -x <file> --account lithe) and
+#      keep it off this repository.
+#
+# Bump MARKETING_VERSION and CURRENT_PROJECT_VERSION in project.yml first: Sparkle
+# compares the build number. Then:  ./release.sh 1.0.1
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -38,6 +48,14 @@ if [ -z "$IDENTITY" ]; then
   exit 1
 fi
 TEAM_ID="${LITHE_TEAM_ID:-$(echo "$IDENTITY" | sed -E 's/.*\(([A-Z0-9]+)\)$/\1/')}"
+
+# project.yml is the one place the version lives; a release number that
+# disagrees with it would ship an app that calls itself something else.
+YML_VERSION=$(sed -nE 's/^ *MARKETING_VERSION: "([^"]+)"/\1/p' project.yml)
+if [ "$YML_VERSION" != "$VERSION" ]; then
+  echo "project.yml MARKETING_VERSION $YML_VERSION, istenen $VERSION. Önce project.yml'i güncelle (CURRENT_PROJECT_VERSION'u da artır)."
+  exit 1
+fi
 echo "İmza: $IDENTITY"
 echo "Ekip: $TEAM_ID"
 
@@ -59,11 +77,22 @@ xcodebuild \
   MARKETING_VERSION="$VERSION" \
   LITHE_SIGN_IDENTITY="$IDENTITY" \
   LITHE_TEAM_ID="$TEAM_ID" \
+  LITHE_HARDENED_RUNTIME=YES \
   build
 
 mkdir -p dist
 cp -R "build/Build/Products/Release/Lithe.app" dist/
 APP="dist/Lithe.app"
+
+# Sparkle paketten ad-hoc imzalı yardımcılarla geliyor; Xcode yalnız çerçevenin
+# kendisini imzalıyor. Noter içteki her çalıştırılabilir parçada Developer ID,
+# sertleştirilmiş çalışma zamanı ve zaman damgası istiyor, sıra içten dışa.
+# XPC servisleri yalnız sandbox'lı uygulamalar için; Lithe sandbox'sız, siliniyor.
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
+rm -rf "$SPARKLE/Versions/B/XPCServices" "$SPARKLE/XPCServices"
+for part in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app" "$SPARKLE"; do
+  codesign --force --options runtime --timestamp --sign "$IDENTITY" "$part"
+done
 
 # Xcode zaten imzaladı; yine de sertleştirilmiş çalışma zamanı ve zaman damgası
 # ile bir kez daha imzalanır. Noterleme ikisi de yoksa reddeder.
@@ -91,8 +120,12 @@ ditto -c -k --keepParent "$APP" "$ZIP"
 # Yalnız dosya adı: indiren kişi `shasum -c` ile kendi klasöründe doğrulasın.
 (cd dist && shasum -a 256 "Lithe-$VERSION.zip" | tee "Lithe-$VERSION.zip.sha256")
 
+# Sparkle'ın okuduğu besleme: zip'in EdDSA imzasıyla. Sürümle birlikte GitHub'a
+# yüklenir; uygulamalar releases/latest/download/appcast.xml'den okur.
+./scripts/appcast.sh "$VERSION" "$ZIP" > dist/appcast.xml
+
 echo
-echo "$ZIP hazır — imzalı, noterlenmiş, damgalanmış."
+echo "$ZIP hazır — imzalı, noterlenmiş, damgalanmış. dist/appcast.xml da."
 echo "Gatekeeper kontrolü:"
 spctl --assess --type execute --verbose=2 "$APP" || true
 

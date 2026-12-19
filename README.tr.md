@@ -269,9 +269,11 @@ ve sürüm çıkarma için [Nasıl çalışır](docs/how-it-works.md#development
 
 ## Gizlilik ve izinler
 
-Lithe'de hesap, analitik ve güncelleme yoklaması yok. Kendiliğinden yaptığı tek
-istek Cloudflare (1.1.1.1) ya da Google (8.8.8.8) üzerinden DNS-over-HTTPS'tir; o da
-yalnızca kuralı bunu isteyen engelli alan adları için.
+Lithe'de hesap ve analitik yok. Kendiliğinden yaptığı iki istek var: günde bir kez
+yeni sürüm var mı diye GitHub'daki sürüm listesine bakar (Ayarlar'dan kapatılır) ve
+Cloudflare (1.1.1.1) ya da Google (8.8.8.8) üzerinden DNS-over-HTTPS; o da yalnızca
+kuralı bunu isteyen engelli alan adları için. İkisi de bu Mac hakkında hiçbir şey
+göndermez. Güncellemeler kurulmadan önce EdDSA imzası ve Developer ID ile doğrulanır.
 
 İzinler, ihtiyaç duyan özelliği ilk kullandığında istenir; açılışta asla.
 

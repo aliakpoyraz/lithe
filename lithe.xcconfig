@@ -5,3 +5,6 @@
 // Left as ad-hoc here so a fresh clone builds with no account and no setup.
 LITHE_SIGN_IDENTITY = -
 LITHE_TEAM_ID =
+// Off for ad-hoc: library validation would refuse the ad-hoc Sparkle.framework
+// and the app would not start. Turn it on with a real identity.
+LITHE_HARDENED_RUNTIME = NO

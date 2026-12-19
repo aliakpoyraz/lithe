@@ -827,3 +827,14 @@ Geride bıraktığı dosyalar listelenir, sen onaylamadan hiçbir şey taşınma
 "panel.edit.open" = "Menüyü düzenle…";
 "panel.settings" = "Ayarlar… ⌘,";
 "health.audioCapture.silent" = "Ses kapalı, bu yüzden izin denenemedi. Bu bir sorun değil.";
+
+/* Güncellemeler */
+"updates.title" = "Güncellemeler";
+"updates.check" = "Güncellemeleri denetle";
+"updates.auto" = "Yeni sürümleri her gün denetle";
+"updates.version" = "Sürüm %@";
+"updates.lastCheck" = "Son denetim %@";
+"updates.privacy" = "Günde bir kez GitHub'daki sürüm listesine bakılır; bu Mac hakkında hiçbir şey gönderilmez. İndirilen sürüm kurulmadan önce imzası doğrulanır.";
+"updates.localBuild" = "Bu kopya yerel bir derleme; kendini güncellemez.";
+"updates.ready" = "Lithe %@ hazır";
+"updates.install" = "Güncelle";

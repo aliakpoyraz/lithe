@@ -826,3 +826,14 @@
 "panel.edit.open" = "Edit Menu…";
 "panel.settings" = "Settings… ⌘,";
 "health.audioCapture.silent" = "The sound is off, so the permission could not be tested. That is not a problem.";
+
+/* Updates */
+"updates.title" = "Updates";
+"updates.check" = "Check for Updates";
+"updates.auto" = "Check for new versions daily";
+"updates.version" = "Version %@";
+"updates.lastCheck" = "Last checked %@";
+"updates.privacy" = "Once a day Lithe reads the release list on GitHub; nothing about this Mac is sent. A download's signature is verified before it is installed.";
+"updates.localBuild" = "This copy is a local build and does not update itself.";
+"updates.ready" = "Lithe %@ is ready";
+"updates.install" = "Update";

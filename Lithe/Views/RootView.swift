@@ -41,6 +41,7 @@ struct RootView: View {
     private let micLock = MicLockService.shared
     private let headsets = HeadsetService.shared
     private let builtIn = BuiltInDisplayService.shared
+    private let updates = UpdateService.shared
     /// Observed, not just held: the DPI engine starting or stopping has to
     /// redraw its switch.
     @StateObject private var dpi = BypassStatus()
@@ -51,6 +52,9 @@ struct RootView: View {
         VStack(alignment: .leading, spacing: LitheDesign.m) {
             if let pending = center.pendingRevert {
                 revertBanner(pending)
+            }
+            if !editing, let version = updates.pendingVersion {
+                updateBanner(version)
             }
             if editing {
                 editor
@@ -818,6 +822,28 @@ struct RootView: View {
 
     private func show(_ item: PanelItem) {
         withAnimation(LitheDesign.spring) { layoutStore.update { $0.show(item) } }
+    }
+
+    // MARK: Update banner
+
+    /// A new version found on the schedule. One line and one button: the
+    /// button brings up Sparkle's window with the release notes and the install.
+    private func updateBanner(_ version: String) -> some View {
+        HStack(spacing: LitheDesign.s) {
+            Image(systemName: "arrow.down.circle.fill")
+                .font(LitheDesign.symbolFont)
+                .foregroundStyle(LitheTone.accent.color)
+            Text(L10n.t("updates.ready", version))
+                .font(LitheDesign.bodyFont)
+                .lineLimit(1)
+            Spacer(minLength: LitheDesign.s)
+            Button(L10n.t("updates.install")) { updates.checkNow() }
+                .litheButtonStyle(prominent: true)
+        }
+        .padding(.horizontal, LitheDesign.m)
+        .padding(.vertical, LitheDesign.s)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .litheGroup()
     }
 
     // MARK: Revert banner

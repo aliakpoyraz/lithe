@@ -154,6 +154,18 @@ enum CommandCatalog {
             finish(failed.isEmpty ? L10n.t("disks.ejected") : L10n.t("disks.busy", failed.joined(separator: ", ")))
         })
 
+        if UpdateService.shared.isEnabled {
+            items.append(CommandItem(
+                id: "updates",
+                title: L10n.t("updates.check"),
+                detail: L10n.t("updates.title"),
+                icon: "arrow.down.circle",
+                keywords: ["güncelle", "güncelleme", "update", "sürüm", "version", "yeni"]
+            ) {
+                UpdateService.shared.checkNow()
+            })
+        }
+
         guard let center else { return items }
 
         items.append(CommandItem(

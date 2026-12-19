@@ -41,11 +41,45 @@ struct SettingsView: View {
                 LitheToggleRow(L10n.t("settings.showHidden"), hint: L10n.t("settings.showHidden.help"), isOn: $settings.showHiddenModes)
             }
 
+            UpdatesCard()
+
             LitheCard(L10n.t("hotkeys"), symbol: "command", footer: L10n.t("hotkey.help")) {
                 HotkeysView()
             }
             .litheFullWidth()
 
+        }
+    }
+}
+
+/// New versions: the daily check, and a check on demand.
+private struct UpdatesCard: View {
+
+    private let updates = UpdateService.shared
+
+    var body: some View {
+        LitheCard(L10n.t("updates.title"), symbol: "arrow.down.circle", footer: L10n.t("updates.privacy")) {
+            if updates.isEnabled {
+                LitheToggleRow(L10n.t("updates.auto"), isOn: Binding(
+                    get: { updates.automaticallyChecks },
+                    set: { updates.automaticallyChecks = $0 }
+                ))
+                LitheSettingRow(L10n.t("updates.version", AppVersion.short), detail: lastCheck) {
+                    Button(L10n.t("updates.check")) { updates.checkNow() }
+                        .litheButtonStyle()
+                }
+            } else {
+                Text(L10n.t("updates.localBuild"))
+                    .font(LitheDesign.bodyFont)
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, LitheDesign.s)
+            }
+        }
+    }
+
+    private var lastCheck: String? {
+        updates.lastCheck.map {
+            L10n.t("updates.lastCheck", $0.formatted(.relative(presentation: .named)))
         }
     }
 }

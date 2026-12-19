@@ -193,9 +193,12 @@ Xcode is required; the Command Line Tools alone cannot build an app bundle. See
 
 ## Privacy and permissions
 
-Lithe has no account, no analytics and no update pings. The only request it makes
-on its own is DNS-over-HTTPS to Cloudflare (1.1.1.1) or Google (8.8.8.8), and only
-for blocked domains whose rule asks for it.
+Lithe has no account and no analytics. It makes two requests of its own: once a
+day it reads the release list on GitHub to see whether there is a new version
+(Settings turns this off), and DNS-over-HTTPS to Cloudflare (1.1.1.1) or Google
+(8.8.8.8), only for blocked domains whose rule asks for it. Neither sends anything
+about your Mac. Updates are checked against an EdDSA signature and the Developer ID
+before they are installed.
 
 Permissions are asked for when you first use the feature that needs them, never at launch.
 
