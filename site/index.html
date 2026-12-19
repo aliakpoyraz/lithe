@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lithe: everything macOS left out, in one menu bar app</title>
-  <meta name="description" content="Lithe is a free, open-source menu bar app for macOS. Retina on any monitor, brightness past 100% and below zero, a real mic mute, keep-awake with the lid closed and a Dock that stays put.">
+  <title>Lithe for Mac: everything macOS left out, in one menu bar app</title>
+  <meta name="description" content="Lithe for Mac is a free, open-source menu bar app: Retina on any monitor, brightness past 100% and below zero, a real mic mute and lid-closed keep-awake.">
   <link rel="canonical" href="https://lithe.aliakpoyraz.com/">
   <link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/">
   <link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <meta property="og:url" content="https://lithe.aliakpoyraz.com/">
-  <meta property="og:title" content="Lithe: everything macOS left out, in one menu bar app">
+  <meta property="og:title" content="Lithe for Mac: everything macOS left out, in one menu bar app">
   <meta property="og:description" content="Free and open source. Retina on any monitor, brightness past 100% and below zero, a real mic mute, keep-awake with the lid closed.">
   <meta property="og:image" content="https://lithe.aliakpoyraz.com/assets/og-en.png">
   <meta property="og:image:width" content="1200">
@@ -30,20 +30,161 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Lithe",
-    "operatingSystem": "macOS 14 or later",
-    "applicationCategory": "UtilitiesApplication",
-    "url": "https://lithe.aliakpoyraz.com/",
-    "image": "https://lithe.aliakpoyraz.com/assets/icon.png",
-    "downloadUrl": "https://github.com/aliakpoyraz/lithe/releases/latest",
-    "license": "https://opensource.org/licenses/MIT",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "name": "Ali Akpoyraz" }
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://lithe.aliakpoyraz.com/#website",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "name": "Lithe",
+      "alternateName": [
+        "Lithe for Mac",
+        "Lithe macOS menu bar app"
+      ],
+      "inLanguage": [
+        "en",
+        "tr"
+      ],
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lithe.aliakpoyraz.com/#author",
+      "name": "Ali Akpoyraz",
+      "url": "https://github.com/aliakpoyraz",
+      "sameAs": [
+        "https://github.com/aliakpoyraz"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lithe.aliakpoyraz.com/#app",
+      "name": "Lithe",
+      "alternateName": "Lithe for Mac",
+      "description": "Lithe is a free, open-source (MIT) menu bar app for macOS that restores the Retina (HiDPI) modes macOS hides on external monitors, takes brightness past 100% on XDR displays and below zero on any screen, mutes the microphone system-wide, keeps a Mac awake with the lid closed, smooths mouse-wheel scrolling, keeps the Dock on one display and reopens sites blocked by DPI filtering.",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Menu bar utility",
+      "operatingSystem": "macOS 14 Sonoma or later",
+      "processorRequirements": "Apple Silicon (arm64)",
+      "softwareVersion": "1.0.0", "datePublished": "2026-12-18",
+      "releaseNotes": "https://github.com/aliakpoyraz/lithe/releases/tag/v1.0.0",
+      "downloadUrl": "https://github.com/aliakpoyraz/lithe/releases/latest",
+      "installUrl": "https://lithe.aliakpoyraz.com/docs/#install",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://lithe.aliakpoyraz.com/assets/icon.png",
+      "screenshot": [
+        "https://lithe.aliakpoyraz.com/assets/og-en.png",
+        "https://raw.githubusercontent.com/aliakpoyraz/lithe/main/docs/assets/screens/brightness.webp",
+        "https://raw.githubusercontent.com/aliakpoyraz/lithe/main/docs/assets/screens/dock.webp",
+        "https://raw.githubusercontent.com/aliakpoyraz/lithe/main/docs/assets/screens/keep-awake.webp"
+      ],
+      "featureList": [
+        "HiDPI (Retina) modes on external monitors, including with the MacBook lid closed",
+        "HiDPI through a 2x virtual display for monitors macOS will not scale",
+        "Brightness up to 150% on XDR displays and software dimming below the backlight minimum",
+        "DDC/CI brightness control for external monitors",
+        "System-wide microphone mute (Option-Command-M)",
+        "Keeps the built-in microphone when AirPods connect",
+        "Keep-awake with the lid closed, even on battery, with a battery threshold",
+        "Smooth mouse-wheel scrolling and separate mouse scroll direction",
+        "Dock pinned to one display",
+        "Opening sites blocked by DPI filtering through a local proxy, without a VPN",
+        "Disk analysis, cleaning to the Trash, uninstaller and five system repairs",
+        "Command palette (Option-Command-K) and window tiling"
+      ],
+      "inLanguage": [
+        "en",
+        "tr"
+      ],
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "sameAs": [
+        "https://github.com/aliakpoyraz/lithe",
+        "https://github.com/aliakpoyraz/lithe/releases",
+        "https://github.com/aliakpoyraz/homebrew-tap",
+        "https://www.producthunt.com/products/lithe-2"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://lithe.aliakpoyraz.com/#source",
+      "name": "Lithe source code",
+      "codeRepository": "https://github.com/aliakpoyraz/lithe",
+      "programmingLanguage": [
+        "Swift",
+        "SwiftUI"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": {
+        "@id": "https://lithe.aliakpoyraz.com/#app"
+      },
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lithe.aliakpoyraz.com/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Lithe free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Lithe is MIT licensed, with no Pro tier, no trial and no account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Lithe work on Intel Macs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Lithe needs macOS 14 Sonoma or later on an Apple Silicon Mac; releases are built for Apple Silicon (arm64) only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Lithe safe to install?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every release is signed with Developer ID, notarised by Apple and ships with a .sha256 checksum, and the full source is on GitHub. Every risky change Lithe makes to macOS comes with a way back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the blocked-sites feature a VPN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nothing leaves your Mac through a third-party server. Lithe only changes how the first packet to a listed site is split. Sites blocked by IP address cannot be opened this way; those need a VPN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn’t Lithe on the Mac App Store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The App Store requires the sandbox, and most of what Lithe does is forbidden inside it: the window server’s private mode list, event taps, the system proxy, DDC, cleaning across your home folder, administrator scripts."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -213,6 +354,7 @@
             </div>
           </div>
           <p class="fine show__foot">Modes macOS has not verified roll back after 15 seconds unless you keep them.</p>
+          <p class="fine"><a href="guides/external-monitor-blurry-lid-closed/">Guide: a blurry monitor with the lid closed</a> · <a href="guides/enable-hidpi-external-monitor/">Guide: HiDPI on a 1440p monitor</a> · <a href="docs/#private-mode-list">How it works</a></p>
         </div>
 
         <div class="stage stage--show stage--toast" id="stage-hidpi" data-demo="hidpi" data-tab="lid" data-lid="open" data-q="sharp" data-read="1" data-count="0" data-virt="off" data-toast="off" data-sel="2" data-press="off" role="img" aria-label="Illustration: an external monitor and a laptop. When the lid closes, a magnifier shows the monitor’s text turning coarse. Lithe restores the HiDPI mode and the text turns sharp again.">
@@ -286,6 +428,7 @@
             </div>
           </div>
           <p class="fine show__foot">Lithe never moves the pointer.</p>
+          <p class="fine"><a href="guides/stop-dock-moving-to-other-monitor/">Guide: stop the Dock moving to another display</a> · <a href="docs/#dock-lock">How it works</a></p>
         </div>
 
         <div class="stage stage--show" id="stage-dock" data-demo="dock" data-mode="off" data-dock="monitor" data-band="off" data-push="off" role="img" aria-label="Illustration: an external monitor above a laptop. The pointer moves down to the laptop’s bottom edge, and the Dock either jumps there or stays on the main display, depending on the mode.">
@@ -336,6 +479,7 @@
           </div>
           <h3 class="h3">Brightness past 100% and below zero</h3>
           <p>Past the backlight’s minimum, the picture itself dims, down to a floor you set. On XDR panels the slider reaches 150% for a sunny room.</p>
+          <p class="fine"><a href="guides/dim-external-monitor-below-minimum/">Guide: dim a monitor below its minimum</a> · <a href="docs/#beyond-the-panel">How it works</a></p>
         </article>
 
         <article class="tile">
@@ -360,7 +504,8 @@
             </div>
           </div>
           <h3 class="h3">Keep the good mic</h3>
-          <p>When AirPods connect, macOS moves the input to them and drops your music to call quality. Lithe undoes that automatic switch. A choice you make yourself is left alone.</p>
+          <p>Lithe keeps the built-in microphone as the input when AirPods connect. On its own, macOS moves the input to them and drops your music to call quality. A choice you make yourself is left alone.</p>
+          <p class="fine"><a href="guides/stop-airpods-switching-mac-microphone/">Guide: stop AirPods taking over the mic</a> · <a href="docs/#good-mic">How it works</a></p>
         </article>
 
         <article class="tile">
@@ -382,6 +527,7 @@
           </div>
           <h3 class="h3">A real mic mute</h3>
           <p><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd> mutes the input device itself, system-wide, with a menu bar indicator while it is muted.</p>
+          <p class="fine"><a href="guides/mute-microphone-mac-shortcut/">Guide: a mic mute shortcut for the Mac</a> · <a href="docs/#sound">How it works</a></p>
         </article>
 
         <article class="tile">
@@ -397,7 +543,8 @@
             <p class="stage__foot">Normal sleep comes back under 10%</p>
           </div>
           <h3 class="h3">Awake with the lid closed, even on battery</h3>
-          <p>For the render that has to finish in your bag. A small watchdog restores normal sleep when the battery drops under your threshold.</p>
+          <p>Lithe keeps a MacBook awake with the lid closed, even on battery, so an export can finish in your bag. A small root watchdog restores normal sleep when the battery drops under your threshold (10% by default) or when Lithe quits.</p>
+          <p class="fine"><a href="guides/keep-mac-awake-lid-closed-battery/">Guide: keep a MacBook awake with the lid closed</a> · <a href="docs/#lid-awake">How it works</a></p>
         </article>
 
         <article class="tile">
@@ -415,6 +562,7 @@
           </div>
           <h3 class="h3">Smooth wheel scrolling</h3>
           <p>Each step of the wheel is spread over the next frames, on the display’s own refresh. Reverse the wheel on its own while the trackpad keeps natural scrolling.</p>
+          <p class="fine"><a href="guides/smooth-scrolling-mouse-mac/">Guide: smooth scrolling with a mouse</a> · <a href="docs/#smooth-scrolling">How it works</a></p>
         </article>
 
         <article class="tile">
@@ -435,9 +583,36 @@
           <h3 class="h3">Sites your network blocks, open again</h3>
           <p>Some networks block a site by reading its name in the first packet. For the domains you list, and only those, Lithe splits that packet so the filter misses the name. Not a VPN: nothing slowed down, and everything else passes straight through.</p>
           <p class="fine">Sites blocked by IP address need a VPN.</p>
+          <p class="fine"><a href="docs/#blocked-sites">How it works</a></p>
         </article>
 
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-after" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="compare-title" class="h2">Before and after</h2>
+        <p class="lead">Lithe for Mac is a free, open-source menu bar app for macOS 14 Sonoma or later on Apple Silicon. This is what changes on a Mac when it runs.</p>
+      </div>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Situation</th><th scope="col">macOS on its own</th><th scope="col">With Lithe</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="guides/external-monitor-blurry-lid-closed/">Lid closed, external monitor no longer Retina</a></th><td>The mode is gone from the list</td><td>Found in the window server’s own list and applied</td></tr>
+          <tr><th scope="row"><a href="guides/enable-hidpi-external-monitor/">A monitor that never offers HiDPI</a></th><td>Blurry or tiny, pick one</td><td>Rendered at 2× through a virtual display</td></tr>
+          <tr><th scope="row"><a href="guides/dim-external-monitor-below-minimum/">Monitor still too bright at its lowest</a></th><td>Nothing below the minimum</td><td>The picture dims further, down to a floor you set</td></tr>
+          <tr><th scope="row">A sunny room on an XDR MacBook</th><td>100% is the ceiling</td><td>Up to 150%</td></tr>
+          <tr><th scope="row"><a href="guides/stop-airpods-switching-mac-microphone/">AirPods connect mid-song</a></th><td>Input jumps to them, music drops to call quality</td><td>Input stays on the built-in mic</td></tr>
+          <tr><th scope="row"><a href="guides/mute-microphone-mac-shortcut/">Muting in a meeting</a></th><td>Every app has its own button</td><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd>, system-wide, the device itself</td></tr>
+          <tr><th scope="row"><a href="guides/smooth-scrolling-mouse-mac/">The wheel scrolls in jumps</a></th><td>Nothing to change</td><td>Smooth, and its own direction</td></tr>
+          <tr><th scope="row"><a href="guides/stop-dock-moving-to-other-monitor/">The Dock escapes to the laptop screen</a></th><td>No setting for it</td><td>Pinned to the main display</td></tr>
+          <tr><th scope="row"><a href="guides/keep-mac-awake-lid-closed-battery/">Lid closed on battery</a></th><td>Sleeps, the export stops</td><td>Stays awake until the battery threshold</td></tr>
+          <tr><th scope="row">The disk is full</th><td>Guess what takes the space</td><td>Your home folder measured in seconds, biggest first</td></tr>
+          <tr><th scope="row">A site the network blocks</th><td>A VPN that slows everything</td><td>Opens, only that domain is touched</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine show__foot">Step by step: <a href="guides/">all guides</a>.</p>
     </div>
   </section>
 
@@ -489,6 +664,22 @@
     </div>
   </section>
 
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap undo">
+      <div>
+        <h2 id="faq-title" class="h2">Questions</h2>
+        <p class="lead">More answers, troubleshooting included, are in the <a href="docs/#troubleshooting">docs</a>.</p>
+      </div>
+      <dl class="undo__list">
+        <div class="undo__row"><dt>Is Lithe free?</dt><dd>Yes. Lithe is MIT licensed, with no Pro tier, no trial and no account.</dd></div>
+        <div class="undo__row"><dt>Does Lithe work on Intel Macs?</dt><dd>No. Lithe needs macOS 14 Sonoma or later on an Apple Silicon Mac; releases are built for Apple Silicon (arm64) only.</dd></div>
+        <div class="undo__row"><dt>Is Lithe safe to install?</dt><dd>Every release is signed with Developer ID, notarised by Apple and ships with a .sha256 checksum, and the full source is on GitHub. Every risky change Lithe makes to macOS comes with a way back.</dd></div>
+        <div class="undo__row"><dt>Is the blocked-sites feature a VPN?</dt><dd>No. Nothing leaves your Mac through a third-party server. Lithe only changes how the first packet to a listed site is split. Sites blocked by IP address cannot be opened this way; those need a VPN.</dd></div>
+        <div class="undo__row"><dt>Why isn’t Lithe on the Mac App Store?</dt><dd>The App Store requires the sandbox, and most of what Lithe does is forbidden inside it: the window server’s private mode list, event taps, the system proxy, DDC, cleaning across your home folder, administrator scripts.</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="section" id="install" aria-labelledby="install-title">
     <div class="wrap">
       <h2 id="install-title" class="h2">Install</h2>
@@ -505,6 +696,7 @@
         <div class="method">
           <h3 class="h3">Download</h3>
           <p>Get the latest release, move Lithe.app to Applications and open it. Lithe lives in the menu bar.</p>
+          <p class="fine">Latest: Lithe <span data-version>1.0.0</span>, released <time data-released datetime="2026-12-18">18 Dec 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.0.0">Release notes</a></p>
           <a class="btn btn--dark" href="https://github.com/aliakpoyraz/lithe/releases/latest">Download</a>
         </div>
       </div>
@@ -523,8 +715,10 @@
     <p class="foot__brand"><img src="assets/lithe-icon.svg" alt="" width="24" height="24"><span><i>lithe</i> (adj.) light, supple, quick on its feet.</span></p>
     <nav class="foot__nav" aria-label="Footer">
       <a class="link" href="docs/">Docs</a>
+      <a class="link" href="guides/">Guides</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe">GitHub</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe/releases">Releases</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/issues">Report a bug</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe#license">MIT License</a>
     </nav>
     <p class="foot__copy">© 2026 Ali Akpoyraz</p>

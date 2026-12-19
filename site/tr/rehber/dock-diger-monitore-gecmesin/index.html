@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dock diğer monitöre geçmesin · Lithe for Mac</title>
+  <meta name="description" content="macOS Dock’u imlecin dayandığı ekrana taşır. Lithe for Mac Dock’u imleci hiç oynatmadan ana ekranda tutar ya da kenara dokununca getirir.">
+  <link rel="canonical" href="https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/">
+  <link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/">
+  <link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/">
+  <link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lithe">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/">
+  <meta property="og:title" content="Dock diğer monitöre geçmesin · Lithe for Mac">
+  <meta property="og:description" content="macOS Dock’u imlecin dayandığı ekrana taşır. Lithe for Mac Dock’u imleci hiç oynatmadan ana ekranda tutar ya da kenara dokununca getirir.">
+  <meta property="og:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lithe simgesi ve yazısı, yanında şu satır: macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
+  <link rel="preload" href="../../../assets/fonts/outfit-500-lithe.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script src="../../../script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/#article",
+      "headline": "Mac’te Dock’un diğer monitöre geçmesi nasıl engellenir?",
+      "description": "macOS Dock’u imlecin dayandığı ekrana taşır. Lithe for Mac Dock’u imleci hiç oynatmadan ana ekranda tutar ya da kenara dokununca getirir.",
+      "url": "https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/",
+      "mainEntityOfPage": "https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/",
+      "inLanguage": "tr",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "image": "https://lithe.aliakpoyraz.com/assets/og-tr.png",
+      "proficiencyLevel": "Beginner",
+      "about": {
+        "@id": "https://lithe.aliakpoyraz.com/#app"
+      },
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "isPartOf": {
+        "@id": "https://lithe.aliakpoyraz.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Lithe",
+          "item": "https://lithe.aliakpoyraz.com/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rehberler",
+          "item": "https://lithe.aliakpoyraz.com/tr/rehber/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mac’te Dock’un diğer monitöre geçmesi nasıl engellenir?",
+          "item": "https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lithe imlecimi oynatır mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Lithe hiçbir modda imleci oynatmaz; yalnızca diğer ekranların Dock kenarı boyunca yapılan imleç hareketlerini atar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dock’u yine de diğer ekrana getirebilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet, Kenara dokununca modunda: herhangi bir ekranın Dock kenarına dokunman Dock’u oraya getirmeye yeter, bastırmana gerek yok."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Neden Erişilebilirlik izni gerekiyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "İmleç hareketlerini okumak bir olay dinleyicisi (event tap) ister, macOS da bunu yalnızca onaylı bir uygulamaya verir. İzin uygulamanın imzasına bağlıdır ve her sürüm aynı imzayı taşıdığı için güncellemelerde korunur."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lithe.aliakpoyraz.com/#app",
+      "name": "Lithe",
+      "alternateName": "Lithe for Mac",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 Sonoma or later",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lithe.aliakpoyraz.com/#author",
+      "name": "Ali Akpoyraz",
+      "url": "https://github.com/aliakpoyraz",
+      "sameAs": [
+        "https://github.com/aliakpoyraz"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="brand" href="../../" aria-label="Lithe ana sayfa">
+      <img class="brand__icon" src="../../../assets/lithe-icon.svg" alt="" width="30" height="30">
+      <span class="brand__word">lithe</span>
+    </a>
+    <nav class="bar__nav" aria-label="Ana menü">
+      <a class="link" href="../../docs/">Belgeler</a>
+      <a class="link bar__gh" href="https://github.com/aliakpoyraz/lithe" aria-label="GitHub"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <span class="lang" role="group" aria-label="Dil">
+        <a href="../../../guides/stop-dock-moving-to-other-monitor/" hreflang="en" lang="en" title="English">EN</a><span aria-hidden="true">·</span><span aria-current="true">TR</span>
+      </span>
+      <a class="btn btn--dark btn--sm" href="https://github.com/aliakpoyraz/lithe/releases/latest">İndir</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap docs">
+
+  <details class="toc" open>
+    <summary>Bu sayfada</summary>
+    <ol>
+      <li><a href="#why">Neden oluyor</a></li>
+      <li><a href="#macos">macOS’un kendi yolu</a></li>
+      <li><a href="#with-lithe">Lithe ile çözüm</a></li>
+      <li><a href="#faq">Sık sorulanlar</a></li>
+      <li><a href="#related">Diğer rehberler</a></li>
+    </ol>
+  </details>
+
+  <article class="doc">
+    <nav class="fine crumbs" aria-label="Sayfa yolu"><a href="../../">Lithe</a> / <a href="../">Rehberler</a></nav>
+    <h1 class="doc__title">Mac’te Dock’un diğer monitöre geçmesi nasıl engellenir?</h1>
+    <p class="lead">macOS, Dock’u imlecin Dock kenarında dayandığı ekrana taşır; laptop bir monitörün altındaysa imleç tam da oraya iner. Ücretsiz bir menü çubuğu uygulaması olan Lithe for Mac, Dock’u ana ekrana sabitler ya da herhangi bir ekranın kenarına hafifçe dokununca oraya getirir.</p>
+    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.0.0</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
+
+    <h2 id="why"><a href="#why">Neden oluyor</a></h2>
+    <p>Laptop harici bir monitörün altındaysa laptop ekranının Dock kenarı alt kenarıdır; imleci aşağı ittiğinde tam da oraya iner. Oraya dayadığında Dock atlar.</p>
+    <p><em>Ana ekranda</em> modunda Lithe, diğer ekranların Dock kenarı boyunca uzanan 10 noktalık bir şeritteki imleç hareketlerini atar. Bir kenarın, başka bir ekranın devam ettiği kısımları (laptopun üstündeki monitörün alt kenarı gibi) geçit sayılır ve bunlara dokunulmaz. Bunu yalnızca olay atan, oturum düzeyinde bir olay dinleyicisiyle yapar.</p>
+
+    <h2 id="macos"><a href="#macos">macOS’un kendi yolu</a></h2>
+    <p>macOS’ta Dock’u tek ekranda tutan bir ayar yok. Ekranlara ayrı Spaces veren ayarı kapatmak eskiden sıçramayı durdururdu, artık durdurmuyor.</p>
+
+    <h2 id="with-lithe"><a href="#with-lithe">Lithe ile çözüm</a></h2>
+    <ol>
+      <li>Lithe’yi Homebrew ile kur (<code>brew install --cask aliakpoyraz/tap/lithe</code>) ya da GitHub Releases’tan indirip Uygulamalar klasörüne taşı. Lithe menü çubuğunda yaşar.</li>
+      <li><strong>Lithe’yi Aç</strong> deyip <strong>Masaüstü</strong> sayfasına geç ve <strong>Dock konumu</strong> ayarını <strong>Ana ekranda</strong> ya da <strong>Kenara dokununca</strong> yap.</li>
+      <li>Lithe isteyince Erişilebilirlik iznini ver.</li>
+      <li>İmleci laptopun alt kenarına bastır: Dock ana ekranda kalır.</li>
+      <li>Modu istediğin an paneldeki Dock denetiminden değiştir.</li>
+    </ol>
+    <div class="actions">
+      <a class="btn btn--dark" href="https://github.com/aliakpoyraz/lithe/releases/latest">İndir</a>
+      <div class="cmd">
+        <code class="cmd__code">brew install --cask aliakpoyraz/tap/lithe</code>
+        <button class="cmd__copy" type="button" data-copy="brew install --cask aliakpoyraz/tap/lithe" aria-label="Homebrew komutunu kopyala">Kopyala</button>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </div>
+    <p>Nasıl çalıştığı, Lithe belgelerinde: <a href="../../docs/#dock-lock">Dock kilidi</a> · <a href="../../docs/#dock">Dock konumu</a>.</p>
+
+    <h2 id="faq"><a href="#faq">Sık sorulanlar</a></h2>
+    <h3 id="faq-1"><a href="#faq-1">Lithe imlecimi oynatır mı?</a></h3>
+    <p>Hayır. Lithe hiçbir modda imleci oynatmaz; yalnızca diğer ekranların Dock kenarı boyunca yapılan imleç hareketlerini atar.</p>
+    <h3 id="faq-2"><a href="#faq-2">Dock’u yine de diğer ekrana getirebilir miyim?</a></h3>
+    <p>Evet, <em>Kenara dokununca</em> modunda: herhangi bir ekranın Dock kenarına dokunman Dock’u oraya getirmeye yeter, bastırmana gerek yok.</p>
+    <h3 id="faq-3"><a href="#faq-3">Neden Erişilebilirlik izni gerekiyor?</a></h3>
+    <p>İmleç hareketlerini okumak bir olay dinleyicisi (event tap) ister, macOS da bunu yalnızca onaylı bir uygulamaya verir. İzin uygulamanın imzasına bağlıdır ve her sürüm aynı imzayı taşıdığı için güncellemelerde korunur.</p>
+
+    <h2 id="related"><a href="#related">Diğer rehberler</a></h2>
+    <ul>
+      <li><a href="../mac-fare-akici-kaydirma/">Mac’te fare tekerleğiyle akıcı kaydırma nasıl yapılır?</a></li>
+      <li><a href="../harici-monitorde-hidpi-acma/">Mac’te 1440p harici monitörde HiDPI nasıl açılır?</a></li>
+      <li><a href="../kapak-kapaliyken-harici-monitor-bulanik/">MacBook’un kapağı kapalıyken harici monitör neden bulanık?</a></li>
+      <li><a href="../">Tüm rehberler</a></li>
+    </ul>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p class="foot__brand"><img src="../../../assets/lithe-icon.svg" alt="" width="24" height="24"><span><i>lithe</i> (İng.) hafif, esnek, çevik.</span></p>
+    <nav class="foot__nav" aria-label="Alt menü">
+      <a class="link" href="../../docs/">Belgeler</a>
+      <a class="link" href="../">Rehberler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe">GitHub</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/releases">Sürümler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/issues">Hata bildir</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe#license">MIT Lisansı</a>
+    </nav>
+    <p class="foot__copy">© 2026 Ali Akpoyraz</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lithe docs: install, features and how it works</title>
+  <title>Lithe for Mac docs: install, features and how it works</title>
   <meta name="description" content="Install Lithe, learn what every part of it does, and read how it works underneath: displays, brightness, sound, Dock, power, upkeep and network.">
   <link rel="canonical" href="https://lithe.aliakpoyraz.com/docs/">
   <link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/docs/">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <meta property="og:url" content="https://lithe.aliakpoyraz.com/docs/">
-  <meta property="og:title" content="Lithe docs: install, features and how it works">
+  <meta property="og:title" content="Lithe for Mac docs: install, features and how it works">
   <meta property="og:description" content="Install Lithe, learn what every part of it does, and read how it works underneath.">
   <meta property="og:image" content="https://lithe.aliakpoyraz.com/assets/og-en.png">
   <meta property="og:image:width" content="1200">
@@ -29,6 +29,150 @@
   <link rel="preload" href="../assets/fonts/outfit-500-lithe.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <script src="../script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lithe.aliakpoyraz.com/#app",
+      "name": "Lithe",
+      "alternateName": "Lithe for Mac",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 Sonoma or later",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lithe.aliakpoyraz.com/#author",
+      "name": "Ali Akpoyraz",
+      "url": "https://github.com/aliakpoyraz",
+      "sameAs": [
+        "https://github.com/aliakpoyraz"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://lithe.aliakpoyraz.com/docs/#article",
+      "headline": "Lithe for Mac docs: install, features and how it works",
+      "description": "How to install Lithe, what every part of it does, and how it works underneath: displays, brightness, sound, Dock, power, upkeep and network.",
+      "url": "https://lithe.aliakpoyraz.com/docs/",
+      "mainEntityOfPage": "https://lithe.aliakpoyraz.com/docs/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "proficiencyLevel": "Beginner",
+      "about": {
+        "@id": "https://lithe.aliakpoyraz.com/#app"
+      },
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "isPartOf": {
+        "@id": "https://lithe.aliakpoyraz.com/#website"
+      },
+      "image": "https://lithe.aliakpoyraz.com/assets/og-en.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Lithe",
+          "item": "https://lithe.aliakpoyraz.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://lithe.aliakpoyraz.com/docs/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lithe.aliakpoyraz.com/docs/#troubleshooting",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Lithe really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is MIT licensed, with no Pro tier, no trial and no account. If it saves you a few app purchases, a star on GitHub is the best thanks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn’t it on the Mac App Store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The App Store requires the sandbox, and most of what Lithe does is forbidden inside it: the window server’s private mode list, event taps, the system proxy, DDC, cleaning across your home folder, administrator scripts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the DPI feature a VPN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nothing leaves your Mac through a third-party server. Lithe only changes how the first packet to a listed site is split. Sites blocked by IP address cannot be opened this way; those need a VPN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A listed site still does not open.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run Test on it first. If it still fails, switch the method from Standard to Alternative 1 (random cut) or Alternative 2 (TLS record fragmentation)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The screen stayed too dark.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press ⌃⌥⌘0, or quit Lithe. The picture never goes below the floor you chose in settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Text looks soft on my external monitor.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Displays page shows both causes. Either the mode is a fractional scale (labelled scaled · soft: pick a clean 2× one), or the cable link has dropped to YCbCr 4:2:2, which no software can change; try the monitor’s own menu, another cable or another port. More in the pixel-grid check and the cable signal readout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Scrolling or tiling stopped working after an update.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS ties the Accessibility grant to the app’s signature. Every release carries the same one, so the grant survives updates; a build of your own is signed differently and needs it again. Remove Lithe under System Settings → Privacy & Security → Accessibility with the minus button and add it again with the plus button. The Health page flags this for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I uninstall it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quit Lithe and move it to the Trash. Lithe puts the system proxy back when it quits, so nothing is left running. For a clean slate, also delete its folder in ~/Library/Application Support."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -82,6 +226,7 @@
       <li><a href="#privacy">Permissions and privacy</a></li>
       <li><a href="#safety">Built to be undone</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#guides">Guides</a></li>
       <li><a href="#how-it-works">How it works</a>
         <ol>
           <li><a href="#private-mode-list">The private mode list</a></li>
@@ -103,12 +248,14 @@
           <li><a href="#not-included">Not included</a></li>
         </ol>
       </li>
+      <li><a href="#maker">Who makes Lithe</a></li>
     </ol>
   </details>
 
   <article class="doc">
     <h1 class="doc__title">Lithe docs</h1>
     <p class="lead">How to install Lithe, what every part of it does, and how it works underneath.</p>
+    <p class="fine">Lithe <span data-version>1.0.0</span>, released <time data-released datetime="2026-12-18">18 Dec 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.0.0">Release notes</a> · Page updated <time datetime="2026-12-19">19 Dec 2026</time></p>
 
     <!-- ========== Getting started ========== -->
 
@@ -349,6 +496,22 @@ cd lithe
     <h3 id="faq-uninstall"><a href="#faq-uninstall">How do I uninstall it?</a></h3>
     <p>Quit Lithe and move it to the Trash. Lithe puts the system proxy back when it quits, so nothing is left running. For a clean slate, also delete its folder in <code>~/Library/Application Support</code>.</p>
 
+    <!-- ========== Guides ========== -->
+
+    <h2 id="guides"><a href="#guides">Guides</a></h2>
+    <p>Step-by-step fixes for the problems people search for, each starting with what macOS offers on its own:</p>
+    <ul>
+      <li><a href="../guides/external-monitor-blurry-lid-closed/">Why is my external monitor blurry with the MacBook lid closed?</a></li>
+      <li><a href="../guides/enable-hidpi-external-monitor/">How do I enable HiDPI on a 1440p external monitor on a Mac?</a></li>
+      <li><a href="../guides/dim-external-monitor-below-minimum/">How do I dim an external monitor below its lowest brightness on a Mac?</a></li>
+      <li><a href="../guides/stop-airpods-switching-mac-microphone/">How do I stop AirPods from switching my Mac’s microphone?</a></li>
+      <li><a href="../guides/mute-microphone-mac-shortcut/">Is there a keyboard shortcut to mute the microphone on a Mac?</a></li>
+      <li><a href="../guides/keep-mac-awake-lid-closed-battery/">How do I keep a MacBook awake with the lid closed on battery?</a></li>
+      <li><a href="../guides/stop-dock-moving-to-other-monitor/">How do I stop the Dock from moving to my other monitor on a Mac?</a></li>
+      <li><a href="../guides/smooth-scrolling-mouse-mac/">How do I get smooth scrolling with a mouse wheel on a Mac?</a></li>
+      <li><a href="../guides/">All guides</a></li>
+    </ul>
+
     <!-- ========== How it works ========== -->
 
     <h2 id="how-it-works"><a href="#how-it-works">How it works</a></h2>
@@ -543,6 +706,12 @@ for p in Packages/*/; do (cd "$p" &amp;&amp; swift test); done</code></pre><butt
 
     <h3 id="not-included"><a href="#not-included">Not included</a></h3>
     <p>Virtual displays as extra screens (Lithe only uses one to reach HiDPI), colour temperature, ICC profile switching, notch hiding, brightness-key (F1/F2) interception (Lithe gives brightness its own shortcut instead), root-only DPI techniques (fake TTL, desync), and “free up RAM” style fake speed-ups.</p>
+
+    <!-- ========== Maker ========== -->
+
+    <h2 id="maker"><a href="#maker">Who makes Lithe</a></h2>
+    <p>Lithe is made by <a href="https://github.com/aliakpoyraz">Ali Akpoyraz</a> and developed in the open on <a href="https://github.com/aliakpoyraz/lithe">GitHub</a>, MIT licensed. It started with a single bug: close a MacBook’s lid to drive an external monitor and the desktop stops being Retina. Lithe found that mode in the window server’s own list, and everything else grew from there.</p>
+    <p>Questions and bug reports go to <a href="https://github.com/aliakpoyraz/lithe/issues">GitHub Issues</a>. This site runs no analytics and sets no cookies.</p>
   </article>
 </main>
 
@@ -551,8 +720,10 @@ for p in Packages/*/; do (cd "$p" &amp;&amp; swift test); done</code></pre><butt
     <p class="foot__brand"><img src="../assets/lithe-icon.svg" alt="" width="24" height="24"><span><i>lithe</i> (adj.) light, supple, quick on its feet.</span></p>
     <nav class="foot__nav" aria-label="Footer">
       <a class="link" href="./">Docs</a>
+      <a class="link" href="../guides/">Guides</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe">GitHub</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe/releases">Releases</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/issues">Report a bug</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe#license">MIT License</a>
     </nav>
     <p class="foot__copy">© 2026 Ali Akpoyraz</p>

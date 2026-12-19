@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lithe: macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında</title>
-  <meta name="description" content="Lithe, macOS için ücretsiz ve açık kaynak bir menü çubuğu uygulaması. Her monitörde Retina, %100’ün üstünde ve sıfırın altında parlaklık, gerçek mikrofon kapatma, kapak kapalıyken uyanık kalan Mac ve yerinde duran bir Dock.">
+  <title>Lithe for Mac: macOS’un eksik bıraktığı her şey tek uygulamada</title>
+  <meta name="description" content="Lithe for Mac, ücretsiz ve açık kaynak menü çubuğu uygulaması: her monitörde Retina, sıfırın altında parlaklık, mikrofon kapatma, kapak kapalıyken uyanık Mac.">
   <link rel="canonical" href="https://lithe.aliakpoyraz.com/tr/">
   <link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/">
   <link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://lithe.aliakpoyraz.com/tr/">
-  <meta property="og:title" content="Lithe: macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında">
+  <meta property="og:title" content="Lithe for Mac: macOS’un eksik bıraktığı her şey tek uygulamada">
   <meta property="og:description" content="Ücretsiz ve açık kaynak. Her monitörde Retina, %100’ün üstünde ve sıfırın altında parlaklık, gerçek mikrofon kapatma, kapak kapalıyken uyanık kalan Mac.">
   <meta property="og:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
   <meta property="og:image:width" content="1200">
@@ -30,20 +30,161 @@
   <link rel="stylesheet" href="../styles.css">
   <script src="../script.js" defer></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Lithe",
-    "operatingSystem": "macOS 14 ya da üstü",
-    "applicationCategory": "UtilitiesApplication",
-    "url": "https://lithe.aliakpoyraz.com/tr/",
-    "image": "https://lithe.aliakpoyraz.com/assets/icon.png",
-    "downloadUrl": "https://github.com/aliakpoyraz/lithe/releases/latest",
-    "license": "https://opensource.org/licenses/MIT",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "name": "Ali Akpoyraz" }
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://lithe.aliakpoyraz.com/#website",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "name": "Lithe",
+      "alternateName": [
+        "Lithe for Mac",
+        "Lithe macOS menu bar app"
+      ],
+      "inLanguage": [
+        "en",
+        "tr"
+      ],
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lithe.aliakpoyraz.com/#author",
+      "name": "Ali Akpoyraz",
+      "url": "https://github.com/aliakpoyraz",
+      "sameAs": [
+        "https://github.com/aliakpoyraz"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lithe.aliakpoyraz.com/#app",
+      "name": "Lithe",
+      "alternateName": "Lithe for Mac",
+      "description": "Lithe, macOS için ücretsiz ve açık kaynak (MIT) bir menü çubuğu uygulaması: macOS’un harici monitörlerde sakladığı Retina (HiDPI) modlarını geri getirir, parlaklığı XDR ekranlarda %100’ün üstüne, her ekranda sıfırın altına taşır, mikrofonu sistem genelinde kapatır, Mac’i kapak kapalıyken uyanık tutar, fare tekerleğini akıcı kaydırır, Dock’u tek ekranda tutar ve DPI süzgecinin engellediği siteleri yeniden açar.",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Menu bar utility",
+      "operatingSystem": "macOS 14 Sonoma or later",
+      "processorRequirements": "Apple Silicon (arm64)",
+      "softwareVersion": "1.0.0", "datePublished": "2026-12-18",
+      "releaseNotes": "https://github.com/aliakpoyraz/lithe/releases/tag/v1.0.0",
+      "downloadUrl": "https://github.com/aliakpoyraz/lithe/releases/latest",
+      "installUrl": "https://lithe.aliakpoyraz.com/tr/docs/#install",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://lithe.aliakpoyraz.com/assets/icon.png",
+      "screenshot": [
+        "https://lithe.aliakpoyraz.com/assets/og-tr.png",
+        "https://raw.githubusercontent.com/aliakpoyraz/lithe/main/docs/assets/screens/brightness.webp",
+        "https://raw.githubusercontent.com/aliakpoyraz/lithe/main/docs/assets/screens/dock.webp",
+        "https://raw.githubusercontent.com/aliakpoyraz/lithe/main/docs/assets/screens/keep-awake.webp"
+      ],
+      "featureList": [
+        "HiDPI (Retina) modes on external monitors, including with the MacBook lid closed",
+        "HiDPI through a 2x virtual display for monitors macOS will not scale",
+        "Brightness up to 150% on XDR displays and software dimming below the backlight minimum",
+        "DDC/CI brightness control for external monitors",
+        "System-wide microphone mute (Option-Command-M)",
+        "Keeps the built-in microphone when AirPods connect",
+        "Keep-awake with the lid closed, even on battery, with a battery threshold",
+        "Smooth mouse-wheel scrolling and separate mouse scroll direction",
+        "Dock pinned to one display",
+        "Opening sites blocked by DPI filtering through a local proxy, without a VPN",
+        "Disk analysis, cleaning to the Trash, uninstaller and five system repairs",
+        "Command palette (Option-Command-K) and window tiling"
+      ],
+      "inLanguage": [
+        "en",
+        "tr"
+      ],
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "sameAs": [
+        "https://github.com/aliakpoyraz/lithe",
+        "https://github.com/aliakpoyraz/lithe/releases",
+        "https://github.com/aliakpoyraz/homebrew-tap",
+        "https://www.producthunt.com/products/lithe-2"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://lithe.aliakpoyraz.com/#source",
+      "name": "Lithe source code",
+      "codeRepository": "https://github.com/aliakpoyraz/lithe",
+      "programmingLanguage": [
+        "Swift",
+        "SwiftUI"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": {
+        "@id": "https://lithe.aliakpoyraz.com/#app"
+      },
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lithe.aliakpoyraz.com/tr/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lithe ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. MIT lisanslı; Pro sürümü, deneme süresi ya da hesap yok."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lithe Intel işlemcili Mac’lerde çalışır mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Lithe, macOS 14 Sonoma ya da üstü çalışan, Apple Silicon işlemcili bir Mac ister; sürümler yalnızca Apple Silicon (arm64) için derlenir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lithe’yi kurmak güvenli mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Her sürüm Developer ID ile imzalı, Apple’ın noter onayından geçmiş ve bir .sha256 sağlama dosyasıyla gelir; kaynak kodunun tamamı GitHub’da. Lithe’nin macOS’ta yaptığı her riskli değişikliğin de bir dönüş yolu var."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Engelli siteler özelliği bir VPN mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Hiçbir şey Mac’inden üçüncü taraf bir sunucu üzerinden çıkmaz. Lithe yalnızca listelenen bir siteye giden ilk paketin nasıl bölündüğünü değiştirir. IP adresiyle engellenen siteler bu yolla açılmaz; onlar için VPN gerekir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lithe neden Mac App Store’da yok?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "App Store kum havuzu (sandbox) şartı koyuyor ve Lithe’nin yaptığı işlerin çoğu orada yasak: pencere sunucusunun gizli mod listesi, olay dinleyicileri, sistem vekil ayarı, DDC, ev klasörü genelinde temizlik, yönetici yetkili betikler."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -213,6 +354,7 @@
             </div>
           </div>
           <p class="fine show__foot">macOS’un doğrulamadığı modlar, tutmayı seçmezsen 15 saniye sonra geri döner.</p>
+          <p class="fine"><a href="rehber/kapak-kapaliyken-harici-monitor-bulanik/">Rehber: kapak kapalıyken bulanık monitör</a> · <a href="rehber/harici-monitorde-hidpi-acma/">Rehber: 1440p monitörde HiDPI</a> · <a href="docs/#private-mode-list">Nasıl çalışır</a></p>
         </div>
 
         <div class="stage stage--show stage--toast" id="stage-hidpi" data-demo="hidpi" data-tab="lid" data-lid="open" data-q="sharp" data-read="1" data-count="0" data-virt="off" data-toast="off" data-sel="2" data-press="off" role="img" aria-label="Çizim: harici bir monitör ve bir laptop. Kapak kapanınca büyüteç, monitördeki yazının kabalaştığını gösterir. Lithe HiDPI modunu geri getirir ve yazı yeniden keskinleşir.">
@@ -286,6 +428,7 @@
             </div>
           </div>
           <p class="fine show__foot">Lithe imleci hiç oynatmaz.</p>
+          <p class="fine"><a href="rehber/dock-diger-monitore-gecmesin/">Rehber: Dock diğer ekrana geçmesin</a> · <a href="docs/#dock-lock">Nasıl çalışır</a></p>
         </div>
 
         <div class="stage stage--show" id="stage-dock" data-demo="dock" data-mode="off" data-dock="monitor" data-band="off" data-push="off" role="img" aria-label="Çizim: bir laptopun üstünde harici bir monitör. İmleç laptopun alt kenarına iner; seçili moda göre Dock ya oraya atlar ya da ana ekranda kalır.">
@@ -336,6 +479,7 @@
           </div>
           <h3 class="h3">%100’ün üstünde ve sıfırın altında parlaklık</h3>
           <p>Arka ışık en düşüğe indikten sonra görüntünün kendisi kararır, senin belirlediğin sınıra kadar. XDR ekranlarda kaydırıcı güneşli odalar için %150’ye uzanır.</p>
+          <p class="fine"><a href="rehber/harici-monitoru-minimumun-altina-karartma/">Rehber: monitörü minimumun altına karart</a> · <a href="docs/#beyond-the-panel">Nasıl çalışır</a></p>
         </article>
 
         <article class="tile">
@@ -360,7 +504,8 @@
             </div>
           </div>
           <h3 class="h3">İyi mikrofon yerinde kalsın</h3>
-          <p>AirPods bağlanınca macOS girişi onlara alır, müziğin telefon kalitesine düşer. Lithe bu otomatik geçişi geri alır. Senin yaptığın seçime dokunmaz.</p>
+          <p>Lithe, AirPods bağlandığında girişi dahili mikrofonda tutar. Kendi hâlinde macOS girişi AirPods’a alır, müziğin telefon kalitesine düşer. Senin yaptığın seçime dokunmaz.</p>
+          <p class="fine"><a href="rehber/airpods-mac-mikrofonunu-degistirmesin/">Rehber: AirPods mikrofonu kapmasın</a> · <a href="docs/#good-mic">Nasıl çalışır</a></p>
         </article>
 
         <article class="tile">
@@ -382,6 +527,7 @@
           </div>
           <h3 class="h3">Gerçek mikrofon kapatma</h3>
           <p><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd> giriş cihazının kendisini sistem genelinde kapatır. Kapalı kaldığı sürece menü çubuğunda bir gösterge durur.</p>
+          <p class="fine"><a href="rehber/mac-mikrofon-kapatma-kisayolu/">Rehber: Mac’te mikrofon kapatma kısayolu</a> · <a href="docs/#sound">Nasıl çalışır</a></p>
         </article>
 
         <article class="tile">
@@ -397,7 +543,8 @@
             <p class="stage__foot">%10’un altında normal uyku geri gelir</p>
           </div>
           <h3 class="h3">Kapak kapalıyken bile uyanık, pilde bile</h3>
-          <p>Çantada bitmesi gereken dışa aktarma için. Pil senin belirlediğin eşiğin altına inince küçük bir bekçi normal uykuyu geri getirir.</p>
+          <p>Lithe, kapağı kapalı bir MacBook’u pilde bile uyanık tutar; çantadaki dışa aktarma yarıda kalmaz. Pil senin belirlediğin eşiğin (varsayılan %10) altına inince ya da Lithe kapanınca küçük bir root bekçisi normal uykuyu geri getirir.</p>
+          <p class="fine"><a href="rehber/macbook-kapak-kapaliyken-uyanik-tutma/">Rehber: MacBook’u kapak kapalıyken uyanık tut</a> · <a href="docs/#lid-awake">Nasıl çalışır</a></p>
         </article>
 
         <article class="tile">
@@ -415,6 +562,7 @@
           </div>
           <h3 class="h3">Akıcı tekerlek kaydırma</h3>
           <p>Tekerleğin her adımı, ekranın kendi yenileme hızında sonraki karelere yayılır. Tekerleğin yönünü tek başına çevir, trackpad doğal kaydırmada kalsın.</p>
+          <p class="fine"><a href="rehber/mac-fare-akici-kaydirma/">Rehber: farede akıcı kaydırma</a> · <a href="docs/#smooth-scrolling">Nasıl çalışır</a></p>
         </article>
 
         <article class="tile">
@@ -435,9 +583,36 @@
           <h3 class="h3">Ağının engellediği siteler, yeniden açık</h3>
           <p>Bazı ağlar bir siteyi ilk paketteki adını okuyarak engeller. Listelediğin alan adları için, yalnızca onlar için, Lithe o paketi böler ve süzgeç adı kaçırır. VPN değil: hiçbir şey yavaşlamaz, geri kalan her şey olduğu gibi geçer.</p>
           <p class="fine">IP adresiyle engellenen siteler için VPN gerekir.</p>
+          <p class="fine"><a href="docs/#blocked-sites">Nasıl çalışır</a></p>
         </article>
 
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-after" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="compare-title" class="h2">Önce ve sonra</h2>
+        <p class="lead">Lithe for Mac, Apple Silicon işlemcili Mac’lerde macOS 14 Sonoma ya da üstünde çalışan, ücretsiz ve açık kaynak bir menü çubuğu uygulaması. Çalışırken Mac’te değişenler şunlar.</p>
+      </div>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Durum</th><th scope="col">Yalnızca macOS</th><th scope="col">Lithe ile</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="rehber/kapak-kapaliyken-harici-monitor-bulanik/">Kapak kapalı, harici monitör artık Retina değil</a></th><td>Mod listeden kaybolmuş</td><td>Pencere sunucusunun kendi listesinde bulunup uygulanır</td></tr>
+          <tr><th scope="row"><a href="rehber/harici-monitorde-hidpi-acma/">Hiç HiDPI sunmayan bir monitör</a></th><td>Ya bulanık ya minicik</td><td>Sanal ekran üzerinden 2× çizilir</td></tr>
+          <tr><th scope="row"><a href="rehber/harici-monitoru-minimumun-altina-karartma/">Monitör en düşük ayarda bile fazla parlak</a></th><td>Minimumun altı yok</td><td>Görüntü daha da kararır, senin belirlediğin sınıra kadar</td></tr>
+          <tr><th scope="row">XDR MacBook’la güneşli bir oda</th><td>Tavan %100</td><td>%150’ye kadar</td></tr>
+          <tr><th scope="row"><a href="rehber/airpods-mac-mikrofonunu-degistirmesin/">Şarkının ortasında AirPods bağlanıyor</a></th><td>Giriş kulaklığa geçer, müzik telefon kalitesine düşer</td><td>Giriş dahili mikrofonda kalır</td></tr>
+          <tr><th scope="row"><a href="rehber/mac-mikrofon-kapatma-kisayolu/">Toplantıda sessize almak</a></th><td>Her uygulamanın kendi düğmesi</td><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd>, sistem genelinde, doğrudan cihaz</td></tr>
+          <tr><th scope="row"><a href="rehber/mac-fare-akici-kaydirma/">Tekerlek kesik kesik kayıyor</a></th><td>Değiştirecek ayar yok</td><td>Akıcı, üstelik yönü ayrı</td></tr>
+          <tr><th scope="row"><a href="rehber/dock-diger-monitore-gecmesin/">Dock laptop ekranına kaçıyor</a></th><td>Bunun için ayar yok</td><td>Ana ekrana sabitlenir</td></tr>
+          <tr><th scope="row"><a href="rehber/macbook-kapak-kapaliyken-uyanik-tutma/">Pilde kapak kapalı</a></th><td>Uyur, dışa aktarma yarıda kalır</td><td>Pil eşiğine kadar uyanık kalır</td></tr>
+          <tr><th scope="row">Disk dolu</th><td>Neyin yer kapladığını tahmin et</td><td>Ev klasörün saniyeler içinde ölçülür, en büyüğü başta</td></tr>
+          <tr><th scope="row">Ağın engellediği bir site</th><td>Her şeyi yavaşlatan bir VPN</td><td>Açılır, yalnızca o alan adına dokunulur</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine show__foot">Adım adım: <a href="rehber/">tüm rehberler</a>.</p>
     </div>
   </section>
 
@@ -489,6 +664,22 @@
     </div>
   </section>
 
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap undo">
+      <div>
+        <h2 id="faq-title" class="h2">Sık sorulanlar</h2>
+        <p class="lead">Sorun giderme dahil daha fazla cevap <a href="docs/#troubleshooting">belgelerde</a>.</p>
+      </div>
+      <dl class="undo__list">
+        <div class="undo__row"><dt>Lithe ücretsiz mi?</dt><dd>Evet. MIT lisanslı; Pro sürümü, deneme süresi ya da hesap yok.</dd></div>
+        <div class="undo__row"><dt>Lithe Intel işlemcili Mac’lerde çalışır mı?</dt><dd>Hayır. Lithe, macOS 14 Sonoma ya da üstü çalışan, Apple Silicon işlemcili bir Mac ister; sürümler yalnızca Apple Silicon (arm64) için derlenir.</dd></div>
+        <div class="undo__row"><dt>Lithe’yi kurmak güvenli mi?</dt><dd>Her sürüm Developer ID ile imzalı, Apple’ın noter onayından geçmiş ve bir .sha256 sağlama dosyasıyla gelir; kaynak kodunun tamamı GitHub’da. Lithe’nin macOS’ta yaptığı her riskli değişikliğin de bir dönüş yolu var.</dd></div>
+        <div class="undo__row"><dt>Engelli siteler özelliği bir VPN mi?</dt><dd>Hayır. Hiçbir şey Mac’inden üçüncü taraf bir sunucu üzerinden çıkmaz. Lithe yalnızca listelenen bir siteye giden ilk paketin nasıl bölündüğünü değiştirir. IP adresiyle engellenen siteler bu yolla açılmaz; onlar için VPN gerekir.</dd></div>
+        <div class="undo__row"><dt>Lithe neden Mac App Store’da yok?</dt><dd>App Store kum havuzu (sandbox) şartı koyuyor ve Lithe’nin yaptığı işlerin çoğu orada yasak: pencere sunucusunun gizli mod listesi, olay dinleyicileri, sistem vekil ayarı, DDC, ev klasörü genelinde temizlik, yönetici yetkili betikler.</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="section" id="install" aria-labelledby="install-title">
     <div class="wrap">
       <h2 id="install-title" class="h2">Kurulum</h2>
@@ -505,6 +696,7 @@
         <div class="method">
           <h3 class="h3">İndirme</h3>
           <p>Son sürümü indir, Lithe.app’i Uygulamalar klasörüne taşı ve aç. Lithe menü çubuğunda yaşar.</p>
+          <p class="fine">Son sürüm: Lithe <span data-version>1.0.0</span>, <time data-released datetime="2026-12-18">18 Aralık 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.0.0">Sürüm notları</a></p>
           <a class="btn btn--dark" href="https://github.com/aliakpoyraz/lithe/releases/latest">İndir</a>
         </div>
       </div>
@@ -523,8 +715,10 @@
     <p class="foot__brand"><img src="../assets/lithe-icon.svg" alt="" width="24" height="24"><span><i>lithe</i> (İng.) hafif, esnek, çevik.</span></p>
     <nav class="foot__nav" aria-label="Alt menü">
       <a class="link" href="docs/">Belgeler</a>
+      <a class="link" href="rehber/">Rehberler</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe">GitHub</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe/releases">Sürümler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/issues">Hata bildir</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe#license">MIT Lisansı</a>
     </nav>
     <p class="foot__copy">© 2026 Ali Akpoyraz</p>

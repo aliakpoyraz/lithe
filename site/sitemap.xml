@@ -28,4 +28,130 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/docs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/docs/"/>
   </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/external-monitor-blurry-lid-closed/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/external-monitor-blurry-lid-closed/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/kapak-kapaliyken-harici-monitor-bulanik/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/external-monitor-blurry-lid-closed/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/kapak-kapaliyken-harici-monitor-bulanik/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/external-monitor-blurry-lid-closed/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/kapak-kapaliyken-harici-monitor-bulanik/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/external-monitor-blurry-lid-closed/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/enable-hidpi-external-monitor/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/enable-hidpi-external-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/harici-monitorde-hidpi-acma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/enable-hidpi-external-monitor/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/harici-monitorde-hidpi-acma/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/enable-hidpi-external-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/harici-monitorde-hidpi-acma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/enable-hidpi-external-monitor/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/dim-external-monitor-below-minimum/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/dim-external-monitor-below-minimum/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/harici-monitoru-minimumun-altina-karartma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/dim-external-monitor-below-minimum/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/harici-monitoru-minimumun-altina-karartma/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/dim-external-monitor-below-minimum/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/harici-monitoru-minimumun-altina-karartma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/dim-external-monitor-below-minimum/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/stop-airpods-switching-mac-microphone/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/stop-airpods-switching-mac-microphone/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/airpods-mac-mikrofonunu-degistirmesin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/stop-airpods-switching-mac-microphone/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/airpods-mac-mikrofonunu-degistirmesin/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/stop-airpods-switching-mac-microphone/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/airpods-mac-mikrofonunu-degistirmesin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/stop-airpods-switching-mac-microphone/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/mute-microphone-mac-shortcut/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/mute-microphone-mac-shortcut/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/mac-mikrofon-kapatma-kisayolu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/mute-microphone-mac-shortcut/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/mac-mikrofon-kapatma-kisayolu/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/mute-microphone-mac-shortcut/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/mac-mikrofon-kapatma-kisayolu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/mute-microphone-mac-shortcut/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/keep-mac-awake-lid-closed-battery/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/keep-mac-awake-lid-closed-battery/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/macbook-kapak-kapaliyken-uyanik-tutma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/keep-mac-awake-lid-closed-battery/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/macbook-kapak-kapaliyken-uyanik-tutma/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/keep-mac-awake-lid-closed-battery/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/macbook-kapak-kapaliyken-uyanik-tutma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/keep-mac-awake-lid-closed-battery/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/dock-diger-monitore-gecmesin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/"/>
+  </url>
+  <url>
+    <loc>https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/"/>
+  </url>
 </urlset>

@@ -1,0 +1,674 @@
+# Lithe for Mac: full text
+
+> Lithe, also called Lithe for Mac, is a free, open-source (MIT) menu bar app for macOS 14 Sonoma or later on Apple Silicon. It adds what macOS leaves out: Retina (HiDPI) modes on external monitors even with the lid closed, brightness past 100% on XDR displays and below zero on any screen, a system-wide microphone mute, keep-awake with the lid closed, smooth mouse-wheel scrolling, a Dock that stays on one display, and access to sites blocked by DPI filtering without a VPN.
+
+Built from README.md and docs/how-it-works.md in https://github.com/aliakpoyraz/lithe. Website: https://lithe.aliakpoyraz.com/ · Docs: https://lithe.aliakpoyraz.com/docs/ · Guides: https://lithe.aliakpoyraz.com/guides/
+
+## Why Lithe
+
+A Mac set up the way you like usually costs half a dozen menu bar apps. One to get
+Retina back on the external monitor, one to dim it at night, one with a coffee cup,
+one to fix the scroll wheel, one to clean the disk, one to reach a blocked site.
+Six icons, six settings windows, six permission prompts, six update cycles.
+
+Lithe does those jobs in one app: one icon, one window, permissions granted once,
+and a panel that holds only the switches you actually touch.
+
+It started with a single bug. Close a MacBook's lid to drive an external monitor
+and the desktop stops being Retina: macOS quietly withdraws the HiDPI mode it was
+using a second earlier, and System Settings has no way to bring it back. Lithe
+finds that mode in the window server's own list and puts it back. Everything else
+grew from there.
+
+### Before and after
+
+| Situation | macOS on its own | With Lithe |
+|---|---|---|
+| Lid closed, external monitor no longer Retina | The mode is gone from the list | Found in the window server's own list and applied |
+| A monitor that never offers HiDPI | Blurry or tiny, pick one | Rendered at 2× through a virtual display |
+| Monitor still too bright at its lowest | Nothing below the minimum | The picture dims further, down to a floor you set |
+| A sunny room on an XDR MacBook | 100% is the ceiling | Up to 150% |
+| AirPods connect mid-song | Input jumps to them, music drops to call quality | Input stays on the built-in mic |
+| Muting in a meeting | Every app has its own button | ⌥⌘M, system-wide, the device itself |
+| The wheel scrolls in jumps | Nothing to change | Smooth, and its own direction |
+| The Dock escapes to the laptop screen | No setting for it | Pinned to the main display |
+| Lid closed on battery | Sleeps, the export stops | Stays awake until the battery threshold |
+| The disk is full | Guess what takes the space | Your home folder measured in seconds, biggest first |
+| A site the network blocks | A VPN that slows everything | Opens, only that domain is touched |
+
+## Features
+
+### Displays
+
+- **Retina back on any monitor.** Lithe reads the window server's private mode
+  list, which is longer than the one System Settings shows (304 modes against 139
+  on a 27" 1440p monitor), including the HiDPI modes macOS hides when the lid is closed.
+- **HiDPI where macOS offers none** *(experimental)*. Monitors that macOS refuses
+  to scale are mirrored through a 2× virtual display.
+- **Know which mode is sharp.** Every mode is labelled *pixel for pixel*,
+  *clean 2×* or *scaled · soft*, with a one-click jump to the sharpest option.
+- **See what the cable carries.** Colour format and bit depth, such as
+  `10-bit YCbCr 4:2:2`, with a warning when the link has dropped to 4:2:2.
+- **Built-in display off, lid open.** Work on the external monitor with the
+  MacBook open beside it, its own screen dark.
+- **Profiles per desk.** Modes, audio output and DPI saved per set of connected
+  displays, applied again when that set reconnects.
+- Refresh rate per mode, and a one-switch jump between high refresh and 60 Hz.
+
+### Brightness
+
+- **One slider per display**, whoever owns the light: the system for built-in and
+  Apple displays, DDC/CI for external monitors, picture dimming for the rest.
+- **Below zero.** Past the backlight's minimum, the picture itself dims, for the
+  monitor whose lowest setting is still too bright at night.
+- **Above 100% on XDR.** On panels with HDR headroom, such as the MacBook Pro's
+  Liquid Retina XDR, the slider reaches 150% for a sunny room.
+- Shortcuts that adjust the display under the pointer, not the one with focus.
+
+### Sound
+
+- **A real mic mute.** The input device itself, system-wide, with a menu bar
+  indicator while muted. ⌥⌘M.
+- **Keep the good mic.** When AirPods connect, macOS moves the input to them and
+  drops your music to call quality. Lithe undoes that automatic switch; a choice
+  you make yourself is left alone.
+- **One-click headphones.** Paired Bluetooth headphones sit in the panel with
+  their battery level. Click to connect and switch the output to them.
+- **Per-app volume** and per-device volume memory.
+
+### Mouse and windows
+
+- **Smooth wheel scrolling**, played back on the display's own refresh. Trackpads
+  and Magic Mouse are left exactly as they are.
+- **Mouse direction, separately.** Reverse the wheel, vertically or horizontally,
+  while the trackpad keeps natural scrolling.
+- **Mouse buttons.** Middle, back and forward can trigger Back, Forward, Mission
+  Control, App Exposé, Launchpad or Show Desktop.
+- **Window tiling.** Halves, centre and fill, from the keyboard.
+- **A Dock that stays put.** Stop it jumping to the laptop screen, or call it to
+  any display by touching the edge.
+- Hidden Finder and screenshot settings, Dock delay, eject every external disk.
+
+### Power
+
+- **Keep awake** for a while, until you say so, or while chosen apps are running.
+- **Even with the lid closed, even on battery.** For the render that has to finish
+  in your bag.
+- **Presentation mode.** Hides the Dock and desktop icons, dims other displays,
+  holds off sleep, and restores all of it when you are done.
+- **Timers** to sleep, turn off the display or shut down later.
+
+### Upkeep
+
+- **Disk analysis.** A million files and 180 GB measured in 13 seconds, biggest
+  first, counted the way `du` counts.
+- **Cleaning.** Caches, logs, build output, crash reports and old installers. Only
+  what the system regenerates by itself comes pre-selected.
+- **Uninstaller.** Leftovers matched by bundle ID, never by name.
+- **Five repairs**, each for one real symptom: DNS cache, the Open With list,
+  Quick Look, Finder and Dock, the Spotlight index.
+- No "free up RAM" button. macOS already manages memory; emptying it by force only
+  makes the next launch slower.
+
+### Network
+
+- **Open sites blocked by DPI.** Some networks block a site by reading its name in
+  the first packet of the connection. For the domains you list, and only those,
+  Lithe's local proxy splits that packet so the filter misses the name; the server
+  still receives identical bytes.
+- **Not a VPN.** No remote server, nothing slowed down, and everything you did not
+  list passes straight through, so it can stay on all day.
+- **Rules** turn it on by app, Wi-Fi network or time of day, and **Test** tells you
+  in one sentence whether a site opens and why.
+- **DNS switcher** applied to every network service at once.
+
+### Everything in reach
+
+- **Health.** One page that answers "why isn't this working?": a missing permission,
+  a link running at 4:2:2, a shortcut another app took. Each row carries the button
+  that fixes it.
+- **Command palette.** ⌥⌘K from anywhere, then
+  type the name of any setting.
+- **Your panel, your order.** Add, remove and drag the controls in the menu bar
+  panel until it holds exactly what you use.
+- Designed for Liquid Glass on macOS Tahoe.
+
+## Built to be undone
+
+Lithe reaches into parts of macOS that can leave a Mac in a bad state, so each one
+comes with a way back.
+
+- **Display modes** that macOS has not verified roll back after 15 seconds unless
+  you choose to keep them.
+- **Dimming** never goes below a floor you pick, lifts with
+  ⌃⌥⌘0, and disappears if Lithe quits
+  or crashes.
+- **XDR brightness** falls back to 100% on low battery or when the Mac runs hot,
+  and is never saved to disk.
+- **The last lit display** is never turned off. A built-in display that was turned
+  off comes back when Lithe quits, and after a crash.
+- **Lid-closed keep-awake** is guarded by a small root watchdog that restores
+  normal sleep when Lithe goes away or the battery drops under your threshold.
+- **Cleaning** moves files to the Trash, never deletes them. Finder's *Put Back*
+  undoes it.
+- **The system proxy** is restored when Lithe quits.
+- **The virtual HiDPI display** can be skipped by holding ⇧ at launch.
+
+## Install
+
+### Homebrew
+
+```bash
+brew install --cask aliakpoyraz/tap/lithe
+```
+
+### Download
+
+1. Get the latest `Lithe-<version>.zip` from
+   [Releases](https://github.com/aliakpoyraz/lithe/releases/latest).
+2. Move **Lithe.app** to Applications and open it. Lithe lives in the menu bar;
+   click its icon for the panel, or choose **Open Lithe** for the full window.
+
+Every release is signed with Developer ID, notarised by Apple and ships with a
+`.sha256` checksum.
+
+### Requirements
+
+- macOS 14 Sonoma or later on an Apple Silicon Mac
+- DDC brightness for external monitors: Apple Silicon
+- Brightness above 100%: a display with HDR headroom
+- Per-app volume: macOS 14.2 or later
+
+### Build from source
+
+```bash
+brew install xcodegen
+git clone https://github.com/aliakpoyraz/lithe.git
+cd lithe
+./build.sh          # → dist/Lithe.app
+```
+
+Xcode is required; the Command Line Tools alone cannot build an app bundle. See
+[How it works](https://github.com/aliakpoyraz/lithe/blob/main/docs/how-it-works.md#development) for tests and releases.
+
+## Privacy and permissions
+
+Lithe has no account, no analytics and no update pings. The only request it makes
+on its own is DNS-over-HTTPS to Cloudflare (1.1.1.1) or Google (8.8.8.8), and only
+for blocked domains whose rule asks for it.
+
+Permissions are asked for when you first use the feature that needs them, never at launch.
+
+| Permission | Used for |
+|---|---|
+| **Accessibility** | Smooth scrolling, mouse buttons and direction, window tiling, Dock position |
+| **Bluetooth** | Listing and connecting headphones, asked from a button in the Sound page |
+| **Audio capture** | The per-app volume mixer |
+| **Location** | Reading the Wi-Fi name, only if a network rule uses one |
+| **Administrator** | Lid-closed keep-awake and two repairs, through macOS's own password prompt |
+
+## Keyboard shortcuts
+
+System-wide, and changeable under **Settings → Keyboard Shortcuts**.
+
+| Shortcut | Action |
+|---|---|
+| ⌥⌘K | Command palette |
+| ⌥⌘M | Mute or unmute the microphone |
+| ⌃⌥⌘H | Connect or disconnect the last headphones |
+| ⌃⌥⌘↑ / ↓ | Brightness on the display under the pointer |
+| ⌃⌥⌘0 | Lift extra dimming and XDR boost |
+| ⌃⌥← / → | Tile the window left or right |
+| ⌃⌥↑ / ↓ | Top or bottom half |
+| ⌃⌥C | Centre |
+| ⌃⌥↩ | Fill the screen |
+
+## FAQ
+
+### Is Lithe really free?
+
+Yes. It is MIT licensed, with no Pro tier, no trial and no account. If it saves you
+a few app purchases, a star on GitHub is the best thanks.
+
+### Why isn't it on the Mac App Store?
+
+The App Store requires the sandbox, and most of what Lithe does is forbidden inside
+it: the window server's private mode list, event taps, the system proxy, DDC,
+cleaning across your home folder, administrator scripts.
+
+### Is the DPI feature a VPN?
+
+No. Nothing leaves your Mac through a third-party server. Lithe only changes how the
+first packet to a listed site is split. Sites blocked by IP address cannot be opened
+this way; those need a VPN.
+
+### The screen stayed too dark.
+
+Press ⌃⌥⌘0, or quit Lithe. The picture
+never goes below the floor you chose in settings.
+
+### Text looks soft on my external monitor.
+
+The Displays page shows both causes. Either the mode is a fractional scale (labelled
+*scaled · soft*: pick a *clean 2×* one), or the cable link has dropped to YCbCr
+4:2:2, which no software can change; try the monitor's own menu, another cable or
+another port. [More on both](https://github.com/aliakpoyraz/lithe/blob/main/docs/how-it-works.md#the-pixel-grid-check).
+
+### Scrolling or tiling stopped working after an update.
+
+macOS ties the Accessibility grant to the app's signature. Every release carries the
+same one, so the grant survives updates; a build of your own is signed differently and
+needs it again. Remove Lithe under **System Settings → Privacy & Security →
+Accessibility** with **–** and add it again with **+**. The Health page flags this
+for you.
+
+### How do I uninstall it?
+
+Quit Lithe and move it to the Trash. Lithe puts the system proxy back when it quits,
+so nothing is left running. For a clean slate, also delete its folder in
+`~/Library/Application Support`.
+
+# How Lithe works
+
+## The private mode list
+
+`CGDisplayCopyAllDisplayModes` only returns modes carrying IOKit's "safe" flag.
+SkyLight, the window server, keeps a longer list, and the modes it withholds on a
+clamshell MacBook are the ones worth having.
+
+Measured on a MacBook Pro driving an MSI MAG 274QF with the lid closed:
+
+```
+CoreGraphics :  139 modes — largest HiDPI is 1280 × 720 (2560 × 1440 px)
+SkyLight     :  304 modes — including 2560 × 1440 HiDPI (5120 × 2880 px) at 180 Hz
+```
+
+That missing mode is the entire problem. Lithe finds it in SkyLight's list and
+applies it with `CGSConfigureDisplayMode`, staged inside a normal
+`CGDisplayConfiguration` transaction so it is atomic and follows the same
+persistence rules as any other mode change.
+
+These modes lack the "safe" flag, so selecting one arms a 15-second
+**"Does the picture look right?"** countdown in its own window. Say nothing and the
+previous mode comes back.
+
+## HiDPI through a virtual display
+
+Some monitors never get a HiDPI mode at all, in either list. For those, Lithe
+creates a virtual display with `CGVirtualDisplay` whose modes are 2×, and mirrors
+the physical monitor to it: macOS renders at double resolution for the virtual
+screen and scales it down onto the real one.
+
+- It is a per-display switch with a choice of visible size. If the mode list
+  already has the HiDPI mode you want, Lithe says so and offers nothing.
+- Turning it on arms the same 15-second confirm-or-revert countdown.
+- A confirmed setup is stored by display layout and rebuilt at launch. Hold
+  ⇧ while Lithe starts to skip it. After a macOS update it asks again.
+- Mirroring is session-only: the virtual display goes away when Lithe quits or the
+  monitor is unplugged.
+- When the window server rejects the mirror (error 1010), Lithe retries step by step
+  rather than giving up.
+- `CGVirtualDisplay` is weak-linked; where it is missing, the feature is simply absent.
+
+## The pixel-grid check
+
+A HiDPI switch keeps the logical desktop size and only changes the backing store.
+Which combination you land on decides how sharp the result is:
+
+| Logical | Backing store | On a 2560 × 1440 panel | Label |
+|---|---|---|---|
+| 2560 × 1440 | 2560 × 1440 | 1:1 | **pixel for pixel** |
+| 2560 × 1440 | 5120 × 2880 | exact 2× downscale | **clean 2×** |
+| 1920 × 1080 | 3840 × 2160 | 1.5× fractional downscale | **scaled · soft** |
+
+The third row is easy to select by accident and is the usual reason "HiDPI looks
+blurry". Lithe labels every mode and offers a one-click jump to the sharpest option
+when you are on a fractional one. It also says when the active mode is one macOS
+synthesized rather than one the monitor advertises.
+
+## The cable signal readout
+
+The row is deliberately read-only:
+
+```
+Cable signal
+10-bit YCbCr 4:2:2 · 10-bit framebuffer
+```
+
+`YCbCr 4:2:2` halves horizontal colour resolution: text edges soften and can fringe.
+On the machine Lithe was developed against, the link runs 8-bit YCbCr 4:4:4 with the
+lid open and 10-bit YCbCr 4:2:2 with it closed, at the same resolution and refresh
+rate. Lithe warns when it sees 4:2:2.
+
+**There is no supported way to change this.** It was checked properly:
+
+- No display mode advertises anything but 8 bits per channel, so the mode is not the lever.
+- HDR is off (EDR reports 1.0), so it is not HDR forcing a 10-bit framebuffer.
+- Lowering the refresh rate to 165, 144 or 120 Hz does not change the format, so it
+  is not link bandwidth.
+- SkyLight exports `SLSGetDisplayPixelEncodingOfLength` and
+  `SLSCopyDisplayModePixelEncoding`: getters only. There is no setter.
+- DDC/CI has no standard VCP code for link pixel encoding.
+
+So Lithe reports the value instead of pretending to control it. What actually helps
+is the monitor's own menu (DisplayPort version, input colour format), a different
+cable, or a different port.
+
+## Turning off the built-in display
+
+With the lid open, the built-in panel can be switched off so the external monitor is
+the only screen. SkyLight's `SLSConfigureDisplayEnabled` is resolved with `dlsym`
+and applied inside a `CGBeginDisplayConfiguration` transaction scoped to the app,
+under the [watchdog](#architecture).
+
+The guard rails matter more than the call:
+
+- The last lit display is never turned off. Lithe checks the window server's own
+  list immediately before the call.
+- If no other display remains online, the reconfiguration callback turns the
+  built-in one straight back on.
+- It is turned back on at quit and on `SIGTERM` / `SIGINT`.
+- Before turning it off, Lithe writes a state file; after a crash, the next launch
+  reads it and turns the display back on.
+
+## Brightness beyond the panel
+
+Every display gets one slider, and Lithe talks to whoever owns its light:
+
+| Display | Route |
+|---|---|
+| The MacBook's own panel, Apple displays | The system brightness (what the brightness keys move) |
+| External monitor | The monitor's own backlight over DDC/CI (`IOAVService`) |
+| A display that answers neither | The picture is darkened, and the slider says so |
+
+The arithmetic for all three lives in one tested model (`BrightnessScale`).
+
+### Below zero
+
+The left third of the slider is hatched. Once the backlight is at its lowest, the
+knob enters that zone and the picture itself is darkened.
+
+- **There is a floor.** The picture never goes under the lowest visibility you pick
+  (40%, 30% or 20%), so you cannot reach a black you cannot drag back from.
+- **It comes back by itself and leaves by itself.** Dimming is restored after sleep
+  and display changes. If Lithe quits or crashes the screen returns to normal. Raise
+  the backlight with the brightness keys and the dimming lifts too.
+- **Two methods.** The default is a black, click-through dimming window above
+  everything: it works on every display and stays out of screenshots and screen
+  sharing, and the pointer stays bright. The other scales the display's colour table
+  and dims the pointer too, but not every panel honours it: the MacBook's own XDR
+  display accepts the table, reads it back, and looks exactly the same.
+
+### Above 100%
+
+On a display with EDR headroom the slider extends to 150%, a mirror of the zone
+below zero. macOS only opens that headroom while something on screen is HDR
+content, so Lithe gives it some: a single extended-range pixel in the bottom-left
+corner. While the headroom is open, the display's transfer table
+(`CGSetDisplayTransferByTable`) is scaled by the multiplier, rewritten on every tick,
+and the original table is put back when the boost ends.
+
+- The multiplier is capped by the headroom the display reports at that moment; if
+  the headroom does not open within 10 seconds, Lithe gives up.
+- On battery under 20%, or when the Mac reports thermal pressure, it falls back to 100%.
+- The boost is never written to disk, and
+  ⌃⌥⌘0 lifts it.
+
+The first attempt used a full-screen Metal layer composited with a multiply filter.
+On a 14" XDR panel it painted the whole screen white: the window server does not
+blend one window's layer filter with the windows underneath it.
+
+## Keeping the good microphone
+
+When Bluetooth headphones connect, macOS moves the input to their microphone, which
+forces the headset profile and drops playback to call quality. Lithe reverts only
+the automatic switch, the one that happens within 3 seconds of the device arriving.
+A choice you make yourself, in Lithe or in System Settings, is kept for as long as
+that device stays connected. With no preferred microphone set, the lock does nothing.
+The decision logic is a tested model (`MicLockPolicy`).
+
+## Smooth scrolling
+
+Off by default. Reading the scroll wheel means an event tap, and an event tap means
+Accessibility.
+
+It replaces a detent's single jump with the same distance spread over the next
+frames, played back on the display's own vertical sync. Four details make it feel
+right: a floor under how far one detent travels, a two-stage filter rather than a
+single decay, the gesture's own event reposted to the process under the pointer, and
+no scroll phases (they make apps add a second layer of inertia on top).
+
+Trackpads and the Magic Mouse pass straight through. They already scroll in pixels,
+and re-animating them would fight the driver's own inertia.
+
+The same tap reverses the wheel, vertically or horizontally, before smoothing, so the
+mouse and the trackpad can scroll in different directions. Mouse buttons run on a
+separate session tap on its own thread: the callback only reads the event and queues
+the action, and a mapped button's press, drag and release are swallowed as one unit.
+
+## Dock position
+
+macOS moves the Dock to whichever display the pointer presses against at the Dock
+edge. With a laptop under an external monitor, that edge is the laptop's bottom,
+exactly where the pointer lands when pushed down, and turning off "Displays have
+separate Spaces" no longer stops it.
+
+| Mode | What it does |
+|---|---|
+| **Off** | macOS's own behaviour |
+| **Main display** | Pointer moves in a 10-point band along other displays' Dock edge never reach the Dock, so it stays on the main display |
+| **On edge touch** | Touch the Dock edge of any display to bring the Dock there, no push needed |
+
+Lithe never moves the pointer in any mode. Stretches of an edge that another display
+continues past (the monitor's bottom above a laptop) count as doorways and are left
+alone.
+
+It works through a session-level event tap that only ever drops events. A first
+attempt tapped at the HID level and warped the pointer back from the callback; the
+warp waited on the window server while the window server waited on the tap, and
+every display froze.
+
+## Awake with the lid closed
+
+macOS sleeps a closed MacBook unless it is on power with an external display.
+Lithe's keep-awake can override that, on battery too, with
+`pmset -a disablesleep 1`, entered through macOS's own administrator prompt.
+
+The same prompt starts a small root watchdog, so turning it off never needs a second
+password. The watchdog sets `disablesleep 0` again when:
+
+- Lithe leaves a release file (on quit, `SIGTERM` or `SIGINT`),
+- the Lithe process disappears (crash, force quit), or
+- the battery falls below your threshold (10% by default), with a notification.
+
+After a crash or restart, the next launch reads its state record and `pmset -g`, and
+reverts only the setting Lithe itself turned on. While it is active the menu bar icon
+carries a badge, and settings warn about heat in a closed bag. The rules and the
+watchdog script are a tested model (`LidAwakePolicy`); the tests run the watchdog
+against a fake `pmset`.
+
+## Opening blocked sites
+
+Some networks block sites by reading the server name (SNI) in the TLS handshake.
+Lithe runs a local HTTP proxy and, only for the domains you list, writes that first
+packet differently: byte chunks, a cut through the server name, TLS record
+fragmentation, or a random cut. The bytes the server receives are identical.
+
+- Everything you did not list passes through untouched, so the proxy can stay on and
+  payment pages are unaffected.
+- Rules turn it on by app, network or time of day.
+- Rules can ask for DNS-over-HTTPS (Cloudflare and Google, addressed by IP), so the
+  answer for a blocked name does not come from the resolver that is lying about it.
+  If both fail, the system resolver is used.
+- **Test** tries each address directly, then through Lithe, and reports what happened
+  in one sentence.
+- The engine is Lithe's own Swift code, with no bundled binary and no child process.
+- The system proxy is restored when Lithe quits.
+
+Sites blocked by IP address cannot be opened by any fragmentation; that needs a VPN.
+If a site still fails, switch the method from **Standard** to **Alternative 1**
+(random cut) or **Alternative 2** (TLS record fragmentation).
+
+## Upkeep safety
+
+- **Nothing is deleted.** Everything goes to the Trash (`FileManager.trashItem`), so
+  Finder's *Put Back* undoes it.
+- **One gate** (`Safety.swift`) decides what may be touched, and its tests exercise it.
+- **Disk analysis** counts like `du`: allocated blocks, hard links once, symlinks not
+  followed. A home folder of 1.01 million files and 180 GB takes about 13 seconds.
+- **Uninstalling** matches leftovers by bundle ID, never by name.
+- **Repairs**, each for one real symptom:
+
+  | Job | When | Admin |
+  |---|---|---|
+  | Flush the DNS cache | A site moved servers but your Mac still goes to the old one | ✓ |
+  | Repair the Open With list | Removed apps still in the menu, wrong file icons | |
+  | Reset Quick Look | Space-bar preview shows an old version | |
+  | Restart Finder and Dock | Stuck windows, icons that won't refresh | |
+  | Rebuild the Spotlight index | Search finds nothing (takes hours) | ✓ |
+
+- **Deliberately absent:** `purge` or any "free up RAM" button. macOS already manages
+  memory; forcing it empty only makes the next access come from disk.
+
+## Diagnostics
+
+```bash
+/Applications/Lithe.app/Contents/MacOS/Lithe --dump
+```
+
+Prints every connected display, its active mode, the cable signal, the DDC reading,
+which route its brightness takes, and the full mode list with IOKit flags. It calls
+out an active mode that is not the panel's native timing.
+
+```
+MAG 274QF
+  displayID   3
+  uuid        A1B2C3D4-0000-0000-0000-000000000000
+  active mode 2560 × 1440 (5120 × 2880 px)       180 Hz   [HiDPI,skylight-only,unverified] id=193
+  native mode 2560 × 1440 (2560 × 1440 px)       180 Hz   [native] id=130
+  link        10-bit YCbCr 4:2:2
+  DDC         brightness 100% (100/100), contrast 75% (75/100)
+```
+
+The **Health** page shows the same picture inside the app, each problem with the
+button that fixes it.
+
+## Profiles
+
+Stored as plain JSON in Lithe's folder under `~/Library/Application Support`, next
+to the DPI rules, so they are easy to read, back up or move to another Mac.
+
+A profile is keyed by **layout**: the sorted set of connected panel UUIDs. This is
+the same key macOS uses for its own per-arrangement display settings, which is why
+lid-open and lid-closed are two separate records, and why one can be right while the
+other is wrong. A profile can also carry the audio output, the DPI mode and keep-awake.
+
+Modes are stored by geometry, never by `IODisplayModeID`: the window server
+renumbers those after a reconfiguration, so a stored ID goes stale.
+
+## Architecture
+
+```
+Lithe/
+  App/         LitheApp · AppDelegate
+  Core/        ScreenMode · ScreenInfo · CommandCatalog · Watchdog · Diagnostics · Shell
+  Services/    ModeService       CoreGraphics enumeration and application
+               SkyLightModes     the private mode list
+               VirtualDisplayService  HiDPI through a mirrored virtual display
+               BuiltInDisplayService  the built-in panel on and off
+               LinkInfo          cable signal and framebuffer readings
+               DisplayCenter     state, reconfiguration callback, auto-apply
+               BrightnessService one scale per display: system, DDC or dimming
+               SystemBrightness · Dimmer · XDRBoost · DDCService
+               AudioService · AppAudioMixer · MicLockService · HeadsetService
+               ScrollService · MouseButtonService · DockLockService · WindowService
+               CaffeineService · LidAwakeService · PresentationMode · PowerTimer
+               DiskService · NetworkTools · SystemTweaks · HealthService
+               ProfileStore · AppSettings · HotkeyService · LaunchAtLogin
+  Views/       the panel · the window · the command palette, one view per page
+  Bridging/    IOAVService and CGS declarations
+
+Packages/
+  LitheUI      design language, strings, and the pure, tested models:
+               BrightnessScale · PanelLayout · MicLockPolicy · MouseRules
+               LidAwakePolicy · VirtualHiDPI · HeadsetMatching · CarryOver
+  UpkeepKit    disk scan, cleaning, uninstalling, repairs
+  NetworkKit   the DPI engine, as its own module
+    Core/      Supervisor · Engine · SystemProxyController
+    Proxy/     ProxyServer · ProxySession · UpstreamSocket · Fragmenter
+               TLSClientHello · DoHResolver
+    Watchers/  AppWatcher · NetworkWatcher · ScheduleWatcher
+    Facade     `Bypass`, the only surface the app target may touch
+```
+
+There are three surfaces, and each thing lives in exactly one of them: the **panel**
+for daily switches, the **window** for work you sit down to do, the **command
+palette** for reaching anything by name.
+
+Decision logic that can be wrong in interesting ways (the brightness scale, the mic
+lock, mouse rules, the lid-awake watchdog, the panel layout) lives as pure models in
+`LitheUI`, away from the system calls, so it can be tested without hardware.
+
+The network engine is its own module with a single facade, so the proxy can be
+reasoned about, and tested, without the rest of the app.
+
+Every window server call goes through `Watchdog`.
+`CGCompleteDisplayConfiguration` can block indefinitely during a reconfiguration,
+which is exactly when Lithe is doing its work, and the menu bar must not freeze.
+
+### Private API notes
+
+- `CGSConfigureDisplayMode`'s first parameter is a `CGDisplayConfigRef` from
+  `CGBeginDisplayConfiguration`, **not** a CGS connection ID. Passing a connection ID
+  segfaults inside SkyLight, which dereferences it as the config object.
+- `CGSGetDisplayModeDescriptionOfLength` expects a 212-byte (`0xD4`) struct. Offsets:
+  mode number `0x00`, flags `0x04`, width `0x08`, height `0x0C`, depth `0x10`,
+  refresh rate `0xBE` (`uint16`), density `0xD0` (`float`).
+- SkyLight exists only inside the dyld shared cache, so `SLS*` symbols cannot be
+  linked. They are resolved with `dlopen` + `dlsym` and degrade to "unavailable" if
+  missing.
+- A `ScrollView` inside a `MenuBarExtra` window resolves to zero ideal height and
+  silently swallows its content.
+
+## Development
+
+```bash
+./build.sh            # Release build → dist/
+./build.sh Debug
+
+./scripts/check-design.sh   # do the views keep to the design scale
+
+for p in Packages/*/; do (cd "$p" && swift test); done
+```
+
+The package tests run offline and cover the models (brightness, mic lock, mouse,
+lid-awake, panel layout), the upkeep safety gates, and the proxy, fragmenting and DoH.
+
+- The Xcode project is generated from `project.yml` by **xcodegen**; the version
+  number lives only there (`MARKETING_VERSION`).
+- Strings live in `tr.lproj` and `en.lproj`; every key must exist in both.
+- The visual language is a handful of rules at the top of `LitheDesign.swift`: colour
+  says state rather than subject, spacing and type come from one scale, each kind of
+  choice has one control. `scripts/check-design.sh` catches a view that steps outside
+  the scale and runs in CI before the build.
+- CI (`.github/workflows/ci.yml`) builds and runs the offline tests on every push.
+- Local builds are signed ad hoc, and macOS ties the Accessibility grant to the
+  signature, so every rebuild loses it until it is granted again.
+
+### Releasing
+
+```bash
+./release.sh 1.0.0
+```
+
+Signs, notarizes, staples and zips the app into `dist/`. It needs, once, a
+**Developer ID Application** certificate and a notarization credential stored with
+`xcrun notarytool store-credentials`; the steps are at the top of `release.sh`. It
+packs with `ditto` rather than `zip`, which breaks the signature.
+
+## Not included
+
+Virtual displays as extra screens (Lithe only uses one to reach HiDPI), colour
+temperature, ICC profile switching, notch hiding, brightness-key (F1/F2)
+interception (Lithe gives brightness its own shortcut instead), root-only DPI
+techniques (fake TTL, desync), and "free up RAM" style fake speed-ups.

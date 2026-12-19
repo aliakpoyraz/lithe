@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lithe belgeleri: kurulum, özellikler ve nasıl çalıştığı</title>
+  <title>Lithe for Mac belgeleri: kurulum, özellikler ve nasıl çalıştığı</title>
   <meta name="description" content="Lithe’yi kur, her parçasının ne yaptığını öğren ve perde arkasında nasıl çalıştığını oku: ekranlar, parlaklık, ses, Dock, güç, bakım ve ağ.">
   <link rel="canonical" href="https://lithe.aliakpoyraz.com/tr/docs/">
   <link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/docs/">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://lithe.aliakpoyraz.com/tr/docs/">
-  <meta property="og:title" content="Lithe belgeleri: kurulum, özellikler ve nasıl çalıştığı">
+  <meta property="og:title" content="Lithe for Mac belgeleri: kurulum, özellikler ve nasıl çalıştığı">
   <meta property="og:description" content="Lithe’yi kur, her parçasının ne yaptığını öğren ve perde arkasında nasıl çalıştığını oku.">
   <meta property="og:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
   <meta property="og:image:width" content="1200">
@@ -29,6 +29,150 @@
   <link rel="preload" href="../../assets/fonts/outfit-500-lithe.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lithe.aliakpoyraz.com/#app",
+      "name": "Lithe",
+      "alternateName": "Lithe for Mac",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 Sonoma or later",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lithe.aliakpoyraz.com/#author",
+      "name": "Ali Akpoyraz",
+      "url": "https://github.com/aliakpoyraz",
+      "sameAs": [
+        "https://github.com/aliakpoyraz"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://lithe.aliakpoyraz.com/tr/docs/#article",
+      "headline": "Lithe for Mac belgeleri: kurulum, özellikler ve nasıl çalıştığı",
+      "description": "Lithe’yi nasıl kuracağın, her parçasının ne yaptığı ve perde arkasında nasıl çalıştığı: ekranlar, parlaklık, ses, Dock, güç, bakım ve ağ.",
+      "url": "https://lithe.aliakpoyraz.com/tr/docs/",
+      "mainEntityOfPage": "https://lithe.aliakpoyraz.com/tr/docs/",
+      "inLanguage": "tr",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "proficiencyLevel": "Beginner",
+      "about": {
+        "@id": "https://lithe.aliakpoyraz.com/#app"
+      },
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "isPartOf": {
+        "@id": "https://lithe.aliakpoyraz.com/#website"
+      },
+      "image": "https://lithe.aliakpoyraz.com/assets/og-tr.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Lithe",
+          "item": "https://lithe.aliakpoyraz.com/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Belgeler",
+          "item": "https://lithe.aliakpoyraz.com/tr/docs/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lithe.aliakpoyraz.com/tr/docs/#troubleshooting",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lithe gerçekten ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. MIT lisanslı; Pro sürümü, deneme süresi ya da hesap yok. Sana birkaç uygulama satın alımı kazandırdıysa GitHub’da bir yıldız en güzel teşekkür."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Neden Mac App Store’da yok?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "App Store kum havuzu (sandbox) şartı koyuyor ve Lithe’nin yaptığı işlerin çoğu orada yasak: pencere sunucusunun gizli mod listesi, olay dinleyicileri, sistem vekil ayarı, DDC, ev klasörü genelinde temizlik, yönetici yetkili betikler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DPI özelliği bir VPN mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Hiçbir şey Mac’inden üçüncü taraf bir sunucu üzerinden çıkmaz. Lithe yalnızca listelenen bir siteye giden ilk paketin nasıl bölündüğünü değiştirir. IP adresiyle engellenen siteler bu yolla açılmaz; onlar için VPN gerekir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Listedeki bir site hâlâ açılmıyor.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Önce o site için Test çalıştır. Yine açılmazsa yöntemi Standart yerine Alternatif 1 (rastgele kesim) ya da Alternatif 2 (TLS kayıt parçalama) yap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ekran fazla karanlık kaldı.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "⌃⌥⌘0 tuşlarına bas ya da Lithe’den çık. Görüntü ayarlarda seçtiğin sınırın altına hiç inmez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Harici monitörde yazılar yumuşak görünüyor.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "İki nedeni de Ekranlar sayfası gösterir. Ya mod kesirli bir ölçektir (ölçekli · yumuşak etiketli: bir temiz 2× seç), ya da kablo bağlantısı YCbCr 4:2:2’ye düşmüştür. Bunu hiçbir yazılım değiştiremez; monitörün kendi menüsünü, başka bir kabloyu ya da başka bir girişi dene. Ayrıntılar piksel ızgarası denetimi ve kablo sinyali göstergesi bölümlerinde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Güncellemeden sonra kaydırma ya da döşeme çalışmıyor.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Her sürüm aynı imzayı taşıdığı için izin güncellemeden sonra da korunur; kendi derlediğin sürüm farklı imzalanır ve izni yeniden ister. Lithe’yi Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nasıl kaldırırım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lithe’den çık ve Çöp Sepeti’ne taşı. Lithe kapanırken sistem vekil ayarını geri koyar, geride çalışan bir şey kalmaz. Tertemiz bir başlangıç için ~/Library/Application Support altındaki klasörünü de sil."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
@@ -82,6 +226,7 @@
       <li><a href="#privacy">İzinler ve gizlilik</a></li>
       <li><a href="#safety">Geri alınabilsin diye yapıldı</a></li>
       <li><a href="#troubleshooting">Sorun giderme</a></li>
+      <li><a href="#guides">Rehberler</a></li>
       <li><a href="#how-it-works">Nasıl çalışır</a>
         <ol>
           <li><a href="#private-mode-list">Gizli mod listesi</a></li>
@@ -103,12 +248,14 @@
           <li><a href="#not-included">Bilerek dışarıda kalanlar</a></li>
         </ol>
       </li>
+      <li><a href="#maker">Lithe’yi kim yapıyor</a></li>
     </ol>
   </details>
 
   <article class="doc">
     <h1 class="doc__title">Lithe belgeleri</h1>
     <p class="lead">Lithe’yi nasıl kuracağın, her parçasının ne yaptığı ve perde arkasında nasıl çalıştığı.</p>
+    <p class="fine">Lithe <span data-version>1.0.0</span>, <time data-released datetime="2026-12-18">18 Aralık 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.0.0">Sürüm notları</a> · Sayfa güncellemesi: <time datetime="2026-12-19">19 Aralık 2026</time></p>
 
     <!-- ========== Getting started ========== -->
 
@@ -349,6 +496,22 @@ cd lithe
     <h3 id="faq-uninstall"><a href="#faq-uninstall">Nasıl kaldırırım?</a></h3>
     <p>Lithe’den çık ve Çöp Sepeti’ne taşı. Lithe kapanırken sistem vekil ayarını geri koyar, geride çalışan bir şey kalmaz. Tertemiz bir başlangıç için <code>~/Library/Application Support</code> altındaki klasörünü de sil.</p>
 
+    <!-- ========== Guides ========== -->
+
+    <h2 id="guides"><a href="#guides">Rehberler</a></h2>
+    <p>En çok aranan sorunlar için adım adım çözümler; her biri önce macOS’un kendi yolunu anlatır:</p>
+    <ul>
+      <li><a href="../rehber/kapak-kapaliyken-harici-monitor-bulanik/">MacBook’un kapağı kapalıyken harici monitör neden bulanık?</a></li>
+      <li><a href="../rehber/harici-monitorde-hidpi-acma/">Mac’te 1440p harici monitörde HiDPI nasıl açılır?</a></li>
+      <li><a href="../rehber/harici-monitoru-minimumun-altina-karartma/">Mac’te harici monitör en düşük parlaklığın altına nasıl indirilir?</a></li>
+      <li><a href="../rehber/airpods-mac-mikrofonunu-degistirmesin/">AirPods’un Mac’in mikrofonunu değiştirmesi nasıl engellenir?</a></li>
+      <li><a href="../rehber/mac-mikrofon-kapatma-kisayolu/">Mac’te mikrofonu kapatmak için klavye kısayolu var mı?</a></li>
+      <li><a href="../rehber/macbook-kapak-kapaliyken-uyanik-tutma/">MacBook kapak kapalıyken pilde nasıl uyanık tutulur?</a></li>
+      <li><a href="../rehber/dock-diger-monitore-gecmesin/">Mac’te Dock’un diğer monitöre geçmesi nasıl engellenir?</a></li>
+      <li><a href="../rehber/mac-fare-akici-kaydirma/">Mac’te fare tekerleğiyle akıcı kaydırma nasıl yapılır?</a></li>
+      <li><a href="../rehber/">Tüm rehberler</a></li>
+    </ul>
+
     <!-- ========== How it works ========== -->
 
     <h2 id="how-it-works"><a href="#how-it-works">Nasıl çalışır</a></h2>
@@ -543,6 +706,12 @@ for p in Packages/*/; do (cd "$p" &amp;&amp; swift test); done</code></pre><butt
 
     <h3 id="not-included"><a href="#not-included">Bilerek dışarıda kalanlar</a></h3>
     <p>Ek ekran olarak sanal ekranlar (Lithe sanal ekranı yalnızca HiDPI elde etmek için kullanır), renk sıcaklığı, ICC profili değiştirme, çentik gizleme, parlaklık tuşlarını (F1/F2) yakalama (Lithe bunun yerine parlaklığa kendi kısayolunu verir), yalnızca root ile çalışan DPI teknikleri (sahte TTL, desync) ve “RAM boşalt” türünden sahte hızlandırmalar.</p>
+
+    <!-- ========== Maker ========== -->
+
+    <h2 id="maker"><a href="#maker">Lithe’yi kim yapıyor</a></h2>
+    <p>Lithe’yi <a href="https://github.com/aliakpoyraz">Ali Akpoyraz</a> geliştiriyor; kodu MIT lisansıyla <a href="https://github.com/aliakpoyraz/lithe">GitHub’da</a> açık. Her şey tek bir hatayla başladı: MacBook’un kapağını kapatıp harici monitörle çalışınca masaüstü Retina olmaktan çıkıyordu. Lithe o modu pencere sunucusunun kendi listesinde buldu, gerisi oradan büyüdü.</p>
+    <p>Sorular ve hata bildirimleri için <a href="https://github.com/aliakpoyraz/lithe/issues">GitHub Issues</a>. Bu sitede analitik de çerez de yok.</p>
   </article>
 </main>
 
@@ -551,8 +720,10 @@ for p in Packages/*/; do (cd "$p" &amp;&amp; swift test); done</code></pre><butt
     <p class="foot__brand"><img src="../../assets/lithe-icon.svg" alt="" width="24" height="24"><span><i>lithe</i> (İng.) hafif, esnek, çevik.</span></p>
     <nav class="foot__nav" aria-label="Alt menü">
       <a class="link" href="./">Belgeler</a>
+      <a class="link" href="../rehber/">Rehberler</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe">GitHub</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe/releases">Sürümler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/issues">Hata bildir</a>
       <a class="link" href="https://github.com/aliakpoyraz/lithe#license">MIT Lisansı</a>
     </nav>
     <p class="foot__copy">© 2026 Ali Akpoyraz</p>

@@ -1621,6 +1621,13 @@ code { font-family: var(--font-mono); }
 }
 .doc .actions { margin-top: var(--s-6); }
 
+/* ---------- Guides, before-and-after table, link lines ---------- */
+
+.crumbs { margin-bottom: var(--s-4); }
+.section .table { margin-top: var(--s-10); }
+.show__foot + .fine { margin-top: var(--s-2); }
+.table tbody tr:last-child th { border-bottom: 0; }
+
 /* ---------- Hero: centred copy, then the tour ---------- */
 
 .hero .h1, .hero .lead { text-align: center; }

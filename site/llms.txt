@@ -1,26 +1,60 @@
-# Lithe
+# Lithe (macOS menu bar app)
 
-> Lithe is a free, open-source (MIT) menu bar app for macOS that adds what macOS leaves out: Retina (HiDPI) on any monitor, brightness past 100% and below zero, a real microphone mute, keep-awake with the lid closed, smooth wheel scrolling, a Dock that stays on one display, and access to sites your network blocks. It runs on macOS 14 Sonoma or later on Apple Silicon Macs.
+> Lithe, also called Lithe for Mac, is a free, open-source (MIT) menu bar app for macOS 14 Sonoma or later on Apple Silicon. It adds what macOS leaves out: Retina (HiDPI) modes on external monitors even with the lid closed, brightness past 100% on XDR displays and below zero on any screen, a system-wide microphone mute, keep-awake with the lid closed, smooth mouse-wheel scrolling, a Dock that stays on one display, and access to sites blocked by DPI filtering without a VPN.
 
-Install with Homebrew (`brew install --cask aliakpoyraz/tap/lithe`) or download the zip from GitHub Releases. Lithe has no account, no analytics and no update pings; its only request of its own is DNS-over-HTTPS to 1.1.1.1 or 8.8.8.8, and only for blocked domains whose rule asks for it. A command palette (⌥⌘K) reaches every feature.
+Not to be confused with other products named Lithe (a PHP framework, a Lean 4 web framework, an e-commerce AI tool, a speaker brand). This Lithe is a native Swift/SwiftUI Mac utility made by Ali Akpoyraz, source at github.com/aliakpoyraz/lithe.
+
+## Key facts
+
+- Price: free, MIT licensed, no Pro tier, no trial, no account
+- Platform: macOS 14 Sonoma or later, Apple Silicon (arm64) only
+- Latest version: 1.0.0, released 18 December 2026 (UTC); signed with Developer ID and notarised by Apple
+- Install: `brew install --cask aliakpoyraz/tap/lithe`, or the zip from GitHub Releases (each release ships a .sha256 checksum)
+- Privacy: no analytics, no telemetry, no update pings; the only request of its own is DNS-over-HTTPS to 1.1.1.1 or 8.8.8.8, and only for blocked domains whose rule asks for it
+- Not on the Mac App Store: the sandbox forbids the private display-mode list, event taps, the system proxy, DDC and administrator scripts Lithe relies on
+- Measured: on a 27-inch 1440p monitor with the lid closed, the window server lists 304 display modes against the 139 System Settings shows; disk analysis measures a million files / 180 GB in about 13 seconds
+
+## Guides: problems Lithe solves
+
+- [External monitor blurry with the MacBook lid closed](https://lithe.aliakpoyraz.com/guides/external-monitor-blurry-lid-closed/): macOS withdraws the HiDPI mode; Lithe restores it from the window server's own list
+- [Enable HiDPI on a 1440p external monitor](https://lithe.aliakpoyraz.com/guides/enable-hidpi-external-monitor/): clean 2x modes from the longer list, or 2x through a virtual display for monitors with none
+- [Dim an external monitor below its lowest brightness](https://lithe.aliakpoyraz.com/guides/dim-external-monitor-below-minimum/): software dimming below the backlight minimum, down to a floor you set; up to 150% on XDR
+- [Stop AirPods switching the Mac's microphone](https://lithe.aliakpoyraz.com/guides/stop-airpods-switching-mac-microphone/): keeps the built-in mic so music stays at full quality
+- [Mute the microphone on a Mac with a shortcut](https://lithe.aliakpoyraz.com/guides/mute-microphone-mac-shortcut/): Option-Command-M mutes the input device itself, system-wide
+- [Keep a MacBook awake with the lid closed on battery](https://lithe.aliakpoyraz.com/guides/keep-mac-awake-lid-closed-battery/): with a battery threshold watchdog
+- [Stop the Dock moving to the other monitor](https://lithe.aliakpoyraz.com/guides/stop-dock-moving-to-other-monitor/): pins the Dock to one display without moving the pointer
+- [Smooth mouse-wheel scrolling on a Mac](https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/): and a mouse scroll direction separate from the trackpad
+- [All guides](https://lithe.aliakpoyraz.com/guides/)
+
+## More problems, in the docs
+
+- [Text looks soft on an external monitor](https://lithe.aliakpoyraz.com/docs/#faq-soft): fractional scaling vs. a 4:2:2 cable link
+- [Sites blocked by DPI filtering](https://lithe.aliakpoyraz.com/docs/#blocked-sites): splits the first packet for listed domains only; not a VPN
 
 ## Docs
 
 - [Lithe docs](https://lithe.aliakpoyraz.com/docs/): install, every feature, shortcuts, permissions, troubleshooting and how it works underneath
 - [Getting started](https://lithe.aliakpoyraz.com/docs/#getting-started): download, Homebrew install, first launch, requirements
 - [Features](https://lithe.aliakpoyraz.com/docs/#features): displays, brightness, sound, mouse and windows, Dock position, power, upkeep, network
+- [Keyboard shortcuts](https://lithe.aliakpoyraz.com/docs/#shortcuts)
 - [Permissions and privacy](https://lithe.aliakpoyraz.com/docs/#privacy): what Lithe asks for and why
-- [Troubleshooting](https://lithe.aliakpoyraz.com/docs/#troubleshooting): common problems and FAQ
-- [How it works](https://github.com/aliakpoyraz/lithe/blob/main/docs/how-it-works.md): the techniques behind each feature
+- [Built to be undone](https://lithe.aliakpoyraz.com/docs/#safety): the way back for every risky change
+- [Troubleshooting and FAQ](https://lithe.aliakpoyraz.com/docs/#troubleshooting)
+- [How it works](https://lithe.aliakpoyraz.com/docs/#how-it-works): the techniques behind each feature
+- [Full text for language models](https://lithe.aliakpoyraz.com/llms-full.txt): README features, FAQ and the engineering notes in one file
 
 ## Source
 
 - [GitHub repository](https://github.com/aliakpoyraz/lithe): source code, issues and README
 - [Releases](https://github.com/aliakpoyraz/lithe/releases/latest): the app as a zip
 - [Changelog](https://github.com/aliakpoyraz/lithe/blob/main/CHANGELOG.md)
+- [Homebrew tap](https://github.com/aliakpoyraz/homebrew-tap)
+- [Product Hunt](https://www.producthunt.com/products/lithe-2)
 
 ## Optional
 
 - [Türkçe site](https://lithe.aliakpoyraz.com/tr/): the same site in Turkish
 - [Türkçe belgeler](https://lithe.aliakpoyraz.com/tr/docs/)
+- [Türkçe rehberler](https://lithe.aliakpoyraz.com/tr/rehber/): the guides in Turkish
 - [README in Turkish](https://github.com/aliakpoyraz/lithe/blob/main/README.tr.md)
+- [How it works (long form)](https://github.com/aliakpoyraz/lithe/blob/main/docs/how-it-works.md)

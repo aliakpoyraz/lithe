@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac’te farede akıcı tekerlek kaydırma · Lithe for Mac</title>
+  <meta name="description" content="macOS’ta fare tekerleği sıçrayarak kayar, yönü de trackpad’e bağlıdır. Lithe for Mac tekerleği akıcı kaydırır ve yönünü tek başına çevirir.">
+  <link rel="canonical" href="https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/">
+  <link rel="alternate" hreflang="en" href="https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/">
+  <link rel="alternate" hreflang="tr" href="https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/">
+  <link rel="alternate" hreflang="x-default" href="https://lithe.aliakpoyraz.com/guides/smooth-scrolling-mouse-mac/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lithe">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/">
+  <meta property="og:title" content="Mac’te farede akıcı tekerlek kaydırma · Lithe for Mac">
+  <meta property="og:description" content="macOS’ta fare tekerleği sıçrayarak kayar, yönü de trackpad’e bağlıdır. Lithe for Mac tekerleği akıcı kaydırır ve yönünü tek başına çevirir.">
+  <meta property="og:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lithe simgesi ve yazısı, yanında şu satır: macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lithe.aliakpoyraz.com/assets/og-tr.png">
+  <link rel="preload" href="../../../assets/fonts/outfit-500-lithe.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script src="../../../script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/#article",
+      "headline": "Mac’te fare tekerleğiyle akıcı kaydırma nasıl yapılır?",
+      "description": "macOS’ta fare tekerleği sıçrayarak kayar, yönü de trackpad’e bağlıdır. Lithe for Mac tekerleği akıcı kaydırır ve yönünü tek başına çevirir.",
+      "url": "https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/",
+      "mainEntityOfPage": "https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/",
+      "inLanguage": "tr",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "image": "https://lithe.aliakpoyraz.com/assets/og-tr.png",
+      "proficiencyLevel": "Beginner",
+      "about": {
+        "@id": "https://lithe.aliakpoyraz.com/#app"
+      },
+      "author": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "publisher": {
+        "@id": "https://lithe.aliakpoyraz.com/#author"
+      },
+      "isPartOf": {
+        "@id": "https://lithe.aliakpoyraz.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Lithe",
+          "item": "https://lithe.aliakpoyraz.com/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rehberler",
+          "item": "https://lithe.aliakpoyraz.com/tr/rehber/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mac’te fare tekerleğiyle akıcı kaydırma nasıl yapılır?",
+          "item": "https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lithe.aliakpoyraz.com/tr/rehber/mac-fare-akici-kaydirma/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Trackpad’imi ya da Magic Mouse’u değiştirir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Onlar doğrudan geçer: zaten piksel piksel kaydırırlar ve onları yeniden canlandırmak sürücünün kendi eylemsizliğiyle çatışırdı."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Güncellemeden sonra kaydırma çalışmıyor. Ne yapmalıyım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Sürümler aynı imzayı taşır, ama kendi derlediğin sürüm farklı imzalanır. Lithe’yi Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Farenin ek tuşları başka iş yapabilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Orta, geri ve ileri tuşları Geri, İleri, Mission Control, Uygulama Exposé, Launchpad ya da Masaüstünü Göster yapabilir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lithe.aliakpoyraz.com/#app",
+      "name": "Lithe",
+      "alternateName": "Lithe for Mac",
+      "url": "https://lithe.aliakpoyraz.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 Sonoma or later",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lithe.aliakpoyraz.com/#author",
+      "name": "Ali Akpoyraz",
+      "url": "https://github.com/aliakpoyraz",
+      "sameAs": [
+        "https://github.com/aliakpoyraz"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="brand" href="../../" aria-label="Lithe ana sayfa">
+      <img class="brand__icon" src="../../../assets/lithe-icon.svg" alt="" width="30" height="30">
+      <span class="brand__word">lithe</span>
+    </a>
+    <nav class="bar__nav" aria-label="Ana menü">
+      <a class="link" href="../../docs/">Belgeler</a>
+      <a class="link bar__gh" href="https://github.com/aliakpoyraz/lithe" aria-label="GitHub"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <span class="lang" role="group" aria-label="Dil">
+        <a href="../../../guides/smooth-scrolling-mouse-mac/" hreflang="en" lang="en" title="English">EN</a><span aria-hidden="true">·</span><span aria-current="true">TR</span>
+      </span>
+      <a class="btn btn--dark btn--sm" href="https://github.com/aliakpoyraz/lithe/releases/latest">İndir</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap docs">
+
+  <details class="toc" open>
+    <summary>Bu sayfada</summary>
+    <ol>
+      <li><a href="#why">Neden oluyor</a></li>
+      <li><a href="#macos">macOS’un kendi yolu</a></li>
+      <li><a href="#with-lithe">Lithe ile çözüm</a></li>
+      <li><a href="#faq">Sık sorulanlar</a></li>
+      <li><a href="#related">Diğer rehberler</a></li>
+    </ol>
+  </details>
+
+  <article class="doc">
+    <nav class="fine crumbs" aria-label="Sayfa yolu"><a href="../../">Lithe</a> / <a href="../">Rehberler</a></nav>
+    <h1 class="doc__title">Mac’te fare tekerleğiyle akıcı kaydırma nasıl yapılır?</h1>
+    <p class="lead">macOS’ta fare tekerleği satır satır, her çentikte bir sıçramayla kayar ve yönü trackpad’inkine bağlıdır. Ücretsiz bir menü çubuğu uygulaması olan Lithe for Mac her çentiği ekranın kendi yenileme hızında sonraki karelere yayar ve tekerleğin yönünü tek başına çevirir; trackpad doğal kaydırmada kalır.</p>
+    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.0.0</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
+
+    <h2 id="why"><a href="#why">Neden oluyor</a></h2>
+    <p>Trackpad piksel piksel kaydırır; fare tekerleği her çentikte bir sıçrama gönderir. Lithe o tek sıçramanın yerine aynı mesafeyi sonraki karelere yayar ve ekranın kendi dikey eşitlemesine göre oynatır. Hissi doğru kılan dört ayrıntı var: bir çentiğin ne kadar yol alacağına bir alt sınır, tek bir sönüm yerine iki aşamalı bir filtre, hareketin kendi olayının imlecin altındaki sürece yeniden gönderilmesi ve uygulamaların üstüne ikinci bir eylemsizlik eklemesine yol açan kaydırma evrelerinin hiç kullanılmaması.</p>
+    <p>Trackpad ve Magic Mouse olayları doğrudan geçer. Tekerleği okumak bir olay dinleyicisi ister, olay dinleyicisi de Erişilebilirlik izni.</p>
+
+    <h2 id="macos"><a href="#macos">macOS’un kendi yolu</a></h2>
+    <p>Sistem Ayarları → Fare bölümünde kaydırma hızı ve Doğal kaydırma anahtarı var, ama tekerleğin çentiklerini yumuşatan bir şey yok. Doğal kaydırma ayarı trackpad’le ortak; tekerleği ters çevirmek trackpad’i de ters çevirir.</p>
+
+    <h2 id="with-lithe"><a href="#with-lithe">Lithe ile çözüm</a></h2>
+    <ol>
+      <li>Lithe’yi Homebrew ile kur (<code>brew install --cask aliakpoyraz/tap/lithe</code>) ya da GitHub Releases’tan indirip Uygulamalar klasörüne taşı. Lithe menü çubuğunda yaşar.</li>
+      <li><strong>Lithe’yi Aç</strong> deyip <strong>Masaüstü</strong> sayfasına geç ve <strong>Kesintisiz fare kaydırması</strong> anahtarını aç. Varsayılan olarak kapalıdır.</li>
+      <li>Lithe isteyince Erişilebilirlik iznini ver.</li>
+      <li>Yalnızca tekerleği çevirmek için <strong>Dikey kaydırmayı ters çevir</strong> ya da <strong>Yatay kaydırmayı ters çevir</strong> anahtarını aç; trackpad ve Magic Mouse sistemin yönünde kalır.</li>
+      <li>Akıcı kaydırmayı istediğin an panelden aç ya da kapat.</li>
+    </ol>
+    <div class="actions">
+      <a class="btn btn--dark" href="https://github.com/aliakpoyraz/lithe/releases/latest">İndir</a>
+      <div class="cmd">
+        <code class="cmd__code">brew install --cask aliakpoyraz/tap/lithe</code>
+        <button class="cmd__copy" type="button" data-copy="brew install --cask aliakpoyraz/tap/lithe" aria-label="Homebrew komutunu kopyala">Kopyala</button>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </div>
+    <p>Nasıl çalıştığı, Lithe belgelerinde: <a href="../../docs/#smooth-scrolling">Akıcı kaydırma</a> · <a href="../../docs/#mouse-windows">Fare ve pencereler</a>.</p>
+
+    <h2 id="faq"><a href="#faq">Sık sorulanlar</a></h2>
+    <h3 id="faq-1"><a href="#faq-1">Trackpad’imi ya da Magic Mouse’u değiştirir mi?</a></h3>
+    <p>Hayır. Onlar doğrudan geçer: zaten piksel piksel kaydırırlar ve onları yeniden canlandırmak sürücünün kendi eylemsizliğiyle çatışırdı.</p>
+    <h3 id="faq-2"><a href="#faq-2">Güncellemeden sonra kaydırma çalışmıyor. Ne yapmalıyım?</a></h3>
+    <p>macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Sürümler aynı imzayı taşır, ama kendi derlediğin sürüm farklı imzalanır. Lithe’yi <strong>Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik</strong> altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler.</p>
+    <h3 id="faq-3"><a href="#faq-3">Farenin ek tuşları başka iş yapabilir mi?</a></h3>
+    <p>Evet. Orta, geri ve ileri tuşları Geri, İleri, Mission Control, Uygulama Exposé, Launchpad ya da Masaüstünü Göster yapabilir.</p>
+
+    <h2 id="related"><a href="#related">Diğer rehberler</a></h2>
+    <ul>
+      <li><a href="../dock-diger-monitore-gecmesin/">Mac’te Dock’un diğer monitöre geçmesi nasıl engellenir?</a></li>
+      <li><a href="../mac-mikrofon-kapatma-kisayolu/">Mac’te mikrofonu kapatmak için klavye kısayolu var mı?</a></li>
+      <li><a href="../airpods-mac-mikrofonunu-degistirmesin/">AirPods’un Mac’in mikrofonunu değiştirmesi nasıl engellenir?</a></li>
+      <li><a href="../">Tüm rehberler</a></li>
+    </ul>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p class="foot__brand"><img src="../../../assets/lithe-icon.svg" alt="" width="24" height="24"><span><i>lithe</i> (İng.) hafif, esnek, çevik.</span></p>
+    <nav class="foot__nav" aria-label="Alt menü">
+      <a class="link" href="../../docs/">Belgeler</a>
+      <a class="link" href="../">Rehberler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe">GitHub</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/releases">Sürümler</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe/issues">Hata bildir</a>
+      <a class="link" href="https://github.com/aliakpoyraz/lithe#license">MIT Lisansı</a>
+    </nav>
+    <p class="foot__copy">© 2026 Ali Akpoyraz</p>
+  </div>
+</footer>
+</body>
+</html>
