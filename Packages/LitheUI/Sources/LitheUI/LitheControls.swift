@@ -24,6 +24,23 @@ public struct LitheSlider: View {
         case track, capsule
     }
 
+    /// Something that opens under a capsule slider, the way Control Center's
+    /// sound slider opens to its details. A click on the capsule opens or
+    /// closes it, a drag still sets the value, and an arrow at the right end
+    /// says which way it is.
+    public struct Disclosure {
+        public let isOpen: Bool
+        /// What a click does, for VoiceOver: "Show app volumes".
+        public let label: String
+        public let toggle: () -> Void
+
+        public init(isOpen: Bool, label: String, toggle: @escaping () -> Void) {
+            self.isOpen = isOpen
+            self.label = label
+            self.toggle = toggle
+        }
+    }
+
     @Binding private var value: Double
     private let range: ClosedRange<Double>
     private let zero: Double?
@@ -34,6 +51,7 @@ public struct LitheSlider: View {
     private let isEnabled: Bool
     private let style: Style
     private let showsValue: Bool
+    private let disclosure: Disclosure?
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var isDragging = false
@@ -48,7 +66,8 @@ public struct LitheSlider: View {
         valueText: String,
         isEnabled: Bool = true,
         style: Style = .track,
-        showsValue: Bool = true
+        showsValue: Bool = true,
+        disclosure: Disclosure? = nil
     ) {
         self._value = value
         self.range = range
@@ -60,6 +79,7 @@ public struct LitheSlider: View {
         self.isEnabled = isEnabled
         self.style = style
         self.showsValue = showsValue
+        self.disclosure = disclosure
     }
 
     public var body: some View {
@@ -82,6 +102,7 @@ public struct LitheSlider: View {
             @unknown default: break
             }
         }
+        .modifier(DisclosureAction(disclosure: disclosure))
     }
 
     // MARK: Track
@@ -169,7 +190,9 @@ public struct LitheSlider: View {
             let width = max(geometry.size.width, 1)
             let height = LitheDesign.capsuleHeight
             let bar = max(height, width * fraction(of: value))
-            let valueOnBar = bar > width - LitheDesign.valueColumn - LitheDesign.l
+            let arrow = disclosure == nil ? 0 : LitheDesign.iconColumn + LitheDesign.xs
+            let valueOnBar = bar > width - LitheDesign.valueColumn - LitheDesign.l - arrow
+            let arrowOnBar = bar > width - LitheDesign.l - LitheDesign.xs
 
             ZStack(alignment: .leading) {
                 LitheDesign.wash
@@ -203,9 +226,17 @@ public struct LitheSlider: View {
                             .font(LitheDesign.smallFont.weight(.semibold).monospacedDigit())
                             .foregroundStyle(valueOnBar ? Self.ink : Color.primary)
                     }
+                    if let disclosure {
+                        Image(systemName: "chevron.right")
+                            .font(LitheDesign.symbolFont.weight(.semibold))
+                            .foregroundStyle(arrowOnBar ? Self.ink : Color.secondary)
+                            .rotationEffect(.degrees(disclosure.isOpen ? 90 : 0))
+                            .animation(LitheDesign.spring, value: disclosure.isOpen)
+                            .frame(width: LitheDesign.iconColumn)
+                    }
                 }
                 .padding(.leading, LitheDesign.s)
-                .padding(.trailing, LitheDesign.l)
+                .padding(.trailing, disclosure == nil ? LitheDesign.l : LitheDesign.m)
                 .accessibilityHidden(true)
             }
             .frame(width: width, height: height)
@@ -213,7 +244,19 @@ public struct LitheSlider: View {
             .contentShape(Capsule())
             .gesture(
                 DragGesture(minimumDistance: 0)
-                    .onChanged { drag in set(atFraction: drag.location.x / width) }
+                    .onChanged { drag in
+                        // With something to open, a press waits to see whether
+                        // it becomes a drag: a click opens, a drag sets.
+                        if disclosure != nil && !isDragging {
+                            guard abs(drag.translation.width) > LitheDesign.xs else { return }
+                            isDragging = true
+                        }
+                        set(atFraction: drag.location.x / width)
+                    }
+                    .onEnded { _ in
+                        if let disclosure, !isDragging { disclosure.toggle() }
+                        isDragging = false
+                    }
             )
         }
         .frame(height: LitheDesign.capsuleHeight)
@@ -287,6 +330,20 @@ public struct LitheSlider: View {
         if let zero, zero > range.lowerBound, abs(rounded - zero) <= 2 { return zero }
         if let ceiling, ceiling < range.upperBound, abs(rounded - ceiling) <= 2 { return ceiling }
         return rounded
+    }
+}
+
+/// A slider that opens something offers it to VoiceOver as a named action;
+/// one that does not gets no action at all, not an empty one.
+private struct DisclosureAction: ViewModifier {
+    let disclosure: LitheSlider.Disclosure?
+
+    func body(content: Content) -> some View {
+        if let disclosure {
+            content.accessibilityAction(named: disclosure.label) { disclosure.toggle() }
+        } else {
+            content
+        }
     }
 }
 

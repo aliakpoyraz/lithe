@@ -320,6 +320,11 @@
 
 /* Mixer */
 "mixer.device.system" = "System output";
+"mixer.panel.show" = "Show sound details";
+"mixer.panel.hide" = "Hide sound details";
+"mixer.panel.apps" = "Apps";
+"mixer.panel.more" = "+%d more apps";
+"mixer.panel.route.help" = "Right-click to choose which speakers this app plays through";
 
 /* v2 interface */
 "scroll" = "Smooth scrolling";

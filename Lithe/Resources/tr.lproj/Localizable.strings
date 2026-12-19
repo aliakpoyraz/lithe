@@ -320,6 +320,11 @@
 
 /* Karıştırıcı */
 "mixer.device.system" = "Sistem çıkışı";
+"mixer.panel.show" = "Ses ayrıntılarını göster";
+"mixer.panel.hide" = "Ses ayrıntılarını gizle";
+"mixer.panel.apps" = "Uygulamalar";
+"mixer.panel.more" = "+%d uygulama daha";
+"mixer.panel.route.help" = "Sağ tıkla: bu uygulamanın çalacağı hoparlörü seç";
 
 /* v2 arayüz */
 "scroll" = "Kesintisiz kaydırma";

@@ -26,6 +26,10 @@ struct RootView: View {
     /// The subject open under the segment, if any. Starts closed every time
     /// the panel opens: the panel is short until a subject is asked for.
     @State private var subject: PanelItem?
+    /// The sound details under the volume slider: outputs and the per-app
+    /// mixer. Closed each time the panel opens, like a subject: the mixer's
+    /// meters tap every app that is playing.
+    @State private var showsMixer = false
 
     private let layoutStore = PanelLayoutStore.shared
     private let audio = AudioService.shared
@@ -73,6 +77,7 @@ struct RootView: View {
         .onDisappear {
             editing = false
             subject = nil
+            showsMixer = false
         }
         .sheet(isPresented: $showingSaveSheet) {
             SaveProfileView()
@@ -153,32 +158,31 @@ struct RootView: View {
                 label: L10n.t("tab.audio"),
                 valueText: "\(Int((audio.volume * 100).rounded()))",
                 isEnabled: audio.currentOutput != nil,
-                style: .capsule
+                style: .capsule,
+                disclosure: mixerDisclosure
             )
 
-            Menu {
-                ForEach(audio.outputs) { device in
-                    Button {
-                        audio.select(device, direction: .output)
-                        say(L10n.t("home.feedback.output", device.name))
-                    } label: {
-                        if device.id == audio.currentOutput?.id {
-                            Label(device.name, systemImage: "checkmark")
-                        } else {
-                            Text(device.name)
-                        }
-                    }
+            if showsMixer {
+                SoundPanelDetails { device in
+                    say(L10n.t("home.feedback.output", device.name))
                 }
-            } label: {
-                Label(audio.currentOutput?.name ?? L10n.t("audio.none.short"), systemImage: "hifispeaker")
-                    .font(LitheDesign.smallFont)
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
-            .menuStyle(.borderlessButton)
-            .fixedSize()
-            .litheChip()
-            .disabled(audio.outputs.isEmpty)
 
             HeadsetsPanelSection()
+        }
+        .animation(LitheDesign.spring, value: showsMixer)
+    }
+
+    /// A click on the volume slider opens the sound details under it — which
+    /// speakers, and each app's level — the way Control Center's sound slider
+    /// opens; a drag still sets the volume.
+    private var mixerDisclosure: LitheSlider.Disclosure {
+        .init(
+            isOpen: showsMixer,
+            label: L10n.t(showsMixer ? "mixer.panel.hide" : "mixer.panel.show")
+        ) {
+            showsMixer.toggle()
         }
     }
 
