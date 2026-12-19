@@ -44,7 +44,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/assets/screens/tr/retina.webp" width="860" alt="macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında. Ücretsiz ve açık kaynak. macOS 14 ve üstü, Apple Silicon.">
+  <img src="docs/assets/screens/tr/hero.gif" width="860" alt="macOS’un eksik bıraktığı her şey, tek bir menü çubuğu uygulamasında. Ücretsiz ve açık kaynak. macOS 14 ve üstü, Apple Silicon.">
 </p>
 
 <br>

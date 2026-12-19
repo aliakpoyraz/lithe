@@ -44,7 +44,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/assets/screens/retina.webp" width="860" alt="Everything macOS left out, in one menu bar app. Free and open source. macOS 14 or later on Apple Silicon.">
+  <img src="docs/assets/screens/hero.gif" width="860" alt="Everything macOS left out, in one menu bar app. Free and open source. macOS 14 or later on Apple Silicon.">
 </p>
 
 <br>
