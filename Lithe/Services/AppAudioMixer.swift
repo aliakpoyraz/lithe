@@ -42,6 +42,7 @@ final class AppAudioMixer {
     private var refreshTimer: Timer?
     private var meterTimer: Timer?
     private var isMonitoring = false
+    private var watchers = 0
     private let defaults = UserDefaults.standard
     private static let levelsKey = "appAudioMixerLevels"
     private static let devicesKey = "appAudioMixerDevices"
@@ -52,8 +53,12 @@ final class AppAudioMixer {
 
     /// Called while the mixer is on screen. Monitoring taps every app that is
     /// playing so the meters have something to show; it is switched off again the
-    /// moment the panel closes, leaving only the apps that were actually adjusted.
+    /// moment the last mixer on screen closes, leaving only the apps that were
+    /// actually adjusted. Counted, because the panel and the window can both
+    /// show the mixer at once and the panel closing must not still the window's.
     func setMonitoring(_ monitoring: Bool) {
+        watchers = max(watchers + (monitoring ? 1 : -1), 0)
+        let monitoring = watchers > 0
         guard isMonitoring != monitoring else { return }
         isMonitoring = monitoring
         if monitoring {
@@ -314,9 +319,15 @@ final class AppAudioMixer {
         // are often not registered with LaunchServices, so the executable's path is
         // what leads back to the application the person recognises.
         let bundleURL = resolvedApp?.bundleURL ?? executableURL(forPID: pid)
-        if let bundleURL,
-           let ownerURL = outermostApplicationURL(in: bundleURL),
-           let bundle = Bundle(url: ownerURL) {
+        // Only apps get a row. Alert sounds, the volume click, Siri and
+        // command-line players are the Mac itself, and the volume slider above
+        // the mixer already is the Mac's level: a second row for it was just
+        // the same thing twice.
+        guard let bundleURL,
+              let ownerURL = outermostApplicationURL(in: bundleURL),
+              !ownerURL.path.hasPrefix("/System/Library/")
+        else { return nil }
+        if let bundle = Bundle(url: ownerURL) {
             let id = bundle.bundleIdentifier ?? fallbackBundleID ?? ownerURL.path
             let name = (bundle.localizedInfoDictionary?["CFBundleDisplayName"] as? String)
                 ?? (bundle.localizedInfoDictionary?["CFBundleName"] as? String)
@@ -443,26 +454,22 @@ private final class AppAudioRouter {
         peaks = .allocate(capacity: routes.count)
         peaks.initialize(repeating: 0, count: routes.count)
 
-        do {
-            // One aggregate per destination device: an aggregate renders to a
-            // single main sub-device, so sending two apps to two different pairs
-            // of speakers means two of them.
-            for (deviceUID, indices) in Dictionary(grouping: routes.indices, by: { routes[$0].deviceUID }) {
-                let engine = try Engine(
-                    deviceUID: deviceUID,
-                    routes: indices.map { (index: $0, route: routes[$0]) },
-                    gains: gains,
-                    peaks: peaks
-                )
-                engines.append(engine)
-            }
-        } catch {
-            stop()
-            gains.deinitialize(count: slotCount)
-            gains.deallocate()
-            peaks.deinitialize(count: slotCount)
-            peaks.deallocate()
-            throw error
+        // One aggregate per destination device: an aggregate renders to a
+        // single main sub-device, so sending two apps to two different pairs
+        // of speakers means two of them.
+        //
+        // No cleanup on the way out of a throw: every stored property is set
+        // by now, so a failed init still runs `deinit`, which stops what was
+        // started and frees the buffers. Freeing them here as well freed them
+        // twice and took the whole app down — and with it the DPI proxy.
+        for (deviceUID, indices) in Dictionary(grouping: routes.indices, by: { routes[$0].deviceUID }) {
+            let engine = try Engine(
+                deviceUID: deviceUID,
+                routes: indices.map { (index: $0, route: routes[$0]) },
+                gains: gains,
+                peaks: peaks
+            )
+            engines.append(engine)
         }
     }
 
@@ -542,7 +549,7 @@ private final class AppAudioRouter {
 
                 let aggregateDescription: [String: Any] = [
                     kAudioAggregateDeviceNameKey: "Lithe Mixer",
-                    kAudioAggregateDeviceUIDKey: "com.aliakpoyraz.lithe.mixer.\(UUID().uuidString)",
+                    kAudioAggregateDeviceUIDKey: AudioService.mixerUIDPrefix + UUID().uuidString,
                     kAudioAggregateDeviceIsPrivateKey: true,
                     kAudioAggregateDeviceTapAutoStartKey: true,
                 ]

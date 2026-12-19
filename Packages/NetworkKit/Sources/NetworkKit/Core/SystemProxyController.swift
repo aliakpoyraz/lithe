@@ -135,6 +135,9 @@ enum SystemProxyController {
         writeDirtyState(DirtyState(snapshots: snaps, appliedAt: Date(),
                                    host: host, port: port, envVarsSet: envVars,
                                    bypassBefore: bypassBefore))
+        // Çökmede bir sonraki açılışı beklemeden geri alan bekçi; proxy
+        // açılmadan önce ayakta olmalı.
+        ProxyCrashGuard.arm()
 
         var allOK = true
         for service in services {

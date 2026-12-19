@@ -222,6 +222,9 @@ final class AudioService {
         AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: element)
     }
 
+    /// The UID every aggregate the per-app mixer builds starts with.
+    nonisolated static let mixerUIDPrefix = "com.aliakpoyraz.lithe.mixer."
+
     static func devices(direction: Direction) -> [Device] {
         var address = address(kAudioHardwarePropertyDevices)
         var size: UInt32 = 0
@@ -237,6 +240,9 @@ final class AudioService {
         return ids.compactMap { id in
             guard hasChannels(id, direction: direction),
                   let uid = string(id, kAudioDevicePropertyDeviceUID),
+                  // The mixer's own aggregates: private to other apps, but
+                  // listed to Lithe itself, and never somewhere to send sound.
+                  !uid.hasPrefix(mixerUIDPrefix),
                   let name = string(id, kAudioObjectPropertyName)
             else { return nil }
             return Device(id: id, uid: uid, name: name)
