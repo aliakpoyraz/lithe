@@ -95,3 +95,8 @@ echo
 echo "$ZIP hazır — imzalı, noterlenmiş, damgalanmış."
 echo "Gatekeeper kontrolü:"
 spctl --assess --type execute --verbose=2 "$APP" || true
+
+# Sitedeki sürüm satırı, sürüm notu bağlantısı ve şemadaki sürüm/tarih. Yalnızca
+# site/ dosyalarını günceller; commit ve yayın ayrı iş.
+./scripts/site-version.sh "$VERSION" \
+  || echo "Site sürüm satırı güncellenemedi; elle çalıştır: scripts/site-version.sh $VERSION"
