@@ -3,6 +3,31 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/),
 sürümleme [SemVer](https://semver.org/lang/tr/).
 
+## [1.0.1]
+
+### Eklendi
+- **Güncellemeler:** Lithe yeni sürümleri kendisi bulur ve kurar (Sparkle). Günde bir
+  kez GitHub'daki sürüm listesine bakar; bu Mac hakkında hiçbir şey göndermez. Yeni
+  sürüm bulununca panelde bir satır ve menü çubuğunda küçük bir ok çıkar; indirilen
+  sürüm kurulmadan önce EdDSA imzası ve Developer ID ile doğrulanır. Ayarlar'dan
+  kapatılır.
+- **Panelde ses ayrıntıları:** ses kaydırıcısına tıklayınca altında açılır (sürüklemek
+  sesi ayarlamaya devam eder, sağ uçtaki ok durumu gösterir): çıkış cihazları ve ses
+  çalan her uygulamanın seviyesi, ölçeri ve susturması. Sağ tıkla bir uygulamanın
+  hangi hoparlörden çalacağı seçilir.
+
+### Düzeltildi
+- Uygulama başına ses yönlendirmesi kurulamadığında Lithe çöküyordu (aynı bellek iki
+  kez bırakılıyordu).
+- Lithe çöker ya da zorla kapatılırsa DPI proxy'si ölü bir porta bakar ve internet
+  bir sonraki açılışa kadar kesik kalırdı. Artık ayrı bir bekçi süreç bir saniye
+  içinde proxy'yi kapatıyor ve ortam değişkenlerini temizliyor.
+- Uygulama karıştırıcısında sistem sesleri ve komut satırı oynatıcıları ayrı satır
+  olarak görünüyordu; onları ana ses kaydırıcısı zaten yönetiyor.
+- Lithe'nin kendi iç ses aygıtı ("Lithe Mixer") çıkış listelerinde görünüyordu.
+- Yerel (ad-hoc) derlemeler sertleştirilmiş çalışma zamanı olmadan derleniyor;
+  Sparkle'la birlikte açılışta çökmesinler diye.
+
 ## [1.0.0]
 
 İlk sürüm. Developer ID ile imzalı ve Apple'ın noter onayından geçmiş; macOS 14

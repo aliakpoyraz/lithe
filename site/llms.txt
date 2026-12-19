@@ -8,7 +8,7 @@ Not to be confused with other products named Lithe (a PHP framework, a Lean 4 we
 
 - Price: free, MIT licensed, no Pro tier, no trial, no account
 - Platform: macOS 14 Sonoma or later, Apple Silicon (arm64) only
-- Latest version: 1.0.0, released 18 December 2026 (UTC); signed with Developer ID and notarised by Apple
+- Latest version: 1.0.1, released 19 December 2026 (UTC); signed with Developer ID and notarised by Apple
 - Install: `brew install --cask aliakpoyraz/tap/lithe`, or the zip from GitHub Releases (each release ships a .sha256 checksum)
 - Privacy: no account, no analytics, no telemetry; its own requests are a daily read of the GitHub release list for a new version (can be turned off) and DNS-over-HTTPS to 1.1.1.1 or 8.8.8.8, only for blocked domains whose rule asks for it; neither sends anything about the Mac
 - Not on the Mac App Store: the sandbox forbids the private display-mode list, event taps, the system proxy, DDC and administrator scripts Lithe relies on
