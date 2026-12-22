@@ -1,0 +1,54 @@
+name: My monitor does not do this
+description: Brightness, volume, input or rotation does not work on one particular monitor
+labels: [monitor]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Monitors answer the same commands in different ways. First check that DDC/CI is on in the monitor's own menu, and try the cable straight into the Mac, without a dock or an adapter.
+  - type: input
+    id: monitor
+    attributes:
+      label: Monitor
+      description: Maker and model, as on the back of it
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How it is connected
+      options:
+        - USB-C or Thunderbolt, straight to the Mac
+        - HDMI port of the Mac
+        - USB-C to DisplayPort cable or adapter
+        - USB-C to HDMI cable or adapter
+        - Through a dock or a hub
+        - DisplayLink
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: What does not work
+      options:
+        - label: Brightness
+        - label: Contrast
+        - label: Volume or mute
+        - label: Changing the input
+        - label: Rotation
+        - label: HiDPI
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens instead?
+      description: For inputs, the code Lithe shows under the list when the monitor is on that input helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: "Settings, \"Copy diagnostics\"."
+      render: text
+    validations:
+      required: true

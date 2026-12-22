@@ -1,0 +1,46 @@
+name: Something is wrong
+description: A feature that does not work, a crash, or a picture that looks off
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way to fill this in is from Lithe itself: Settings, "Report on GitHub". It copies the diagnostics and opens this form with the versions already here.
+  - type: input
+    id: version
+    attributes:
+      label: Lithe version
+      placeholder: 1.2.0 (3)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "27.0.1"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac
+      placeholder: Mac16,1
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to get there
+      placeholder: |
+        1.
+        2.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Paste what Lithe copied. It holds versions, displays and which features are on, not your name, your file paths or your Wi-Fi name. Read it before you send it.
+      render: text

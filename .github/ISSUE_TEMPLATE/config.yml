@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How Lithe works
+    url: https://github.com/aliakpoyraz/lithe/blob/main/docs/how-it-works.md
+    about: What each feature does underneath, and what it cannot do
