@@ -10,6 +10,7 @@ struct SaveProfileView: View {
 
     @State private var name = ""
     @State private var includeBrightness = false
+    @State private var includeInput = false
     @State private var includeAudio = false
     @State private var includeDPI = false
     @State private var includeCaffeine = false
@@ -59,6 +60,13 @@ struct SaveProfileView: View {
                 // Left off by default, every one of them: a scene that quietly
                 // moves the sound or flips the DPI switch is a scene nobody
                 // trusts twice.
+                if center.screens.contains(where: { MonitorService.shared.canSwitchInput($0) }) {
+                    LitheToggleRow(
+                        L10n.t("save.includeInput"),
+                        hint: L10n.t("save.includeInput.help"),
+                        isOn: $includeInput
+                    )
+                }
                 if let output = AudioService.shared.currentOutput {
                     LitheToggleRow(L10n.t("save.includeAudio", output.name), isOn: $includeAudio)
                 }
@@ -81,6 +89,7 @@ struct SaveProfileView: View {
         .controlSize(.small)
         .padding(LitheDesign.xl)
         .frame(width: LitheDesign.promptWidth + LitheDesign.xl)
+        .litheEscape { dismiss() }
         .onAppear { if name.isEmpty { name = center.suggestedProfileName() } }
         .overlay {
             if saving {
@@ -110,6 +119,7 @@ struct SaveProfileView: View {
             var profile = await center.captureProfile(
                 named: trimmedName,
                 includeBrightness: includeBrightness,
+                includeInput: includeInput,
                 includeAudio: includeAudio,
                 includeDPI: includeDPI,
                 includeCaffeine: includeCaffeine

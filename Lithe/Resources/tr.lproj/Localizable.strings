@@ -152,8 +152,6 @@
 /* Kesintisiz kaydırma */
 "scroll.enable" = "Kesintisiz fare kaydırması";
 "scroll.enable.help" = "Fare tekerleği satır satır kaydırır, her çentikte bir sıçrar. Lithe her çentiği trackpad'in zaten yaptığı gibi piksel piksel harekete çevirir. Trackpad ve Magic Mouse'a dokunulmaz.";
-"scroll.permission.title" = "Erişilebilirlik izni gerekiyor";
-"scroll.permission.body" = "macOS kaydırma tekerleğini yalnızca onaylı uygulamalara okutur. Lithe'ye izin ver, sonra bu paneli yeniden aç. Onay uygulamanın imzasına bağlıdır; kendin derlediğin Lithe her yeniden derlemede tekrar onay ister.";
 "scroll.permission.grant" = "İzin iste";
 "scroll.permission.open" = "Sistem Ayarları'nı aç";
 
@@ -295,9 +293,8 @@
 "health.title" = "Sistem sağlığı";
 "health.subtitle" = "Hangi özellik neden çalışmıyor, tek sayfada.";
 "health.open.settings" = "Ayarları aç";
-"health.accessibility" = "Erişilebilirlik izni";
-"health.accessibility.ok" = "Verildi — pencere yerleştirme ve kesintisiz kaydırma çalışır.";
-"health.accessibility.missing" = "Yok. Pencere kısayolları ve kesintisiz kaydırma sessizce çalışmaz.";
+"health.accessibility.ok" = "Verildi. Kesintisiz kaydırma, fare tuşları, monitör tuşları ve pencere kısayolları çalışır.";
+"health.accessibility.missing" = "Yok. Kesintisiz kaydırma, fare tuşları, monitör tuşları ve pencere kısayolları bu izin olmadan çalışamaz.";
 "health.audioCapture" = "Ses yakalama izni";
 "health.audioCapture.ok" = "Verildi — uygulama başına ses karıştırıcı çalışır.";
 "health.audioCapture.denied" = "macOS ses yakalamayı reddetti (durum %@). Karıştırıcı sessiz kalır.";
@@ -313,7 +310,7 @@
 "health.dpi.idle" = "Hazır, mod: %@.";
 "health.scroll" = "Kesintisiz kaydırma";
 "health.scroll.running" = "Açık ve çalışıyor.";
-"health.scroll.blocked" = "Açık ama Erişilebilirlik izni olmadan olay dinleyicisi kurulamıyor.";
+"health.scroll.blocked" = "Açık ama yukarıdaki izni bekliyor.";
 "health.scroll.off" = "Kapalı.";
 "health.install" = "Kurulum yeri";
 "health.install.elsewhere" = "%@ — /Applications dışından çalışıyor. Ad-hoc imza her yeniden derlemede izinleri düşürür.";
@@ -838,3 +835,184 @@ Geride bıraktığı dosyalar listelenir, sen onaylamadan hiçbir şey taşınma
 "updates.localBuild" = "Bu kopya yerel bir derleme; kendini güncellemez.";
 "updates.ready" = "Lithe %@ hazır";
 "updates.install" = "Güncelle";
+
+/* The permission behind the taps and window placement */
+"access.pane.accessibility" = "Erişilebilirlik";
+"access.pane.deviceControl" = "Aygıt Denetimi ve Veri Erişimi";
+"access.pane.protectionOverride" = "Sistem ve Uygulama Korumasını Geçersiz Kılma";
+"access.missing.title" = "İzin gerekiyor: %@";
+"access.missing.body" = "Fare tekerleğini, fare tuşlarını ya da klavyedeki parlaklık ve ses tuşlarını değiştiren, pencere taşıyan uygulamalardan macOS bu izni ister. Verdiğin an Lithe kendiliğinden başlar.";
+"access.partial.title" = "%@: yalnız seçili uygulamalar";
+"access.partial.body" = "Kaydırma, fare tuşları ve pencere kısayolları her uygulamada çalışmak zorunda, birkaç uygulamaya erişim yetmez.";
+"access.steps.accessibility.1" = "Sistem Ayarları'nda Gizlilik ve Güvenlik > Erişilebilirlik bölümünü aç.";
+"access.steps.accessibility.2" = "Lithe'nin anahtarını aç. Listede yoksa + ile ekle.";
+"access.steps.deviceControl.1" = "Sistem Ayarları'nda Gizlilik ve Güvenlik > Aygıt Denetimi ve Veri Erişimi bölümünü aç.";
+"access.steps.deviceControl.2" = "Lithe'nin anahtarını aç. Listede yoksa + ile ekle.";
+"access.steps.protectionOverride.1" = "Sistem Ayarları'nda Gizlilik ve Güvenlik > Sistem ve Uygulama Korumasını Geçersiz Kılma bölümünü aç, Lithe'yi seç.";
+"access.steps.protectionOverride.2" = "“Uygulamaları Seç” değil, “Sistem Korumalarını Aş” düğmesine tıkla.";
+"access.steps.protectionOverride.3" = "“Sistem ve Uygulama Korumasını Geçersiz Kılmaya İzin Ver” düğmesine tıkla, parolanı gir.";
+"access.steps.protectionOverride.4" = "“Ayarları Değiştir” ile bitir.";
+"health.accessibility.partial" = "Yalnız seçili uygulamalar için verilmiş. Lithe'ye tüm Mac için gerekiyor; kaydırma, fare tuşları ve pencere kısayolları şu an kapalı.";
+
+/* The indicator for things changed from the keyboard */
+"hud.enable" = "Kısayollara ekranda yanıt ver";
+"hud.enable.help" = "Klavyeden değişen parlaklık, mikrofon, giriş ve ses imlecin olduğu ekranın altında kısa süre görünür. Panel açıkken çıkmaz, ekran kaydına girmez.";
+"hud.dimmed" = "%@, karartma";
+"hud.needsAccess" = "İzin gerekiyor: %@";
+
+/* The welcome window */
+"welcome.window" = "Karşılama";
+"welcome.open" = "Aç";
+"welcome.step.1" = "Seç";
+"welcome.step.2" = "İzin ver";
+"welcome.step.3" = "Paneli gör";
+"welcome.progress" = "Adım %1$d / %2$d";
+"welcome.choose.title" = "Lithe'yi ne için kurdun?";
+"welcome.choose.body" = "Seçtiklerin panele gelir. Gerisi pencerede bekler, istediğin zaman açarsın.";
+"welcome.displays" = "Harici monitörde Retina ve parlaklık";
+"welcome.microphone" = "Mikrofonu tek tuşla sustur";
+"welcome.mouse" = "Fare tekerleği ve tuşları";
+"welcome.awake" = "Kapak kapalıyken uyanık kal";
+"welcome.network" = "Engellenen siteleri aç";
+"welcome.upkeep" = "Disk analizi ve temizlik";
+"welcome.needs.none" = "İzin gerekmez";
+"welcome.needs.access" = "İzin ister: %@";
+"welcome.needs.password" = "Yönetici parolası, bir kez";
+"welcome.needs.noFullDisk" = "Tam Disk Erişimi istemez";
+"welcome.permissions.none" = "Hiçbir izin istenmeyecek";
+"welcome.permissions.one" = "1 izin istenecek: %@";
+"welcome.skip" = "Atla";
+"welcome.continue" = "Devam";
+"welcome.back" = "Geri";
+"welcome.later" = "Sonra veririm";
+"welcome.permission.title" = "Tek bir izin gerekiyor";
+"welcome.permission.body" = "Tekerleği ve fare tuşlarını değiştirmek için. Seçtiklerinin geri kalanı onsuz da çalışır.";
+"welcome.permission.granted" = "İzin verildi, kaydırma çalışıyor.";
+"welcome.done.title" = "Lithe menü çubuğunda";
+"welcome.done.body" = "Paneli açmak için menü çubuğundaki bu simgeye tıkla. İçindekileri alttaki “Menüyü düzenle” ile değiştirirsin.";
+"welcome.openWindow" = "Tüm ayarları aç";
+"welcome.finish" = "Bitti";
+
+/* What an update brought */
+"news.updated" = "Lithe %@ kuruldu";
+"news.show" = "Yenilikler";
+"news.dismiss" = "Kapat";
+"news.title" = "Lithe %@ yenilikleri";
+"news.all" = "Tüm sürüm notları";
+"news.done" = "Tamam";
+
+/* Reporting a problem */
+"report.title" = "Sorun bildir";
+"report.issue" = "GitHub'da bildir";
+"report.issue.done" = "Form tarayıcıda açıldı. Tanılama panoda, forma yapıştır.";
+"report.copy" = "Tanılamayı kopyala";
+"report.copy.done" = "Tanılama panoda.";
+"report.help" = "Tanılamada Lithe ve macOS sürümü, Mac modeli, ekranların ve hangi özelliklerin açık olduğu yazar. Adın, dosya yolların ve Wi-Fi adın yazmaz. Hiçbir şey kendiliğinden gönderilmez.";
+
+/* The setup as one file */
+"transfer.title" = "Ayarları taşı";
+"transfer.help" = "Tercihler, kısayollar, panel düzeni, profiller ve DPI siteleri tek dosyada. İçe aktarmadan önceki ayarların ~/Library/Application Support/Lithe/before-import.lithesettings dosyasına yedeklenir.";
+"transfer.export" = "Ayarları dosyaya yaz";
+"transfer.export.button" = "Dışa aktar…";
+"transfer.exported" = "Ayarlar dosyaya yazıldı.";
+"transfer.import" = "Ayarları dosyadan al";
+"transfer.import.button" = "İçe aktar…";
+"transfer.confirm.title" = "Şu anki ayarların yerine geçsin mi? %@";
+"transfer.confirm.body" = "Dosya Lithe %@ ile yazılmış. Lithe kapanıp yeniden açılır.";
+"transfer.confirm.replace" = "Değiştir ve yeniden aç";
+"transfer.error.unreadable" = "Bu dosya bir Lithe ayar dosyası değil ya da bozuk. Hiçbir şey değişmedi.";
+"transfer.error.newer" = "Bu dosyayı daha yeni bir Lithe yazmış. Önce Lithe'yi güncelle.";
+"transfer.error.notWritten" = "Dosya yazılamadı. Hiçbir şey değişmedi.";
+
+/* The panel's scene chips */
+"panelItem.scenes.name" = "Profil düğmeleri";
+"panelItem.scenes.detail" = "Bağlı ekranların profilleri, kaydırıcıların altında tek tıkla";
+
+/* Harici monitörler: tuşlar, giriş, döndürme, ayırma */
+"externals.section" = "Harici monitörler";
+"keys.enable" = "Klavyenin parlaklık ve ses tuşları monitörde çalışsın";
+"keys.help" = "Parlaklık tuşları imlecin olduğu ekranı ayarlar. Ses tuşları, ses monitörün hoparlöründen çıkıyorsa monitörü ayarlar; kulaklıkta ve MacBook'un hoparlöründe macOS'e kalır. ⇧ ile yarım, ⇧⌥ ile çeyrek adım atılır.";
+"arrangement.enable" = "Ekranların yerini koru";
+"arrangement.help" = "Uykudan sonra ya da kablo yeniden takılınca macOS ekranların yerini karıştırırsa Lithe geri koyar.";
+"arrangement.restored" = "Ekranların yeri geri kondu";
+"input" = "Giriş";
+"input.edit" = "Girişleri düzenle";
+"input.unknown" = "Listede olmayan giriş: %@";
+"input.name" = "Ad";
+"input.code" = "Kod";
+"input.show" = "Panelde göster: %@";
+"input.remove" = "Listeden çıkar: %@";
+"input.add" = "Giriş ekle";
+"input.new" = "Yeni giriş";
+"input.reset" = "Varsayılana dön";
+"input.help" = "Kodlar monitörden monitöre değişir. Doğrusunu bulmak için girişi monitörün kendi menüsünden seçip bu sayfayı yeniden aç. Şu an bildirdiği kod: %@";
+"monitor.input.failed" = "Giriş değiştirilemedi: %@";
+"monitor.input.none" = "Giriş değiştirebilen monitör yok";
+"monitor.input.onlyOne" = "Geçilecek başka giriş yok";
+"hotkey.nextInput" = "Monitör: sonraki giriş";
+"home.command.input" = "Monitör girişi: %@";
+"hud.input" = "Giriş";
+"hud.input.instead" = "%1$@ yerine %2$@";
+"hud.muted" = "sessiz";
+"rotation" = "Döndür";
+"detach" = "Kullanımdan çıkar";
+"detach.help" = "Kablosu takılı kalır, Mac bu ekranı yokmuş gibi görür.";
+"detach.do" = "Çıkar";
+"detach.section" = "Kullanım dışı monitörler";
+"detach.section.help" = "Lithe kapanınca hepsi kendiliğinden geri gelir.";
+"detach.unnamed" = "Monitör";
+"detach.undo" = "Geri getir";
+"detach.failed" = "Geri gelmedi. Kablosunu çıkarıp tak ya da Lithe'den çık.";
+"brightness.unanswered" = "Monitör şu an yanıt vermiyor, komutlar yine de gönderiliyor.";
+"brightness.noAnswer" = "Monitör parlaklık komutuna yanıt vermedi; görüntü karartılıyor. Menüsündeki DDC/CI ayarı kapalı olabilir.";
+"brightness.blind" = "Monitör yanıt vermiyor, komutlar yine de gönderiliyor. Işığı değişmiyorsa vazgeç.";
+"brightness.blind.try" = "Yine de dene";
+"brightness.blind.stop" = "Vazgeç";
+
+/* Parlaklık takvimi */
+"schedule.follow" = "Parlaklık güne uysun";
+"schedule.sunrise" = "Gün doğumu";
+"schedule.sunset" = "Gün batımı";
+"schedule.time" = "Saat";
+"schedule.add" = "Saat ekle";
+"schedule.remove" = "Kaldır";
+"schedule.place" = "Şehir";
+"schedule.sun" = "Gün doğumu %1$@, batımı %2$@";
+"schedule.noSun" = "Bugün güneş doğmuyor ya da batmıyor";
+"schedule.quiet" = "Parlaklığı elle değiştirdin";
+"schedule.quiet.until" = "Takvim yarın sürer: %@";
+"schedule.resume" = "Şimdi sürdür";
+"schedule.help" = "Her değişim 10 dakikaya yayılır. Parlaklığı elle değiştirirsen takvim ertesi güne kadar karışmaz. Saatler, güne uyan bütün ekranlarda aynıdır.";
+"schedule.auto" = "macOS'in otomatik parlaklığı bu ekranı ayrıca ayarlar. Yalnız takvim çalışsın istersen onu Sistem Ayarları > Ekranlar'dan kapat.";
+
+/* Panel: durum satırı ve parlaklığın altı */
+"status.awake.until" = "Uyanık, bitiş %@";
+"status.awake.rule" = "Uyanık, bir uygulama açık";
+"status.timer" = "%1$@: %2$@";
+"status.schedule" = "Parlaklık güne uyuyor";
+"status.dpi" = "DPI kuralı: %@";
+"panel.displays.show" = "Diğer ekranları ve girişleri göster";
+"panel.displays.hide" = "Diğer ekranları ve girişleri gizle";
+"save.includeInput" = "Monitörün girişini de kaydet";
+"save.includeInput.help" = "Profili elle uyguladığında monitör o girişe geçer.";
+"profiles.summary.input" = " · giriş";
+
+/* 1.2'nin getirdikleri */
+"news.keys.title" = "Klavyenin tuşları monitörde";
+"news.keys.body" = "Parlaklık ve ses tuşları harici monitörü de ayarlar. Ekran sayfasından açılır, izin ister.";
+"news.input.title" = "Monitörün girişini değiştir";
+"news.input.body" = "HDMI, DisplayPort ve USB-C arasında panelden ya da ⌃⌥⌘I ile geç. Yalnız DDC'ye yanıt veren monitörlerde.";
+"news.schedule.title" = "Parlaklık güne uyar";
+"news.schedule.body" = "Gün doğumunda, gün batımında ve seçtiğin saatlerde değişir. Konum izni istemez, şehri listeden seçersin.";
+"news.hud.title" = "Kısayollara ekranda yanıt";
+"news.hud.body" = "Klavyeden değiştirdiğin parlaklık, ses ve mikrofon ekranın altında kısa süre görünür. Ayarlar'dan kapatılır.";
+"news.arrangement.title" = "Ekranlar yerinde kalır";
+"news.arrangement.body" = "Uykudan sonra karışan ekran dizilimini Lithe geri koyar. Ekran sayfasından açılır.";
+"news.displays.title" = "Döndür ya da kullanımdan çıkar";
+"news.displays.body" = "Monitörü Lithe'den döndür ya da kablosunu çekmeden devre dışı bırak. Yeni yön onaylanmazsa 15 saniyede geri döner.";
+"news.settings.title" = "Ayarların tek dosyada";
+"news.settings.body" = "Tercihleri, kısayolları ve profilleri dışa aktar, başka bir Mac'te içe aktar.";
+"news.report.title" = "Sorun bildirmek kolaylaştı";
+"news.report.body" = "Tanı bilgisi panoya kopyalanır, GitHub formu açılır. Sen yapıştırmadan hiçbir şey gönderilmez.";
+
+"schedule.quiet.today" = "Takvim bugün sürer: %@";

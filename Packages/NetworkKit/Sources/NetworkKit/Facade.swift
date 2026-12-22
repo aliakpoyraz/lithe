@@ -75,6 +75,38 @@ public enum Bypass {
         NSWorkspace.shared.selectFile(Paths.appLog.path, inFileViewerRootedAtPath: Paths.logs.path)
     }
 
+    // MARK: Carrying the rules to another Mac
+
+    /// Sites, rules and settings as the config file holds them.
+    public static func exportedConfig() -> Data? {
+        try? JSONEncoder().encode(ConfigStore.shared.config)
+    }
+
+    /// Whether `importConfig` would accept this.
+    public static func canImport(_ data: Data) -> Bool {
+        (try? JSONDecoder().decode(AppConfig.self, from: data)) != nil
+    }
+
+    /// Takes over the sites, the rules and the settings of another setup. Where
+    /// the engine listens stays this Mac's own: a file from somewhere else must
+    /// not be able to open the proxy to the network.
+    @discardableResult
+    public static func importConfig(_ data: Data) -> Bool {
+        guard var incoming = try? JSONDecoder().decode(AppConfig.self, from: data) else { return false }
+        let own = ConfigStore.shared.config.settings
+        incoming.settings.listenHost = own.listenHost
+        incoming.settings.listenPort = own.listenPort
+        ConfigStore.shared.config = incoming
+        return true
+    }
+
+    /// The rules that have the engine running right now, by name. Empty while
+    /// it is off or was switched on by hand.
+    public static var activeRules: [String] {
+        let supervisor = Supervisor.shared
+        return supervisor.isActive && supervisor.mode == .auto ? supervisor.matchedRules : []
+    }
+
     /// One line for the About page: which engine, listening where.
     public static var engineSummary: String {
         guard let port = Supervisor.shared.activePort else { return "—" }

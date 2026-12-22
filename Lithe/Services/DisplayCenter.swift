@@ -37,7 +37,7 @@ final class DisplayCenter {
     /// built-in panel has dropped off the online list entirely — and not
     /// because Lithe turned it off with the lid open.
     var isClamshell: Bool {
-        !screens.isEmpty && !screens.contains(where: \.isBuiltIn) && !BuiltInDisplayService.shared.isOff
+        !screens.isEmpty && !screens.contains(where: \.isBuiltIn) && !DetachedDisplays.shared.isBuiltInOff
     }
 
     // MARK: Internals
@@ -61,6 +61,10 @@ final class DisplayCenter {
     /// Reconfigurations we caused ourselves must not retrigger auto-apply.
     private var suppressAutoApplyUntil = Date.distantPast
     private var callbackRegistered = false
+    /// The displays have just come back, so where they sit may be macOS's guess.
+    private var placesInDoubt = false
+    /// The window server announced a change since the profiles were last asked.
+    private var hasReconfigured = false
 
     /// The one instance. The panel, the window and the palette all drive the
     /// same display state, and the window is built by AppKit — there is no
@@ -101,6 +105,7 @@ final class DisplayCenter {
     /// that runs on every panel redraw and this one talks to the DDC bus.
     func syncBrightness() {
         BrightnessService.shared.sync(screens)
+        MonitorService.shared.sync(screens)
     }
 
     func modes(for screen: ScreenInfo) -> [ScreenMode] {
@@ -165,6 +170,7 @@ final class DisplayCenter {
         cancelPendingRevert()
         let previous = currentMode(for: screen)
 
+        ArrangementService.shared.trust()
         suppressAutoApply(for: 6)
         let ok = await ModeService.apply(
             mode,
@@ -191,6 +197,82 @@ final class DisplayCenter {
         mode.isExtended || !mode.isSafe
     }
 
+    // MARK: Rotation
+
+    /// Displays that can stand on their side, by UUID; filled in as they are met.
+    private(set) var rotatable: Set<String> = []
+
+    func findRotatable() async {
+        let ids = await DisplayRotator.rotatable()
+        rotatable = Set(screens.filter { ids.contains($0.displayID) }.map(\.uuid))
+    }
+
+    /// Turns a display, and turns it back unless somebody says it is right: a
+    /// picture on its side is hard to undo with a pointer that moves sideways.
+    func rotate(_ screen: ScreenInfo, to degrees: Int) async {
+        guard degrees != screen.rotation, !isApplying else { return }
+        let before = screen.rotation
+        let previous = currentMode(for: screen)
+        cancelPendingRevert()
+        guard await turn(screen.uuid, to: degrees) else {
+            status(L10n.t("status.applyFailed", screen.name))
+            return
+        }
+        guard let previous, let now = screens.first(where: { $0.uuid == screen.uuid }),
+              let applied = currentMode(for: now) else { return }
+        armRevert(screen: now, previous: previous, applied: applied, hooks: RevertHooks(
+            keep: {},
+            undo: { [weak self] in _ = await self?.turn(screen.uuid, to: before) },
+            isRotation: true
+        ))
+    }
+
+    private func turn(_ uuid: String, to degrees: Int) async -> Bool {
+        guard let displayID = ScreenInfo.displayID(forUUID: uuid) else { return false }
+        // Often one step of something larger, which is not over when this is.
+        let outer = isApplying
+        isApplying = true
+        defer { isApplying = outer }
+        ArrangementService.shared.trust()
+        suppressAutoApply(for: 8)
+        let ok = await DisplayRotator.rotate(displayID, to: degrees)
+        // The new mode list comes a moment after the turn.
+        try? await Task.sleep(for: .seconds(1))
+        DDCService.shared.invalidate()
+        refreshNow()
+        return ok
+    }
+
+    // MARK: Putting an arrangement back
+
+    /// - Parameter wrong: the displays that moved. The others are only told
+    ///   where they are, which holds them still while these go back.
+    func restore(_ saved: Arrangement, _ wrong: Set<String>) async -> Bool {
+        isApplying = true
+        defer { isApplying = false }
+        for uuid in wrong {
+            guard let place = saved.places[uuid], let screen = screens.first(where: { $0.uuid == uuid }),
+                  screen.rotation != place.rotation else { continue }
+            _ = await turn(uuid, to: place.rotation)
+        }
+
+        suppressAutoApply(for: 8)
+        let requests = saved.places.compactMap { uuid, place -> ModeService.Request? in
+            guard let displayID = ScreenInfo.displayID(forUUID: uuid) else { return nil }
+            let mode = ScreenMode.Fingerprint(text: place.mode).flatMap { wanted in
+                currentModeByUUID[uuid]?.fingerprint == wanted ? nil : ModeService.match(wanted, on: displayID)
+            }
+            return .init(displayID: displayID, mode: mode, origin: CGPoint(x: place.x, y: place.y))
+        }
+        let ok = await ModeService.apply(
+            requests, persistence: settings.persistModeChanges ? .permanent : .session
+        )
+        DDCService.shared.invalidate()
+        refreshNow()
+        if ok { status(L10n.t("arrangement.restored")) }
+        return ok
+    }
+
     // MARK: Confirm or revert
 
     /// Keeps the new mode and disarms the countdown.
@@ -199,6 +281,9 @@ final class DisplayCenter {
         cancelPendingRevert()
         pending?.hooks?.keep()
         if let pending {
+            // Until now it was only on trial, and nothing had written it down.
+            ArrangementService.shared.trust()
+            Task { await ArrangementService.shared.settled() }
             status(L10n.t("status.kept", pending.screenName, pending.applied.summary))
         }
     }
@@ -287,6 +372,7 @@ final class DisplayCenter {
     func captureProfile(
         named name: String,
         includeBrightness: Bool,
+        includeInput: Bool = false,
         includeAudio: Bool = false,
         includeDPI: Bool = false,
         includeCaffeine: Bool = false
@@ -300,6 +386,12 @@ final class DisplayCenter {
                 displayName: screen.name,
                 mode: mode.fingerprint
             )
+            if !screens.contains(where: \.isMirrored) {
+                entry.x = Int(screen.origin.x)
+                entry.y = Int(screen.origin.y)
+            }
+            entry.rotation = screen.rotation
+            if includeInput { entry.input = MonitorService.shared.states[screen.uuid]?.input }
             if includeBrightness {
                 entry.level = BrightnessService.shared.level(for: screen)
                 if screen.supportsDDC {
@@ -350,11 +442,28 @@ final class DisplayCenter {
         return L10n.t("save.defaultName.count", screens.count)
     }
 
+    /// - Parameters:
+    ///   - automatically: nobody pressed anything; the displays changed. The
+    ///     input is then left alone: a monitor that has just come to this Mac
+    ///     should not be sent away again.
+    ///   - places: also put the displays where the profile has them.
     @discardableResult
-    func apply(_ profile: Profile) async -> Bool {
+    func apply(_ profile: Profile, automatically: Bool = false, places: Bool = true) async -> Bool {
         isApplying = true
         defer { isApplying = false }
 
+        // With other displays connected its places would land on top of theirs.
+        let places = places && profile.setKey == setKey
+        if places {
+            for entry in profile.entries {
+                guard let rotation = entry.rotation,
+                      let screen = screens.first(where: { $0.uuid == entry.displayUUID }),
+                      screen.rotation != rotation else { continue }
+                _ = await turn(entry.displayUUID, to: rotation)
+            }
+        }
+
+        if !automatically { ArrangementService.shared.trust() }
         suppressAutoApply(for: 8)
 
         var requests: [ModeService.Request] = []
@@ -369,8 +478,12 @@ final class DisplayCenter {
                 missing.append(entry.displayName)
                 continue
             }
-            requests.append(ModeService.Request(displayID: displayID, mode: mode))
+            var request = ModeService.Request(displayID: displayID, mode: mode)
+            if places, let x = entry.x, let y = entry.y { request.origin = CGPoint(x: x, y: y) }
+            requests.append(request)
         }
+        // Half an arrangement would be a new mix-up.
+        if !missing.isEmpty { requests.indices.forEach { requests[$0].origin = nil } }
 
         let ok = await ModeService.apply(
             requests,
@@ -379,13 +492,20 @@ final class DisplayCenter {
 
         DDCService.shared.invalidate()
 
+        if ok { settleCountdown(with: profile, missing: missing, places: places) }
+        // What the profile put in place is how it should be. One saved before
+        // 1.2 knows no places, and then they are still the guard's to put right.
+        if ok, automatically, !places || profile.entries.allSatisfy({ $0.x != nil }) {
+            ArrangementService.shared.trust()
+        }
+
         applyExtras(of: profile)
 
         if ok, profile.restoresBrightness {
             for entry in profile.entries {
                 guard let displayID = ScreenInfo.displayID(forUUID: entry.displayUUID) else { continue }
                 if let level = entry.level, let screen = screens.first(where: { $0.uuid == entry.displayUUID }) {
-                    BrightnessService.shared.setLevel(level, for: screen)
+                    BrightnessService.shared.setLevel(level, for: screen, by: .profile)
                 } else if let brightness = entry.brightness {
                     await DDCService.shared.write(.brightness, percent: brightness, to: displayID)
                 }
@@ -397,6 +517,15 @@ final class DisplayCenter {
 
         refreshNow()
 
+        // Last of all: after this the monitor may be showing another computer.
+        if ok, !automatically {
+            for entry in profile.entries {
+                guard let code = entry.input, let screen = screens.first(where: { $0.uuid == entry.displayUUID }),
+                      let input = MonitorService.shared.inputs(for: screen.uuid).matching(code: code) else { continue }
+                MonitorService.shared.switchInput(of: screen, to: input)
+            }
+        }
+
         if !missing.isEmpty {
             status(L10n.t(
                 "status.profileMissingModes", profile.name, missing.joined(separator: ", ")
@@ -407,6 +536,20 @@ final class DisplayCenter {
                    : L10n.t("status.profileFailed", profile.name))
         }
         return ok && missing.isEmpty
+    }
+
+    /// A profile that set the display a countdown is about has answered it: the
+    /// countdown would otherwise undo the profile a moment later. A virtual
+    /// display's stays, since a profile says nothing about that.
+    private func settleCountdown(with profile: Profile, missing: [String], places: Bool) {
+        guard let pending = pendingRevert,
+              let entry = profile.entries.first(where: { $0.displayUUID == pending.screenUUID }),
+              !missing.contains(entry.displayName)
+        else { return }
+        if let hooks = pending.hooks {
+            guard hooks.isRotation, places, entry.rotation != nil else { return }
+        }
+        cancelPendingRevert()
     }
 
     // MARK: Reconfiguration handling
@@ -428,26 +571,55 @@ final class DisplayCenter {
             else { return }
 
             let center = Unmanaged<DisplayCenter>.fromOpaque(userInfo).takeUnretainedValue()
-            Task { @MainActor in center.displaysDidChange() }
+            let cameOrWent = flags.contains(.addFlag) || flags.contains(.removeFlag)
+            Task { @MainActor in center.displaysDidChange(cameOrWent: cameOrWent) }
         }, context)
     }
 
-    private func displaysDidChange() {
+    private func displaysDidChange(cameOrWent: Bool) {
+        hasReconfigured = true
+        if cameOrWent {
+            placesInDoubt = true
+            ArrangementService.shared.disturbed()
+        }
+        // Ride out the callback burst before reading anything.
+        settle(after: .milliseconds(1200))
+    }
+
+    /// After a wake, which does not always announce itself as a change. Without
+    /// one there is nothing for a profile to answer, only for the guard.
+    func recheck(after delay: Duration) {
+        placesInDoubt = true
+        settle(after: delay)
+    }
+
+    private func settle(after delay: Duration) {
         refreshTask?.cancel()
         refreshTask = Task { @MainActor [weak self] in
-            // Ride out the callback burst before reading anything.
-            try? await Task.sleep(for: .milliseconds(1200))
+            try? await Task.sleep(for: delay)
             guard !Task.isCancelled, let self else { return }
+            // From here on this changes the displays itself. The callbacks that
+            // sets off ask for a look of their own and must not cut this short.
+            self.refreshTask = nil
 
             DDCService.shared.invalidate()
             self.refreshNow()
             await self.autoApplyIfNeeded()
+            await ArrangementService.shared.settled()
             self.syncBrightness()
         }
     }
 
     private func autoApplyIfNeeded() async {
-        guard settings.autoApplyProfiles else { return }
+        // Where the displays sit is the profile's business only when they have
+        // just come back. Someone dragging them around in System Settings means
+        // it. Both notes are about this change, whatever comes of it.
+        let places = placesInDoubt
+        let isChange = hasReconfigured
+        placesInDoubt = false
+        hasReconfigured = false
+
+        guard isChange, settings.autoApplyProfiles else { return }
         guard Date() >= suppressAutoApplyUntil else {
             Log.profile.debug("auto-apply suppressed: change was self-inflicted")
             return
@@ -456,21 +628,27 @@ final class DisplayCenter {
         guard let profile = profiles.autoApplyProfile(for: setKey) else { return }
 
         // Already in the wanted state — applying would flash the desktop for nothing.
-        guard !matchesCurrentState(profile) else {
+        guard !matchesCurrentState(profile, places: places) else {
             Log.profile.debug("auto-apply skipped: already matching")
             return
         }
 
         Log.profile.info("auto-applying profile \(profile.name, privacy: .public)")
-        await apply(profile)
+        await apply(profile, automatically: true, places: places)
     }
 
-    private func matchesCurrentState(_ profile: Profile) -> Bool {
+    /// Whether everything is already as the profile has it; also marks the
+    /// profile in use on the panel.
+    func matchesCurrentState(_ profile: Profile, places: Bool = true) -> Bool {
+        guard profile.setKey == setKey else { return false }
         for entry in profile.entries {
             guard let screen = screens.first(where: { $0.uuid == entry.displayUUID }),
                   let mode = currentMode(for: screen),
                   mode.fingerprint == entry.mode
             else { return false }
+            guard places else { continue }
+            if let rotation = entry.rotation, rotation != screen.rotation { return false }
+            if let x = entry.x, let y = entry.y, x != Int(screen.origin.x) || y != Int(screen.origin.y) { return false }
         }
         return true
     }

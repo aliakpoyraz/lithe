@@ -5,9 +5,9 @@ final class PanelLayoutTests: XCTestCase {
 
     // MARK: Standard
 
-    func testStandardIsThePanelAsItWas() {
+    func testStandardIsThePanelAsItWasWithTheSceneRow() {
         let layout = PanelLayout.standard
-        XCTAssertEqual(layout.visible(.slider), [.brightness, .volume])
+        XCTAssertEqual(layout.visible(.slider), [.brightness, .volume, .scenes])
         XCTAssertEqual(layout.visible(.toggle), [.micMute, .keepAwake, .presentation, .smoothScroll, .dockLock, .dpi])
         XCTAssertEqual(layout.visible(.subject), [.display, .profiles, .monitor])
         XCTAssertEqual(layout.available(.toggle), [.keepMic, .headphones, .builtInDisplayOff, .xdrBoost])
@@ -45,6 +45,7 @@ final class PanelLayoutTests: XCTestCase {
         var layout = PanelLayout.standard
         layout.hide(.brightness)
         layout.hide(.volume)
+        layout.hide(.scenes)
         XCTAssertTrue(layout.visible(.slider).isEmpty)
         layout.show(.volume)
         XCTAssertEqual(layout.visible(.slider), [.volume])

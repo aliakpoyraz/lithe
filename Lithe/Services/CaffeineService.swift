@@ -50,7 +50,6 @@ final class CaffeineService {
         didSet {
             guard keepsAwakeWithLidClosed != oldValue else { return }
             defaults.set(keepsAwakeWithLidClosed, forKey: Self.lidKey)
-            if keepsAwakeWithLidClosed { LidAwake.shared.prepareNotifications() }
             syncLidAwake()
         }
     }
@@ -231,7 +230,7 @@ final class CaffeineService {
     /// Needs Accessibility, which Lithe already asks for; without it the display
     /// still stays lit, the saver just is not held back.
     private func resetInputIdleTimer() {
-        guard AXIsProcessTrusted() else {
+        guard AccessibilityAccess.shared.refresh() else {
             Log.display.info("caffeine: no Accessibility, screen saver not held back")
             return
         }

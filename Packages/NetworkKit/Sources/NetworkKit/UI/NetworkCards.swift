@@ -423,7 +423,7 @@ struct DPIRulesCard: View {
                 }
                 .buttonStyle(.plain)
 
-                LitheSwitch(binding(rule.id, \.enabled, fallback: false))
+                LitheSwitch(binding(rule.id, \.enabled, fallback: false), label: rule.name)
             }
             .frame(minHeight: LitheDesign.rowHeight)
 

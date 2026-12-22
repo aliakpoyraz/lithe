@@ -41,6 +41,7 @@ final class HotkeyService {
         case brightnessUp
         case resetDimming
         case toggleHeadset
+        case nextInput
 
         var id: UInt32 { rawValue }
 
@@ -64,6 +65,7 @@ final class HotkeyService {
             case .resetDimming:   return .init(keyCode: UInt32(kVK_ANSI_0), modifiers: control | option | command, label: "⌃⌥⌘0")
             // Not ⌥⌘H: every app uses that for "Hide Others".
             case .toggleHeadset:  return .init(keyCode: UInt32(kVK_ANSI_H), modifiers: control | option | command, label: "⌃⌥⌘H")
+            case .nextInput:      return .init(keyCode: UInt32(kVK_ANSI_I), modifiers: control | option | command, label: "⌃⌥⌘I")
             }
         }
 
@@ -81,6 +83,7 @@ final class HotkeyService {
             case .brightnessUp:   return "hotkey.brightnessUp"
             case .resetDimming:   return "hotkey.resetDimming"
             case .toggleHeadset:  return "hotkey.toggleHeadset"
+            case .nextInput:      return "hotkey.nextInput"
             }
         }
     }

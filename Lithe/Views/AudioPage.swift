@@ -30,7 +30,7 @@ struct AudioPage: View {
                         symbol: audio.volume < 0.01 ? "speaker.slash.fill" : "speaker.wave.2.fill",
                         label: L10n.t("audio.output"),
                         valueText: "\(Int((audio.volume * 100).rounded()))",
-                        isEnabled: audio.currentOutput != nil
+                        isEnabled: audio.canSetVolume
                     )
                     .frame(minHeight: LitheDesign.rowHeight)
                 }

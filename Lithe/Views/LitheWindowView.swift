@@ -59,11 +59,20 @@ enum LitheWindow {
     @MainActor
     final class Router: ObservableObject {
         @Published var section: Section = .displays
+        @Published var showsNews = false
     }
 
     static let router = Router()
     private static var window: NSWindow?
     private static let lifecycle = Lifecycle()
+
+    static var isOpen: Bool { window?.isVisible == true || window?.isMiniaturized == true }
+
+    /// The Settings page with what the last update brought over it.
+    static func showNews() {
+        show(.settings)
+        router.showsNews = true
+    }
 
     static func show(_ section: Section = .displays) {
         router.section = section
@@ -91,7 +100,7 @@ enum LitheWindow {
     @MainActor
     private final class Lifecycle: NSObject, NSWindowDelegate {
         func windowWillClose(_ notification: Notification) {
-            NSApp.setActivationPolicy(.accessory)
+            if !WelcomeWindow.isOpen { NSApp.setActivationPolicy(.accessory) }
         }
     }
 
@@ -165,6 +174,7 @@ struct LitheWindowView: View {
         // keeps its old language until it is closed and opened again.
         .id(center.settings.language.rawValue)
         .onAppear { health.refresh() }
+        .sheet(isPresented: $router.showsNews) { WhatsNewView() }
     }
 
     private var issueCount: Int {
@@ -558,7 +568,11 @@ private struct DisplaysPage: View {
                         DisplayBadges(screen: screen)
                     } content: {
                         DisplayRows(screen: screen, includesBrightness: false)
+                        InputRows(screen: screen)
+                            .id(screen.uuid)
+                        RotationRow(screen: screen)
                         VirtualHiDPIRows(screen: screen)
+                        DetachRow(screen: screen)
                     }
                 } else {
                     LitheCard {
@@ -568,6 +582,8 @@ private struct DisplaysPage: View {
                             .padding(.vertical, LitheDesign.s)
                     }
                 }
+                DetachedCard()
+                ExternalDisplayCard()
                 BuiltInDisplaySettings()
                 LitheCard(L10n.t("profiles"), symbol: "rectangle.stack") {
                     ProfilesSectionView(showingSaveSheet: $showingSaveSheet)
@@ -592,6 +608,7 @@ private struct DisplaysPage: View {
             }
         }
         .onAppear { center.syncBrightness() }
+        .task(id: center.setKey) { await center.findRotatable() }
         .sheet(isPresented: $showingSaveSheet) {
             SaveProfileView()
                 .environment(center)
@@ -672,6 +689,7 @@ private struct BrightnessCard: View {
                 BrightnessNote(screen: screen)
             }
             .padding(.vertical, LitheDesign.s)
+            ScheduleRows(screen: screen)
         }
     }
 }

@@ -51,7 +51,7 @@ enum WindowService {
 
     @discardableResult
     static func place(_ slot: Slot) -> Bool {
-        guard AXIsProcessTrusted() else { return false }
+        guard AccessibilityAccess.shared.refresh() else { return false }
         guard let app = NSWorkspace.shared.frontmostApplication else { return false }
         let element = AXUIElementCreateApplication(app.processIdentifier)
 

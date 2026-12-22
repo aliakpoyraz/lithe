@@ -10,6 +10,7 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var settings = center.settings
+        @Bindable var hud = HUDService.shared
 
         LitheCardGrid {
             LitheCard(L10n.t("app.name"), symbol: "gearshape") {
@@ -32,6 +33,11 @@ struct SettingsView: View {
                         }
                     }
                 ))
+                LitheToggleRow(L10n.t("hud.enable"), hint: L10n.t("hud.enable.help"), isOn: $hud.isEnabled)
+                LitheSettingRow(L10n.t("welcome.window")) {
+                    Button(L10n.t("welcome.open")) { WelcomeWindow.show() }
+                        .litheButtonStyle()
+                }
             }
 
             LitheCard(L10n.t("tab.display"), symbol: "display") {
@@ -42,6 +48,8 @@ struct SettingsView: View {
             }
 
             UpdatesCard()
+
+            TransferCard()
 
             LitheCard(L10n.t("hotkeys"), symbol: "command", footer: L10n.t("hotkey.help")) {
                 HotkeysView()
@@ -68,18 +76,90 @@ private struct UpdatesCard: View {
                     Button(L10n.t("updates.check")) { updates.checkNow() }
                         .litheButtonStyle()
                 }
+                news
             } else {
                 Text(L10n.t("updates.localBuild"))
                     .font(LitheDesign.bodyFont)
                     .foregroundStyle(.secondary)
                     .padding(.vertical, LitheDesign.s)
+                news
             }
+        }
+    }
+
+    private var news: some View {
+        LitheSettingRow(L10n.t("news.title", AppVersion.short)) {
+            Button(L10n.t("news.show")) { LitheWindow.showNews() }
+                .litheButtonStyle()
         }
     }
 
     private var lastCheck: String? {
         updates.lastCheck.map {
             L10n.t("updates.lastCheck", $0.formatted(.relative(presentation: .named)))
+        }
+    }
+}
+
+/// The whole setup as one file, out and in.
+private struct TransferCard: View {
+
+    @State private var incoming: SettingsTransfer.Incoming?
+    @State private var message: String?
+    @State private var failed = false
+
+    var body: some View {
+        LitheCard(L10n.t("transfer.title"), symbol: "square.and.arrow.up.on.square", footer: L10n.t("transfer.help")) {
+            LitheSettingRow(L10n.t("transfer.export")) {
+                Button(L10n.t("transfer.export.button")) { run { try SettingsTransfer.export().map { _ in L10n.t("transfer.exported") } } }
+                    .litheButtonStyle()
+            }
+            LitheSettingRow(L10n.t("transfer.import")) {
+                Button(L10n.t("transfer.import.button")) {
+                    run {
+                        incoming = try SettingsTransfer.choose()
+                        return nil
+                    }
+                }
+                .litheButtonStyle()
+            }
+            if let incoming {
+                VStack(alignment: .leading, spacing: LitheDesign.s) {
+                    Text(L10n.t("transfer.confirm.title", incoming.fileName))
+                        .font(LitheDesign.headingFont)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(L10n.t("transfer.confirm.body", incoming.archive.appVersion)).litheFootnote()
+                    HStack(spacing: LitheDesign.s) {
+                        Button(L10n.t("transfer.confirm.replace")) {
+                            run {
+                                try SettingsTransfer.apply(incoming)
+                                return nil
+                            }
+                        }
+                        .litheButtonStyle(prominent: true)
+                        Button(L10n.t("save.cancel")) { self.incoming = nil }
+                            .litheButtonStyle()
+                    }
+                }
+                .padding(.vertical, LitheDesign.s)
+            }
+            if let message {
+                Label(message, systemImage: failed ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                    .font(LitheDesign.smallFont)
+                    .foregroundStyle(failed ? LitheTone.warn.color : Color.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.vertical, LitheDesign.s)
+            }
+        }
+    }
+
+    private func run(_ work: () throws -> String?) {
+        do {
+            message = try work()
+            failed = false
+        } catch {
+            message = (error as? SettingsTransfer.Failure)?.message ?? error.localizedDescription
+            failed = true
         }
     }
 }

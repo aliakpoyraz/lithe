@@ -46,13 +46,7 @@ struct DesktopPage: View {
                     )
                 }
                 .padding(.vertical, LitheDesign.s)
-                if dockLock.isEnabled && !dockLock.isTrusted {
-                    LitheSettingRow(L10n.t("home.state.needsPermission")) {
-                        Button(L10n.t("scroll.permission.grant")) { dockLock.requestPermission() }
-                            .litheButtonStyle()
-                    }
-                    .foregroundStyle(LitheTone.warn.color)
-                }
+                if dockLock.isEnabled { AccessNotice() }
                 LitheToggleRow(L10n.t("tweaks.instantDock"), isOn: Binding(
                     get: { dockIsInstant },
                     set: {

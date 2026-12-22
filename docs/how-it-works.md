@@ -124,6 +124,42 @@ The guard rails matter more than the call:
 - Before turning it off, Lithe writes a state file; after a crash, the next launch
   reads it and turns the display back on.
 
+The same call takes an external monitor out of use while its cable stays in. It is
+offered only while another display is lit, and everything above applies to it too. A
+monitor that does not come back needs its cable pulled and plugged in again, or Lithe
+quit; the page says so when it happens.
+
+## Rotation and arrangement
+
+macOS has no public call for rotation. Lithe resolves SkyLight's
+`SLSSetDisplayRotation`, which takes degrees, and offers it only on displays that
+report they can turn. A new rotation goes back after 15 seconds unless you keep it.
+
+macOS sometimes wakes with the displays in the wrong places. With **Keep displays
+where they are** on, Lithe remembers where each display sits, per set of connected
+displays. When positions change right after a wake or a replug it puts them back; when
+they change at any other time somebody moved them, and the new places are the ones it
+remembers. The deciding half is a tested model (`ArrangementWatch`).
+
+## Inputs, speakers and the keyboard's keys
+
+A monitor that answers DDC/CI for its input (VCP `0x60`) gets an input switcher. The
+codes are standard on paper only: USB-C has none, and several makers number their ports
+their own way. So the list can be edited, and the page shows the code the monitor
+reports at that moment. Lithe says where it is going before it sends the command,
+because nothing it draws can be seen afterwards. A profile can carry an input; it is
+used only when you apply the profile yourself, never by the automatic apply.
+
+macOS cannot set the volume of most HDMI and DisplayPort monitors. When the sound goes
+to such a monitor and it answers for volume (VCP `0x62`), Lithe's slider and the volume
+keys set the monitor itself.
+
+With the keys turned on, an event tap reads the brightness and volume keys. Whose key it
+is gets decided from a snapshot kept outside the tap, since a callback that asked the
+window server could freeze every display. Brightness follows the pointer; volume follows
+the sound. A key that belongs to the built-in display, to headphones or to the MacBook's
+speakers passes through untouched. Shift halves the step, Shift and Option quarter it.
+
 ## Brightness beyond the panel
 
 Every display gets one slider, and Lithe talks to whoever owns its light:
@@ -171,6 +207,26 @@ The first attempt used a full-screen Metal layer composited with a multiply filt
 On a 14" XDR panel it painted the whole screen white: the window server does not
 blend one window's layer filter with the windows underneath it.
 
+### Through the day
+
+The schedule sets a level at sunrise, at sunset and at times you choose, each spread
+over ten minutes. Sunrise and sunset are calculated on the Mac from a city you pick from
+a list; the time zone suggests the first one, and no location permission is involved.
+
+It writes only when the day itself moves on. A level you set by hand silences it for
+that display until the next day's first change; after midnight that is the coming
+morning's. The Mac's own brightness keys count as by hand too, unless macOS's automatic
+brightness is on: it moves the same light, and nothing tells the two apart. The page
+suggests leaving one of the two on. After a wake the level is sent again once the monitor
+has had five seconds to listen.
+
+### A monitor that does not answer
+
+DDC is a slow bus and docks drop messages, so a reading is tried three times. A monitor
+that has answered before and is silent now keeps its real slider, and the note under it
+says so. One that never answered gets picture dimming, with **Try anyway** for monitors
+that obey without replying.
+
 ## Keeping the good microphone
 
 When Bluetooth headphones connect, macOS moves the input to their microphone, which
@@ -182,8 +238,12 @@ The decision logic is a tested model (`MicLockPolicy`).
 
 ## Smooth scrolling
 
-Off by default. Reading the scroll wheel means an event tap, and an event tap means
-Accessibility.
+Off by default. Reading the scroll wheel means an event tap, and an event tap needs a
+permission. macOS has named it three times: Accessibility, then Device Control and Data
+Access in macOS 27, then System & App Protection Override in 27.3, where access can also
+be given to chosen apps only. That is not enough for a wheel that has to work everywhere,
+and Lithe says so instead of looking switched on. When the permission is taken back the
+taps are removed at once: one left behind can hold up the input of the whole Mac.
 
 It replaces a detent's single jump with the same distance spread over the next
 frames, played back on the display's own vertical sync. Four details make it feel
@@ -293,6 +353,10 @@ Prints every connected display, its active mode, the cable signal, the DDC readi
 which route its brightness takes, and the full mode list with IOKit flags. It calls
 out an active mode that is not the panel's native timing.
 
+**Settings → Copy diagnostics** makes a shorter version for a bug report: no user name,
+no path, no network name, no serial number, and only the start of a display's identifier.
+**Report on GitHub** copies it and opens the form. Nothing is sent by Lithe itself.
+
 ```
 MAG 274QF
   displayID   3
@@ -314,7 +378,9 @@ to the DPI rules, so they are easy to read, back up or move to another Mac.
 A profile is keyed by **layout**: the sorted set of connected panel UUIDs. This is
 the same key macOS uses for its own per-arrangement display settings, which is why
 lid-open and lid-closed are two separate records, and why one can be right while the
-other is wrong. A profile can also carry the audio output, the DPI mode and keep-awake.
+other is wrong. A profile also holds where each display sits and which way it is turned,
+and can carry brightness, the monitor's input, the audio output, the DPI mode and
+keep-awake.
 
 Modes are stored by geometry, never by `IODisplayModeID`: the window server
 renumbers those after a reconfiguration, so a stored ID goes stale.
@@ -328,16 +394,23 @@ Lithe/
   Services/    ModeService       CoreGraphics enumeration and application
                SkyLightModes     the private mode list
                VirtualDisplayService  HiDPI through a mirrored virtual display
-               BuiltInDisplayService  the built-in panel on and off
+               DetachedDisplays  the built-in panel and monitors on and off
+               DisplayRotator · ArrangementService  rotation, and staying in place
                LinkInfo          cable signal and framebuffer readings
                DisplayCenter     state, reconfiguration callback, auto-apply
                BrightnessService one scale per display: system, DDC or dimming
                SystemBrightness · Dimmer · XDRBoost · DDCService
+               ScheduleService   brightness through the day
+               MonitorService    inputs and speakers over DDC
+               MonitorKeyService the keyboard's brightness and volume keys
+               EventTap · AccessibilityAccess  the taps and their permission
+               HUDService        the answer on screen
                AudioService · AppAudioMixer · MicLockService · HeadsetService
                ScrollService · MouseButtonService · DockLockService · WindowService
                CaffeineService · LidAwakeService · PresentationMode · PowerTimer
                DiskService · NetworkTools · SystemTweaks · HealthService
                ProfileStore · AppSettings · HotkeyService · LaunchAtLogin
+               SettingsTransfer · IssueReport · Launch
   Views/       the panel · the window · the command palette, one view per page
   Bridging/    IOAVService and CGS declarations
 
@@ -345,6 +418,8 @@ Packages/
   LitheUI      design language, strings, and the pure, tested models:
                BrightnessScale · PanelLayout · MicLockPolicy · MouseRules
                LidAwakePolicy · VirtualHiDPI · HeadsetMatching · CarryOver
+               BrightnessSchedule · SunTimes · MonitorKey · MonitorInput
+               ArrangementWatch · AccessPane · SettingsArchive
   UpkeepKit    disk scan, cleaning, uninstalling, repairs
   NetworkKit   the DPI engine, as its own module
     Core/      Supervisor · Engine · SystemProxyController
@@ -380,6 +455,13 @@ which is exactly when Lithe is doing its work, and the menu bar must not freeze.
 - SkyLight exists only inside the dyld shared cache, so `SLS*` symbols cannot be
   linked. They are resolved with `dlopen` + `dlsym` and degrade to "unavailable" if
   missing.
+- `DCPAVServiceProxy` carries nothing about the monitor behind it. The display and its
+  endpoint share only the output's name (`dispext0`): the display's comes from
+  `IODisplayLocation` in `CoreDisplay_DisplayCreateInfoDictionary`, the endpoint's from
+  its own registry path.
+- `DisplayServicesAmbientLightCompensationEnabled` says whether automatic brightness is on.
+- `SLSSetDisplayRotation` takes a display ID and whole degrees, and returns 0 when it
+  took. `CGDisplayRotation` reads the result back.
 - A `ScrollView` inside a `MenuBarExtra` window resolves to zero ideal height and
   silently swallows its content.
 
@@ -406,7 +488,7 @@ lid-awake, panel layout), the upkeep safety gates, and the proxy, fragmenting an
   choice has one control. `scripts/check-design.sh` catches a view that steps outside
   the scale and runs in CI before the build.
 - CI (`.github/workflows/ci.yml`) builds and runs the offline tests on every push.
-- Local builds are signed ad hoc, and macOS ties the Accessibility grant to the
+- Local builds are signed ad hoc, and macOS ties the event tap permission to the
   signature, so every rebuild loses it until it is granted again. They also run
   without the hardened runtime, whose library validation would refuse the ad-hoc
   Sparkle.framework, and they never update themselves.
@@ -414,7 +496,7 @@ lid-awake, panel layout), the upkeep safety gates, and the proxy, fragmenting an
 ### Releasing
 
 ```bash
-./release.sh 1.0.1
+./release.sh 1.2.0
 ```
 
 Bump both versions in `project.yml` first. The script signs (Sparkle's helpers
@@ -432,6 +514,5 @@ copies read `releases/latest/download/appcast.xml` once a day; an optional
 ## Not included
 
 Virtual displays as extra screens (Lithe only uses one to reach HiDPI), colour
-temperature, ICC profile switching, notch hiding, brightness-key (F1/F2)
-interception (Lithe gives brightness its own shortcut instead), root-only DPI
-techniques (fake TTL, desync), and "free up RAM" style fake speed-ups.
+temperature, ICC profile switching, notch hiding, forcing the cable's colour format,
+root-only DPI techniques (fake TTL, desync), and "free up RAM" style fake speed-ups.

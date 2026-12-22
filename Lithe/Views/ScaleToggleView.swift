@@ -41,6 +41,7 @@ struct ScaleToggleView: View {
                     get: { center.currentMode(for: screen)?.isHiDPI ?? false },
                     set: { _ in apply(scaleTarget) }
                 ),
+                label: L10n.t("hidpi"),
                 isEnabled: scaleTarget != nil && !center.isApplying
             )
         }
@@ -134,6 +135,7 @@ struct ScaleToggleView: View {
                     get: { isAtPeakRefresh },
                     set: { wantsFast in apply(center.refreshSibling(for: screen, fastest: wantsFast)) }
                 ),
+                label: L10n.t("refresh"),
                 isEnabled: center.refreshSibling(for: screen, fastest: !isAtPeakRefresh) != nil
                     && !center.isApplying
             )

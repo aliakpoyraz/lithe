@@ -122,7 +122,7 @@ struct MenuBarPage: View {
                     .font(LitheDesign.smallFont.weight(.semibold))
                     .foregroundStyle(Color.accentColor)
             }
-            LitheSwitch(Binding(get: { isShown }, set: { set($0, item) }))
+            LitheSwitch(Binding(get: { isShown }, set: { set($0, item) }), label: item.name)
         }
         .frame(minHeight: LitheDesign.rowHeight + LitheDesign.xs)
     }

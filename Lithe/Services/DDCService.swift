@@ -1,8 +1,9 @@
 import CoreGraphics
 import Foundation
 import IOKit
+import LitheUI
 
-/// Hardware brightness and contrast over DDC/CI.
+/// Brightness, contrast, volume and the input in use, over DDC/CI.
 ///
 /// On Apple Silicon the only route to a monitor's I2C bus is `IOAVService`, taken
 /// from the `DCPAVServiceProxy` node that the display controller publishes. The
@@ -23,6 +24,11 @@ final class DDCService: @unchecked Sendable {
     enum VCP: UInt8 {
         case brightness = 0x10
         case contrast   = 0x12
+        /// Which connector the monitor is showing. See `MonitorInput`.
+        case input      = 0x60
+        case volume     = 0x62
+        /// 1 is muted, 2 is not.
+        case mute       = 0x8D
     }
 
     struct Reading {
@@ -67,6 +73,36 @@ final class DDCService: @unchecked Sendable {
         #endif
     }
 
+    /// The same, asked up to three times. Behind some docks a monitor misses
+    /// the first question or two after waking and answers the next.
+    func readPatiently(_ feature: VCP, from displayID: CGDirectDisplayID) async -> Reading? {
+        for attempt in 0..<3 {
+            if attempt > 0 { try? await Task.sleep(for: .milliseconds(120)) }
+            if Task.isCancelled { return nil }
+            if attempt > 0 { findAgain(displayID) }
+            if let reading = await read(feature, from: displayID) { return reading }
+        }
+        return nil
+    }
+
+    /// Writes a value as it is: an input's code, or muted and not muted.
+    @discardableResult
+    func write(_ feature: VCP, value: UInt16, to displayID: CGDirectDisplayID) async -> Bool {
+        #if arch(arm64)
+        return await withCheckedContinuation { continuation in
+            queue.async {
+                let ok = self.writeSync(feature, value, displayID)
+                // What was read before no longer holds, and what the monitor
+                // made of this is its own business: ask again next time.
+                self.cache.forget(displayID, feature: feature)
+                continuation.resume(returning: ok)
+            }
+        }
+        #else
+        return false
+        #endif
+    }
+
     /// Writes a 0-100 percentage, scaled into the monitor's own range.
     @discardableResult
     func write(_ feature: VCP, percent: Int, to displayID: CGDirectDisplayID) async -> Bool {
@@ -99,6 +135,16 @@ final class DDCService: @unchecked Sendable {
         serviceLock.lock()
         serviceMap = nil
         serviceLock.unlock()
+        #endif
+    }
+
+    /// Lets go of a pairing made while the monitor was silent, so that asking
+    /// again really asks it again.
+    private func findAgain(_ displayID: CGDirectDisplayID) {
+        #if arch(arm64)
+        serviceLock.lock()
+        defer { serviceLock.unlock() }
+        if serviceMap?[displayID] == nil || silent.contains(displayID) { serviceMap = nil }
         #endif
     }
 
@@ -138,6 +184,12 @@ final class DDCService: @unchecked Sendable {
             lock.unlock()
         }
 
+        func forget(_ displayID: CGDirectDisplayID, feature: VCP) {
+            lock.lock()
+            storage[Key(displayID: displayID, feature: feature.rawValue)] = nil
+            lock.unlock()
+        }
+
         func clear() {
             lock.lock()
             storage.removeAll()
@@ -157,6 +209,8 @@ final class DDCService: @unchecked Sendable {
     private static let replyDelay: TimeInterval = 0.04
 
     private var serviceMap: [CGDirectDisplayID: IOAVServiceRef]?
+    /// Displays whose endpoint did not answer the probe.
+    private var silent: Set<CGDirectDisplayID> = []
     private let serviceLock = NSLock()
 
     private func writeSync(_ feature: VCP, _ value: UInt16, _ displayID: CGDirectDisplayID) -> Bool {
@@ -225,11 +279,16 @@ final class DDCService: @unchecked Sendable {
 
     /// Pairs each external display with the I2C endpoint that drives it.
     ///
-    /// Matching is by EDID vendor + product ID found by walking up from the
-    /// `DCPAVServiceProxy` node, because the IORegistry order does not track the
-    /// window server's display order. With a single external display the pairing
-    /// is unambiguous and falls back to the lone candidate.
+    /// Matching is by the output both are on (`DisplayPort`), because the
+    /// IORegistry order does not track the window server's display order. Where
+    /// the system does not say, a single display and a single endpoint left over
+    /// belong together.
+    ///
+    /// An endpoint that misses the probe is kept for the display on its output:
+    /// a monitor still waking up, or one that obeys without ever replying, can
+    /// be written to all the same.
     private func buildServiceMap() -> [CGDirectDisplayID: IOAVServiceRef] {
+        silent = []
         let externals = ScreenInfo.online().filter { $0.supportsDDC }
         guard !externals.isEmpty else { return [:] }
 
@@ -242,7 +301,7 @@ final class DDCService: @unchecked Sendable {
         }
         defer { IOObjectRelease(iterator) }
 
-        var candidates: [(service: IOAVServiceRef, entry: io_service_t)] = []
+        var candidates: [(service: IOAVServiceRef, port: String?, answers: Bool)] = []
         var entry = IOIteratorNext(iterator)
         while entry != IO_OBJECT_NULL {
             defer {
@@ -259,67 +318,46 @@ final class DDCService: @unchecked Sendable {
             guard let service = IOAVServiceCreateWithService(kCFAllocatorDefault, entry) else {
                 continue
             }
-            // Confirm the endpoint actually answers I2C before trusting it.
             var probe = [UInt8](repeating: 0, count: 32)
-            guard IOAVServiceReadI2C(
+            let answers = IOAVServiceReadI2C(
                 service, Self.chipAddress, Self.subAddress, &probe, 32
-            ) == kIOReturnSuccess else { continue }
+            ) == kIOReturnSuccess
 
-            IOObjectRetain(entry)
-            candidates.append((service, entry))
+            candidates.append((service, port(of: entry), answers))
         }
 
-        defer { candidates.forEach { IOObjectRelease($0.entry) } }
-
-        guard !candidates.isEmpty else {
-            Log.ddc.error("no DCPAVServiceProxy answered I2C")
-            return [:]
-        }
+        if !candidates.contains(where: \.answers) { Log.ddc.error("no DCPAVServiceProxy answered I2C") }
 
         var map: [CGDirectDisplayID: IOAVServiceRef] = [:]
-        var unmatched = candidates
+        var unpaired: [(id: CGDirectDisplayID, port: String?)] = []
 
         for screen in externals {
-            guard let index = unmatched.firstIndex(where: { candidate in
-                guard let identity = identity(of: candidate.entry) else { return false }
-                return identity.vendor == screen.vendorID && identity.product == screen.modelID
-            }) else { continue }
-            map[screen.displayID] = unmatched[index].service
-            unmatched.remove(at: index)
+            let port = DisplayRecord.port(of: screen.displayID)
+            guard let port, let index = candidates.firstIndex(where: { $0.port == port }) else {
+                unpaired.append((screen.displayID, port))
+                continue
+            }
+            let endpoint = candidates.remove(at: index)
+            map[screen.displayID] = endpoint.service
+            if !endpoint.answers { silent.insert(screen.displayID) }
         }
 
-        // Single unmatched display and single unmatched endpoint: the pairing is
-        // forced, so take it. With more than one of either, guessing would mean
-        // dimming the wrong monitor, so leave them unmapped.
-        let remaining = externals.filter { map[$0.displayID] == nil }
-        if remaining.count == 1, unmatched.count == 1 {
-            map[remaining[0].displayID] = unmatched[0].service
-        } else if !remaining.isEmpty {
-            Log.ddc.warning("\(remaining.count) display(s) left unmatched to an I2C endpoint")
+        // With more than one of either, guessing would mean dimming the wrong
+        // monitor, so leave them unmapped. Two known outputs that differ are
+        // not a pair either.
+        let left = candidates.filter(\.answers)
+        if unpaired.count == 1, left.count == 1, unpaired[0].port == nil || left[0].port == nil {
+            map[unpaired[0].id] = left[0].service
+        } else if !unpaired.isEmpty {
+            Log.ddc.warning("\(unpaired.count) display(s) left unmatched to an I2C endpoint")
         }
 
         return map
     }
 
-    /// Walks up to the nearest ancestor carrying EDID identity.
-    private func identity(of entry: io_service_t) -> (vendor: UInt32, product: UInt32)? {
-        var node = entry
-        IOObjectRetain(node)
-        defer { IOObjectRelease(node) }
-
-        for _ in 0..<8 {
-            if let vendor = property(node, "DisplayVendorID") as? NSNumber,
-               let product = property(node, "DisplayProductID") as? NSNumber {
-                return (vendor.uint32Value, product.uint32Value)
-            }
-            var parent: io_service_t = 0
-            guard IORegistryEntryGetParentEntry(node, kIOServicePlane, &parent) == KERN_SUCCESS,
-                  parent != 0
-            else { return nil }
-            IOObjectRelease(node)
-            node = parent
-        }
-        return nil
+    private func port(of entry: io_service_t) -> String? {
+        guard let path = IORegistryEntryCopyPath(entry, kIOServicePlane)?.takeRetainedValue() else { return nil }
+        return DisplayPort.name(in: path as String)
     }
 
     private func property(_ entry: io_service_t, _ key: String) -> Any? {

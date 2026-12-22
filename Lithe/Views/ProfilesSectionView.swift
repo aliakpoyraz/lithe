@@ -45,6 +45,7 @@ struct ProfilesSectionView: View {
                 Task { await center.apply(profile) }
             }
             .litheButtonStyle()
+            .fixedSize()
             .disabled(center.isApplying)
 
             Button(role: .destructive) {
@@ -54,6 +55,7 @@ struct ProfilesSectionView: View {
             }
             .buttonStyle(.borderless)
             .help(L10n.t("profiles.delete"))
+            .accessibilityLabel(L10n.t("profiles.delete"))
 
             LitheSwitch(Binding(
                 get: { profile.autoApply },
@@ -62,7 +64,7 @@ struct ProfilesSectionView: View {
                     copy.autoApply = newValue
                     center.profiles.update(copy)
                 }
-            ))
+            ), label: L10n.t("profiles.autoApply.help"))
             .help(L10n.t("profiles.autoApply.help"))
         }
     }
@@ -73,6 +75,7 @@ struct ProfilesSectionView: View {
         }
         var text = modes.joined(separator: ", ")
         if profile.restoresBrightness { text += L10n.t("profiles.summary.brightness") }
+        if profile.entries.contains(where: { $0.input != nil }) { text += L10n.t("profiles.summary.input") }
         if let name = profile.audioOutputName { text += " · \(name)" }
         if let raw = profile.dpiMode { text += " · DPI \(raw)" }
         if profile.caffeine == true { text += L10n.t("profiles.summary.caffeine") }

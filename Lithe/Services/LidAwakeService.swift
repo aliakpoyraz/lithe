@@ -93,9 +93,9 @@ final class LidAwake {
         FileManager.default.createFile(atPath: session.releaseFile.path, contents: nil)
     }
 
-    /// Ask for notifications once the option is ticked, not at first launch: the
-    /// question makes sense only next to the thing it is for.
-    func prepareNotifications() {
+    /// Asks for notifications once sleep really is off, not at first launch and
+    /// not on top of the password dialog. macOS asks only the first time.
+    private func prepareNotifications() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
@@ -219,6 +219,7 @@ final class LidAwake {
         case .done:
             phase = .on
             startMonitor()
+            prepareNotifications()
             // Stay awake may have been switched off while the dialog was up.
             reconcile()
         case .cancelled:

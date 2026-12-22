@@ -25,6 +25,14 @@ struct Profile: Codable, Identifiable, Hashable {
         /// display and the darkening below zero. Absent in scenes saved before
         /// 1.2, which carry only `brightness`.
         var level: Double?
+        /// Place on the desktop and which way round, absent in profiles saved
+        /// before 1.2: those leave both as they are. The display at 0, 0 is the
+        /// main one.
+        var x: Int?
+        var y: Int?
+        var rotation: Int?
+        /// The monitor's input, when it was asked to ride along.
+        var input: Int?
     }
 
     let id: UUID
@@ -80,5 +88,34 @@ struct Profile: Codable, Identifiable, Hashable {
     /// Human hint about what this arrangement is, used for default naming.
     var displayCountLabel: String {
         entries.count == 1 ? "Tek ekran" : "\(entries.count) ekran"
+    }
+}
+
+extension Profile.Entry {
+
+    /// Profiles can arrive in a settings file somebody else wrote. A mode no
+    /// display has is refused; anything else out of range counts as not saved.
+    init(from decoder: Decoder) throws {
+        let box = try decoder.container(keyedBy: CodingKeys.self)
+        func number(_ key: CodingKeys, _ range: ClosedRange<Int>) throws -> Int? {
+            try box.decodeIfPresent(Int.self, forKey: key).flatMap { range.contains($0) ? $0 : nil }
+        }
+        let mode = try box.decode(ScreenMode.Fingerprint.self, forKey: .mode)
+        let sizes = [mode.width, mode.height, mode.pixelWidth, mode.pixelHeight, mode.refreshRate]
+        guard sizes.allSatisfy((0...100_000).contains) else {
+            throw DecodingError.dataCorruptedError(forKey: .mode, in: box, debugDescription: "not a display mode")
+        }
+        self.init(
+            displayUUID: try box.decode(String.self, forKey: .displayUUID),
+            displayName: try box.decode(String.self, forKey: .displayName),
+            mode: mode,
+            brightness: try number(.brightness, 0...100),
+            contrast: try number(.contrast, 0...100),
+            level: try box.decodeIfPresent(Double.self, forKey: .level),
+            x: try number(.x, -1_000_000...1_000_000),
+            y: try number(.y, -1_000_000...1_000_000),
+            rotation: try number(.rotation, 0...270),
+            input: try number(.input, 0...0xFF)
+        )
     }
 }

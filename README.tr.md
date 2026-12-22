@@ -101,6 +101,12 @@ büyüdü.
   monitörde çalış, kendi ekranı karanlıkta kalsın.
 - **Her masaya bir profil.** Modlar, ses çıkışı ve DPI, bağlı ekran takımına göre
   kaydedilir; o takım yeniden bağlanınca kendiliğinden uygulanır.
+- **Monitörün girişini değiştir.** Panelden ya da
+  <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd> ile HDMI, DisplayPort ve USB-C
+  arasında geç; DDC'ye yanıt veren monitörlerde. Adları ve kodları sen düzenlersin.
+- **Ekranlar koyduğun yerde kalır.** Uyku ya da yeniden takılan kablo dizilimi
+  karıştırırsa Lithe geri koyar.
+- **Monitörü döndür** ya da kablosunu çekmeden kullanımdan çıkar.
 - Her mod için yenileme hızı, tek anahtarla yüksek yenileme ve 60 Hz arasında geçiş.
 
 ### Parlaklık
@@ -111,6 +117,10 @@ büyüdü.
   en düşük ayarı bile gece fazla parlak kalan monitör için.
 - **XDR'de %100'ün üstü.** MacBook Pro'nun Liquid Retina XDR'si gibi HDR payı olan
   ekranlarda kaydırıcı güneşli odalar için %150'ye uzanır.
+- **Klavyenin kendi tuşları.** Parlaklık tuşları imlecin altındaki harici monitörü
+  ayarlar; ses tuşları, ses monitörün hoparlöründen çıkarken onu.
+- **Güne uyan parlaklık.** Gün doğumunda, gün batımında ve seçtiğin saatlerde birer
+  seviye. Şehri listeden seçersin, konum izni istemez.
 - Kısayollar odaktaki ekranı değil, imlecin altındaki ekranı ayarlar.
 
 ### Ses
@@ -181,6 +191,9 @@ büyüdü.
   istediğin ayarın adını yaz.
 - **Senin panelin, senin sıran.** Menü çubuğu panelindeki denetimleri ekle, çıkar,
   sürükle; yalnızca kullandıkların kalsın.
+- **Ekranda yanıt.** Klavyeden değiştirdiğin şey ekranın altında kısa süre görünür.
+- **Ayarların tek dosyada.** Tercihleri, kısayolları ve profilleri dışa aktar, başka
+  bir Mac'te içe aktar.
 - macOS Tahoe'nun Liquid Glass tasarımı için yapıldı.
 
 <br>
@@ -212,13 +225,14 @@ Lithe, macOS'un yanlış dokunulunca Mac'i kötü durumda bırakabilecek köşel
 uzanıyor. Bu yüzden her birinin bir dönüş yolu var.
 
 - macOS'un doğrulamadığı **ekran modları**, tutmayı seçmezsen 15 saniye sonra geri döner.
+  Yeni bir döndürme de öyle.
 - **Karartma** seçtiğin sınırın altına inmez,
   <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> ile kalkar, Lithe kapanır ya da
   çökerse kendiliğinden gider.
 - **XDR parlaklığı** pil azaldığında ya da Mac ısındığında %100'e iner ve diske hiç
   yazılmaz.
-- **Yanan son ekran** asla kapatılmaz. Kapatılan dahili ekran, Lithe kapanınca da
-  çöktükten sonra da geri açılır.
+- **Yanan son ekran** asla kapatılmaz. Kapatılan ekran, Lithe kapanınca da çöktükten
+  sonra da geri açılır.
 - **Kapak kapalıyken uyanık tutma**, küçük bir root bekçisiyle korunur: Lithe
   giderse ya da pil eşiğin altına inerse normal uyku geri gelir.
 - **Temizlik** dosyaları silmez, Çöp Sepeti'ne taşır. Finder'daki *Geri Koy* işi
@@ -279,11 +293,14 @@ göndermez. Güncellemeler kurulmadan önce EdDSA imzası ve Developer ID ile do
 
 | İzin | Ne için |
 |---|---|
-| **Erişilebilirlik** | Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu |
+| **Erişilebilirlik** ¹ | Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu, klavye tuşlarının monitörde çalışması |
 | **Bluetooth** | Kulaklıkları listelemek ve bağlamak; Ses sayfasındaki bir düğmeden istenir |
 | **Ses kaydı** | Uygulama başına ses mikseri |
 | **Konum** | Wi-Fi adını okumak, yalnızca bir ağ kuralı onu kullanıyorsa |
 | **Yönetici** | Kapak kapalıyken uyanık tutma ve iki onarım; macOS'un kendi parola kutusuyla |
+
+¹ macOS 27'de adı **Aygıt Denetimi ve Veri Erişimi**, 27.3'te **Sistem ve Uygulama
+Korumasını Geçersiz Kılma**. Lithe, kullandığın sürümün adımlarını gösterir.
 
 <br>
 
@@ -298,6 +315,7 @@ Sistem genelinde çalışır, **Ayarlar → Klavye Kısayolları**'ndan değişt
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>H</kbd> | Son kulaklığı bağla ya da ayır |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> / <kbd>↓</kbd> | İmlecin altındaki ekranın parlaklığı |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> | Ek karartmayı ve XDR artışını kaldır |
+| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd> | Monitörün sonraki girişi |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd> / <kbd>→</kbd> | Pencereyi sola ya da sağa yerleştir |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd> / <kbd>↓</kbd> | Üst ya da alt yarı |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>C</kbd> | Ortala |
@@ -360,11 +378,14 @@ başka bir girişi dene. [İkisi hakkında daha fazlası](docs/how-it-works.md#t
 <summary><b>Güncellemeden sonra kaydırma ya da döşeme çalışmıyor.</b></summary>
 <br>
 
-macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Her sürüm aynı imzayı
-taşıdığı için izin güncellemeden sonra da korunur; kendi derlediğin sürüm farklı
-imzalanır ve izni yeniden ister. Lithe'yi **Sistem Ayarları → Gizlilik ve Güvenlik →
-Erişilebilirlik** altından **–** ile kaldırıp **+** ile yeniden ekle. Sağlık sayfası
-bunu senin için işaretler.
+macOS'u güncellediysen iznin adı değişmiş ve yeniden verilmesi gerekiyor olabilir:
+27.3'ten itibaren adı **Sistem ve Uygulama Korumasını Geçersiz Kılma** ve yalnız seçili
+uygulamalara verilmesi yetmez. Sağlık sayfası kendi sürümünün adımlarını gösterir.
+
+Lithe'yi kendin derlediysen: macOS izni uygulamanın imzasına bağlar. Her sürüm aynı
+imzayı taşıdığı için izin güncellemeden sonra da korunur; kendi derlediğin sürüm farklı
+imzalanır ve izni yeniden ister. Lithe'yi **Sistem Ayarları → Gizlilik ve Güvenlik**
+altındaki o listeden kaldırıp yeniden ekle.
 
 </details>
 

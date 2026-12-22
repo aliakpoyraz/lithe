@@ -152,8 +152,6 @@
 /* Smooth scrolling */
 "scroll.enable" = "Smooth mouse scrolling";
 "scroll.enable.help" = "A mouse wheel scrolls in whole lines, one jump per detent. Lithe replays each detent as pixel-by-pixel movement, the way a trackpad already scrolls. Trackpads and the Magic Mouse are left untouched.";
-"scroll.permission.title" = "Accessibility permission needed";
-"scroll.permission.body" = "macOS only lets an approved app read the scroll wheel. Grant Lithe access, then reopen this panel. Approval is tied to the app's signature, so a self-built Lithe has to be approved again after every rebuild.";
 "scroll.permission.grant" = "Ask for permission";
 "scroll.permission.open" = "Open System Settings";
 
@@ -295,9 +293,8 @@
 "health.title" = "System health";
 "health.subtitle" = "Which feature is not working, and why, on one page.";
 "health.open.settings" = "Open Settings";
-"health.accessibility" = "Accessibility permission";
-"health.accessibility.ok" = "Granted — window placement and smooth scrolling work.";
-"health.accessibility.missing" = "Missing. Window shortcuts and smooth scrolling silently do nothing.";
+"health.accessibility.ok" = "Granted. Smooth scrolling, mouse buttons, monitor keys and window shortcuts work.";
+"health.accessibility.missing" = "Missing. Smooth scrolling, mouse buttons, monitor keys and window shortcuts cannot work without it.";
 "health.audioCapture" = "Audio capture permission";
 "health.audioCapture.ok" = "Granted — the per-app mixer works.";
 "health.audioCapture.denied" = "macOS refused audio capture (status %@). The mixer stays silent.";
@@ -313,7 +310,7 @@
 "health.dpi.idle" = "Ready, mode: %@.";
 "health.scroll" = "Smooth scrolling";
 "health.scroll.running" = "On and running.";
-"health.scroll.blocked" = "On, but the event tap cannot be installed without accessibility permission.";
+"health.scroll.blocked" = "On, but waiting for the permission above.";
 "health.scroll.off" = "Off.";
 "health.install" = "Install location";
 "health.install.elsewhere" = "%@ — running from outside /Applications. An ad-hoc signature loses permissions on every rebuild.";
@@ -837,3 +834,184 @@
 "updates.localBuild" = "This copy is a local build and does not update itself.";
 "updates.ready" = "Lithe %@ is ready";
 "updates.install" = "Update";
+
+/* The permission behind the taps and window placement */
+"access.pane.accessibility" = "Accessibility";
+"access.pane.deviceControl" = "Device Control and Data Access";
+"access.pane.protectionOverride" = "System & App Protection Override";
+"access.missing.title" = "Permission needed: %@";
+"access.missing.body" = "macOS asks for this before an app may change the scroll wheel, the mouse buttons or the brightness and volume keys, or move windows. Lithe starts by itself once you allow it.";
+"access.partial.title" = "%@ is limited to chosen apps";
+"access.partial.body" = "The scroll wheel, mouse buttons and window shortcuts have to work in every app, so access to a few of them is not enough.";
+"access.steps.accessibility.1" = "In System Settings, open Privacy & Security > Accessibility.";
+"access.steps.accessibility.2" = "Turn on Lithe. If it is not listed, add it with the + button.";
+"access.steps.deviceControl.1" = "In System Settings, open Privacy & Security > Device Control and Data Access.";
+"access.steps.deviceControl.2" = "Turn on Lithe. If it is not listed, add it with the + button.";
+"access.steps.protectionOverride.1" = "In System Settings, open Privacy & Security > System & App Protection Override and pick Lithe.";
+"access.steps.protectionOverride.2" = "Click “Bypass System Protections”, not “Choose Apps”.";
+"access.steps.protectionOverride.3" = "Click “Allow System & App Protection Override” and enter your password.";
+"access.steps.protectionOverride.4" = "Click “Modify Settings”.";
+"health.accessibility.partial" = "Given for chosen apps only. Lithe needs it for the whole Mac, so scrolling, mouse buttons and window shortcuts are off.";
+
+/* The indicator for things changed from the keyboard */
+"hud.enable" = "Answer shortcuts on screen";
+"hud.enable.help" = "Brightness, microphone, input and volume changed from the keyboard show briefly at the bottom of the display the pointer is on. Not while the panel is open, and never in a screen recording.";
+"hud.dimmed" = "%@, dimmed";
+"hud.needsAccess" = "Needs permission: %@";
+
+/* The welcome window */
+"welcome.window" = "Welcome";
+"welcome.open" = "Open";
+"welcome.step.1" = "Choose";
+"welcome.step.2" = "Allow";
+"welcome.step.3" = "Find the panel";
+"welcome.progress" = "Step %1$d of %2$d";
+"welcome.choose.title" = "What did you get Lithe for?";
+"welcome.choose.body" = "What you choose goes in the panel. The rest waits in the window for whenever you want it.";
+"welcome.displays" = "Retina and brightness on an external monitor";
+"welcome.microphone" = "Mute the microphone with one key";
+"welcome.mouse" = "Mouse wheel and buttons";
+"welcome.awake" = "Stay awake with the lid closed";
+"welcome.network" = "Open blocked sites";
+"welcome.upkeep" = "Disk analysis and cleanup";
+"welcome.needs.none" = "No permission needed";
+"welcome.needs.access" = "Asks for permission: %@";
+"welcome.needs.password" = "Administrator password, once";
+"welcome.needs.noFullDisk" = "Does not ask for Full Disk Access";
+"welcome.permissions.none" = "No permission will be asked for";
+"welcome.permissions.one" = "1 permission will be asked for: %@";
+"welcome.skip" = "Skip";
+"welcome.continue" = "Continue";
+"welcome.back" = "Back";
+"welcome.later" = "Not now";
+"welcome.permission.title" = "One permission is needed";
+"welcome.permission.body" = "It is for changing the wheel and the mouse buttons. The rest of what you chose works without it.";
+"welcome.permission.granted" = "Permission given, scrolling is on.";
+"welcome.done.title" = "Lithe is in the menu bar";
+"welcome.done.body" = "Click this icon in the menu bar to open the panel. “Edit menu” at its foot changes what is in it.";
+"welcome.openWindow" = "Open all settings";
+"welcome.finish" = "Done";
+
+/* What an update brought */
+"news.updated" = "Lithe %@ is installed";
+"news.show" = "What's new";
+"news.dismiss" = "Dismiss";
+"news.title" = "What's new in Lithe %@";
+"news.all" = "All release notes";
+"news.done" = "Done";
+
+/* Reporting a problem */
+"report.title" = "Report a problem";
+"report.issue" = "Report on GitHub";
+"report.issue.done" = "The form is open in your browser. The diagnostics are on the clipboard, paste them in.";
+"report.copy" = "Copy diagnostics";
+"report.copy.done" = "Diagnostics copied.";
+"report.help" = "The diagnostics hold the Lithe and macOS versions, the Mac model, your displays and which features are on. Not your name, your file paths or your Wi-Fi name. Nothing is sent by itself.";
+
+/* The setup as one file */
+"transfer.title" = "Move your settings";
+"transfer.help" = "Preferences, shortcuts, the panel's layout, profiles and DPI sites in one file. What an import replaces is kept in ~/Library/Application Support/Lithe/before-import.lithesettings.";
+"transfer.export" = "Write the settings to a file";
+"transfer.export.button" = "Export…";
+"transfer.exported" = "Settings written.";
+"transfer.import" = "Take the settings from a file";
+"transfer.import.button" = "Import…";
+"transfer.confirm.title" = "Replace your current settings? %@";
+"transfer.confirm.body" = "The file was written by Lithe %@. Lithe quits and opens again.";
+"transfer.confirm.replace" = "Replace and reopen";
+"transfer.error.unreadable" = "This is not a Lithe settings file, or it is damaged. Nothing was changed.";
+"transfer.error.newer" = "A newer Lithe wrote this file. Update Lithe first.";
+"transfer.error.notWritten" = "The file could not be written. Nothing was changed.";
+
+/* The panel's scene chips */
+"panelItem.scenes.name" = "Profile buttons";
+"panelItem.scenes.detail" = "Profiles for the connected displays, one click under the sliders";
+
+/* External monitors: keys, input, rotation, taking one out */
+"externals.section" = "External monitors";
+"keys.enable" = "Brightness and volume keys work on the monitor";
+"keys.help" = "The brightness keys set the display the pointer is on. The volume keys set the monitor while its own speakers are playing; with headphones or the MacBook's speakers they stay with macOS. Hold ⇧ for half steps, ⇧⌥ for quarter steps.";
+"arrangement.enable" = "Keep displays where they are";
+"arrangement.help" = "When macOS mixes up their positions after sleep or a replug, Lithe puts them back.";
+"arrangement.restored" = "Displays are back in place";
+"input" = "Input";
+"input.edit" = "Edit inputs";
+"input.unknown" = "Not in the list: %@";
+"input.name" = "Name";
+"input.code" = "Code";
+"input.show" = "Show in the panel: %@";
+"input.remove" = "Remove from the list: %@";
+"input.add" = "Add input";
+"input.new" = "New input";
+"input.reset" = "Restore defaults";
+"input.help" = "Codes differ between monitors. To find one, pick the input in the monitor's own menu and open this page again. It reports now: %@";
+"monitor.input.failed" = "Couldn't change the input: %@";
+"monitor.input.none" = "No monitor here can change its input";
+"monitor.input.onlyOne" = "There is no other input to go to";
+"hotkey.nextInput" = "Monitor: next input";
+"home.command.input" = "Monitor input: %@";
+"hud.input" = "Input";
+"hud.input.instead" = "%2$@ instead of %1$@";
+"hud.muted" = "muted";
+"rotation" = "Rotate";
+"detach" = "Take out of use";
+"detach.help" = "The cable stays in; the Mac acts as if this display were not there.";
+"detach.do" = "Take out";
+"detach.section" = "Monitors out of use";
+"detach.section.help" = "They all come back by themselves when Lithe quits.";
+"detach.unnamed" = "Monitor";
+"detach.undo" = "Bring back";
+"detach.failed" = "It didn't come back. Unplug its cable and plug it in again, or quit Lithe.";
+"brightness.unanswered" = "The monitor isn't answering right now; commands are still being sent.";
+"brightness.noAnswer" = "The monitor didn't answer the brightness command, so the picture is darkened instead. DDC/CI may be off in its own menu.";
+"brightness.blind" = "The monitor isn't answering; commands are sent anyway. Stop if its light doesn't change.";
+"brightness.blind.try" = "Try anyway";
+"brightness.blind.stop" = "Stop";
+
+/* The brightness schedule */
+"schedule.follow" = "Brightness follows the day";
+"schedule.sunrise" = "Sunrise";
+"schedule.sunset" = "Sunset";
+"schedule.time" = "Time";
+"schedule.add" = "Add a time";
+"schedule.remove" = "Remove";
+"schedule.place" = "City";
+"schedule.sun" = "Sunrise %1$@, sunset %2$@";
+"schedule.noSun" = "The sun doesn't rise or set today";
+"schedule.quiet" = "You changed the brightness by hand";
+"schedule.quiet.until" = "The schedule goes on tomorrow: %@";
+"schedule.resume" = "Resume now";
+"schedule.help" = "Each change takes 10 minutes. Change the brightness by hand and the schedule stays out of the way until the next day. The times are shared by every display that follows the day.";
+"schedule.auto" = "macOS's automatic brightness also moves this display. To leave it to the schedule alone, turn that off in System Settings > Displays.";
+
+/* The panel: status line and what opens under brightness */
+"status.awake.until" = "Awake until %@";
+"status.awake.rule" = "Awake while an app is open";
+"status.timer" = "%1$@: %2$@";
+"status.schedule" = "Brightness follows the day";
+"status.dpi" = "DPI rule: %@";
+"panel.displays.show" = "Show other displays and inputs";
+"panel.displays.hide" = "Hide other displays and inputs";
+"save.includeInput" = "Save the monitor's input too";
+"save.includeInput.help" = "The monitor switches to it when you apply the profile yourself.";
+"profiles.summary.input" = " · input";
+
+/* What 1.2 brought */
+"news.keys.title" = "The keyboard's keys, on your monitor";
+"news.keys.body" = "The brightness and volume keys now set an external monitor too. Turn it on in Displays; it needs a permission.";
+"news.input.title" = "Change the monitor's input";
+"news.input.body" = "Switch between HDMI, DisplayPort and USB-C from the panel or with ⌃⌥⌘I, on monitors that answer over DDC.";
+"news.schedule.title" = "Brightness follows the day";
+"news.schedule.body" = "It changes at sunrise, at sunset and at times you choose. No location permission: you pick the city from a list.";
+"news.hud.title" = "Shortcuts answer on screen";
+"news.hud.body" = "Brightness, volume and microphone changed from the keyboard show briefly at the bottom of the display. You can turn this off in Settings.";
+"news.arrangement.title" = "Displays stay where they are";
+"news.arrangement.body" = "Lithe puts the display arrangement back when sleep mixes it up. Turn it on in Displays.";
+"news.displays.title" = "Rotate a monitor or take it out of use";
+"news.displays.body" = "Turn a monitor from Lithe, or stop using it without pulling its cable. A new rotation goes back after 15 seconds unless you keep it.";
+"news.settings.title" = "Your settings in one file";
+"news.settings.body" = "Export preferences, shortcuts and profiles, and import them on another Mac.";
+"news.report.title" = "Easier to report a problem";
+"news.report.body" = "Diagnostics go to the clipboard and the GitHub form opens. Nothing is sent until you paste it.";
+
+"schedule.quiet.today" = "The schedule goes on today: %@";

@@ -100,6 +100,12 @@ grew from there.
   MacBook open beside it, its own screen dark.
 - **Profiles per desk.** Modes, audio output and DPI saved per set of connected
   displays, applied again when that set reconnects.
+- **Change the monitor's input.** HDMI, DisplayPort or USB-C from the panel or with
+  <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd>, on monitors that answer over
+  DDC. The names and codes are yours to edit.
+- **Displays stay where you put them.** When sleep or a replug mixes up the
+  arrangement, Lithe restores it.
+- **Rotate a monitor**, or take it out of use without pulling its cable.
 - Refresh rate per mode, and a one-switch jump between high refresh and 60 Hz.
 
 ### Brightness
@@ -110,6 +116,10 @@ grew from there.
   monitor whose lowest setting is still too bright at night.
 - **Above 100% on XDR.** On panels with HDR headroom, such as the MacBook Pro's
   Liquid Retina XDR, the slider reaches 150% for a sunny room.
+- **The keyboard's own keys.** The brightness keys set the external monitor under the
+  pointer; the volume keys set its speakers while they are the ones playing.
+- **Brightness that follows the day.** A level at sunrise, at sunset and at times you
+  choose. You pick the city from a list, so there is no location permission.
 - Shortcuts that adjust the display under the pointer, not the one with focus.
 
 ### Sound
@@ -178,6 +188,10 @@ grew from there.
   type the name of any setting.
 - **Your panel, your order.** Add, remove and drag the controls in the menu bar
   panel until it holds exactly what you use.
+- **An answer on screen.** What you change from the keyboard shows briefly at the
+  bottom of the display.
+- **Your setup in one file.** Export settings, shortcuts and profiles, and import them
+  on another Mac.
 - Designed for Liquid Glass on macOS Tahoe.
 
 <br>
@@ -209,14 +223,14 @@ Lithe reaches into parts of macOS that can leave a Mac in a bad state, so each o
 comes with a way back.
 
 - **Display modes** that macOS has not verified roll back after 15 seconds unless
-  you choose to keep them.
+  you choose to keep them. So does a new rotation.
 - **Dimming** never goes below a floor you pick, lifts with
   <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd>, and disappears if Lithe quits
   or crashes.
 - **XDR brightness** falls back to 100% on low battery or when the Mac runs hot,
   and is never saved to disk.
-- **The last lit display** is never turned off. A built-in display that was turned
-  off comes back when Lithe quits, and after a crash.
+- **The last lit display** is never turned off. A display that was turned off comes
+  back when Lithe quits, and after a crash.
 - **Lid-closed keep-awake** is guarded by a small root watchdog that restores
   normal sleep when Lithe goes away or the battery drops under your threshold.
 - **Cleaning** moves files to the Trash, never deletes them. Finder's *Put Back*
@@ -278,11 +292,14 @@ Permissions are asked for when you first use the feature that needs them, never 
 
 | Permission | Used for |
 |---|---|
-| **Accessibility** | Smooth scrolling, mouse buttons and direction, window tiling, Dock position |
+| **Accessibility** ¹ | Smooth scrolling, mouse buttons and direction, window tiling, Dock position, the keyboard's keys on a monitor |
 | **Bluetooth** | Listing and connecting headphones, asked from a button in the Sound page |
 | **Audio capture** | The per-app volume mixer |
 | **Location** | Reading the Wi-Fi name, only if a network rule uses one |
 | **Administrator** | Lid-closed keep-awake and two repairs, through macOS's own password prompt |
+
+¹ macOS 27 calls it **Device Control and Data Access**, and 27.3 **System & App
+Protection Override**. Lithe shows the steps for the version you are on.
 
 <br>
 
@@ -297,6 +314,7 @@ System-wide, and changeable under **Settings → Keyboard Shortcuts**.
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>H</kbd> | Connect or disconnect the last headphones |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> / <kbd>↓</kbd> | Brightness on the display under the pointer |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> | Lift extra dimming and XDR boost |
+| <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd> | The monitor's next input |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd> / <kbd>→</kbd> | Tile the window left or right |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd> / <kbd>↓</kbd> | Top or bottom half |
 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>C</kbd> | Centre |
@@ -359,11 +377,14 @@ another port. [More on both](docs/how-it-works.md#the-pixel-grid-check).
 <summary><b>Scrolling or tiling stopped working after an update.</b></summary>
 <br>
 
-macOS ties the Accessibility grant to the app's signature. Every release carries the
-same one, so the grant survives updates; a build of your own is signed differently and
-needs it again. Remove Lithe under **System Settings → Privacy & Security →
-Accessibility** with **–** and add it again with **+**. The Health page flags this
-for you.
+If you updated macOS, the permission may have a new name and need giving again: from
+macOS 27.3 it is **System & App Protection Override**, and access to a few chosen apps
+is not enough. The Health page shows the steps for your version.
+
+If you built Lithe yourself, macOS ties the grant to the app's signature. Every release
+carries the same one, so the grant survives updates; a build of your own is signed
+differently and needs it again. Remove Lithe from that list in **System Settings →
+Privacy & Security** and add it back.
 
 </details>
 

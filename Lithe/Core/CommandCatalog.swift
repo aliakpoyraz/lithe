@@ -179,6 +179,22 @@ enum CommandCatalog {
             finish(L10n.t("home.feedback.refreshed"))
         })
 
+        let monitors = MonitorService.shared
+        for screen in center.screens where monitors.canSwitchInput(screen) {
+            let current = monitors.currentInput(of: screen)
+            for input in monitors.offeredInputs(for: screen) where input.id != current?.id {
+                items.append(CommandItem(
+                    id: "input-\(screen.uuid)-\(input.id)",
+                    title: L10n.t("home.command.input", input.name),
+                    detail: screen.name,
+                    icon: "rectangle.2.swap",
+                    keywords: [input.name, screen.name, "giriş", "kaynak", "input", "source", "monitör", "monitor"]
+                ) {
+                    monitors.switchInput(of: screen, to: input)
+                })
+            }
+        }
+
         for profile in center.profiles.profiles {
             items.append(CommandItem(
                 id: "scene-\(profile.id.uuidString)",

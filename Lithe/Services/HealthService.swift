@@ -25,6 +25,8 @@ final class HealthService {
         let title: String
         let detail: String
         let level: Level
+        /// The steps in System Settings belong under this row.
+        var showsAccessSteps = false
         /// Button title and what it does, when there is something to press.
         var fixTitle: String?
         var fix: (() -> Void)?
@@ -55,14 +57,22 @@ final class HealthService {
     // MARK: Checks
 
     private func accessibilityCheck() -> Check {
-        let trusted = AXIsProcessTrusted()
+        let access = AccessibilityAccess.shared
+        access.refresh()
+        let key: String
+        switch access.grant {
+        case .full: key = "health.accessibility.ok"
+        case .partial: key = "health.accessibility.partial"
+        case .none: key = "health.accessibility.missing"
+        }
         return Check(
             id: "accessibility",
-            title: L10n.t("health.accessibility"),
-            detail: L10n.t(trusted ? "health.accessibility.ok" : "health.accessibility.missing"),
-            level: trusted ? .ok : .problem,
-            fixTitle: trusted ? nil : L10n.t("health.open.settings"),
-            fix: trusted ? nil : { Self.openSettings("Privacy_Accessibility") }
+            title: AccessPane.current.name,
+            detail: L10n.t(key),
+            level: access.isGranted ? .ok : .problem,
+            showsAccessSteps: !access.isGranted,
+            fixTitle: access.isGranted ? nil : L10n.t("scroll.permission.grant"),
+            fix: access.isGranted ? nil : { access.request() }
         )
     }
 
@@ -179,7 +189,7 @@ final class HealthService {
             return Check(
                 id: "link-\(screen.uuid)",
                 title: screen.name,
-                detail: link.label,
+                detail: isChromaSubsampled ? L10n.t("link.subsampled.note", link.label) : link.label,
                 level: isChromaSubsampled ? .warning : .ok
             )
         }
@@ -200,7 +210,7 @@ final class HealthService {
 
     private func scrollCheck() -> Check {
         let scroll = ScrollService.isEnabledSetting
-        let trusted = AXIsProcessTrusted()
+        let trusted = AccessibilityAccess.shared.isGranted
         return Check(
             id: "scroll",
             title: L10n.t("health.scroll"),

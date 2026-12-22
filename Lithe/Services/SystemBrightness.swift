@@ -14,6 +14,8 @@ enum SystemBrightness {
     private typealias Getter = @convention(c) (CGDirectDisplayID, UnsafeMutablePointer<Float>) -> Int32
     private typealias Setter = @convention(c) (CGDirectDisplayID, Float) -> Int32
 
+    private typealias Flag = @convention(c) (CGDirectDisplayID, UnsafeMutablePointer<Bool>) -> Int32
+
     private static let symbols: (get: Getter, set: Setter)? = {
         let path = "/System/Library/PrivateFrameworks/DisplayServices.framework/DisplayServices"
         guard let handle = dlopen(path, RTLD_NOW),
@@ -30,6 +32,22 @@ enum SystemBrightness {
         var value: Float = 0
         guard symbols.get(displayID, &value) == 0 else { return nil }
         return Double(value)
+    }
+
+    private static let automatic: Flag? = {
+        guard let handle = dlopen("/System/Library/PrivateFrameworks/DisplayServices.framework/DisplayServices", RTLD_NOW),
+              let symbol = dlsym(handle, "DisplayServicesAmbientLightCompensationEnabled")
+        else { return nil }
+        return unsafeBitCast(symbol, to: Flag.self)
+    }()
+
+    /// Whether macOS adjusts this panel to the light in the room; nil when it
+    /// does not say.
+    static func isAutomatic(_ displayID: CGDirectDisplayID) -> Bool? {
+        guard let automatic else { return nil }
+        var isOn = false
+        guard automatic(displayID, &isOn) == 0 else { return nil }
+        return isOn
     }
 
     @discardableResult

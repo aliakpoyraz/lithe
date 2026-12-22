@@ -24,12 +24,16 @@ struct ScreenInfo: Identifiable, Hashable {
     let vendorID: UInt32
     let modelID: UInt32
     let serialNumber: UInt32
-    /// Top-left corner in the global desktop coordinate space.
-    let origin: CGPoint
+    /// Place and size in the global desktop space, which counts from the top left.
+    let frame: CGRect
+    /// Degrees clockwise: 0, 90, 180 or 270.
+    let rotation: Int
 
     var id: String { uuid }
 
     var isMirrored: Bool { mirrorSource != nil }
+
+    var origin: CGPoint { frame.origin }
 
     /// Displays that can speak DDC/CI. The internal panel never can.
     var supportsDDC: Bool { !isBuiltIn && !isMirrored }
@@ -48,7 +52,6 @@ struct ScreenInfo: Identifiable, Hashable {
 
         return ids.prefix(Int(count)).map { id in
             let mirror = CGDisplayMirrorsDisplay(id)
-            let bounds = CGDisplayBounds(id)
             return ScreenInfo(
                 displayID: id,
                 uuid: Self.uuid(for: id) ?? "display-\(id)",
@@ -59,7 +62,8 @@ struct ScreenInfo: Identifiable, Hashable {
                 vendorID: CGDisplayVendorNumber(id),
                 modelID: CGDisplayModelNumber(id),
                 serialNumber: CGDisplaySerialNumber(id),
-                origin: bounds.origin
+                frame: CGDisplayBounds(id),
+                rotation: Int(CGDisplayRotation(id).rounded()) % 360
             )
         }
         .sorted { a, b in

@@ -12,6 +12,8 @@ struct RevertHooks {
     let keep: @MainActor () -> Void
     /// The countdown ran out, or the person asked to undo.
     let undo: @MainActor () async -> Void
+    /// The change on trial is which way round the display is.
+    var isRotation = false
 }
 
 /// HiDPI for a display macOS offers none on, by way of a virtual display.

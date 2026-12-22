@@ -46,6 +46,14 @@ enum Migration {
         ("ezDPI", Bypass.dataFolder),
     ]
 
+    /// Whether Lithe, under this name or an earlier one, has run here before.
+    /// Meant to be read before `runOnce`.
+    static var hasEarlierSetup: Bool {
+        let defaults = UserDefaults.standard
+        return defaults.bool(forKey: doneKey)
+            || domains.contains { defaults.persistentDomain(forName: $0.name) != nil }
+    }
+
     static func runOnce(defaults: UserDefaults = .standard) {
         guard !defaults.bool(forKey: doneKey) else { return }
         carryPreferences(into: defaults)

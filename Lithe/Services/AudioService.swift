@@ -41,13 +41,36 @@ final class AudioService {
 
     private(set) var outputs: [Device] = []
     private(set) var inputs: [Device] = []
-    private(set) var currentOutput: Device?
+    private(set) var currentOutput: Device? {
+        didSet {
+            // Asked once per device rather than in every redraw of a slider.
+            outputIsDisplay = currentOutput.map { Self.isDisplay($0.id) } ?? false
+            systemSetsVolume = currentOutput.map { Self.isVolumeSettable($0.id, direction: .output) } ?? false
+        }
+    }
+    /// The sound is going to speakers at the end of a display cable.
+    private(set) var outputIsDisplay = false
+    /// macOS can set how loud the output is.
+    private(set) var systemSetsVolume = false
     private(set) var currentInput: Device?
 
-    /// 0...1 for whichever device is selected right now.
+    /// 0...1 for whichever device is selected right now. The speakers of a
+    /// monitor are set over its own cable; macOS has no way to.
     var volume: Double {
-        get { currentVolume }
-        set { setVolume(newValue, direction: .output) }
+        get { MonitorService.shared.speaker.flatMap(MonitorService.shared.volume(of:)) ?? currentVolume }
+        set {
+            if let monitor = MonitorService.shared.speaker {
+                MonitorService.shared.setVolume(newValue, of: monitor)
+            } else {
+                setVolume(newValue, direction: .output)
+            }
+        }
+    }
+
+    /// False for a device nobody can set from here, such as a television that
+    /// does not answer: a slider that moves and changes nothing is a lie.
+    var canSetVolume: Bool {
+        systemSetsVolume || MonitorService.shared.speaker != nil
     }
 
     var inputVolume: Double {
@@ -187,6 +210,7 @@ final class AudioService {
 
     private func rememberedVolume(for uid: String) -> Double? {
         (defaults.dictionary(forKey: Self.memoryKey) as? [String: Double])?[uid]
+            .flatMap { $0.isFinite ? min(max($0, 0), 1) : nil }
     }
 
     // MARK: Change notifications
@@ -290,11 +314,20 @@ final class AudioService {
     /// The Mac's own microphone or speakers, as opposed to a device on a cable
     /// or a radio.
     static func isBuiltIn(_ id: AudioDeviceID) -> Bool {
+        transport(of: id) == kAudioDeviceTransportTypeBuiltIn
+    }
+
+    /// Speakers at the far end of a display cable.
+    static func isDisplay(_ id: AudioDeviceID) -> Bool {
+        [kAudioDeviceTransportTypeDisplayPort, kAudioDeviceTransportTypeHDMI].contains(transport(of: id))
+    }
+
+    private static func transport(of id: AudioDeviceID) -> UInt32? {
         var address = address(kAudioDevicePropertyTransportType)
         var transport = UInt32(0)
         var size = UInt32(MemoryLayout<UInt32>.size)
-        guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, &transport) == noErr else { return false }
-        return transport == kAudioDeviceTransportTypeBuiltIn
+        guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, &transport) == noErr else { return nil }
+        return transport
     }
 
     private static func setDefaultDevice(_ id: AudioDeviceID, direction: Direction) -> Bool {

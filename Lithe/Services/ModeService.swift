@@ -220,7 +220,11 @@ enum ModeService {
 
     struct Request {
         let displayID: CGDirectDisplayID
-        let mode: ScreenMode
+        /// Nil leaves the mode as it is.
+        var mode: ScreenMode?
+        /// Where the display goes on the desktop; the one at 0, 0 is the main
+        /// one. Nil leaves it to macOS.
+        var origin: CGPoint?
     }
 
     @discardableResult
@@ -254,16 +258,26 @@ enum ModeService {
             }
 
             for request in requests {
-                guard let live = resolve(request.mode, on: request.displayID) else {
+                guard let mode = request.mode else { continue }
+                guard let live = resolve(mode, on: request.displayID) else {
                     Log.display.error(
-                        "mode \(request.mode.summary) no longer available on display \(request.displayID)"
+                        "mode \(mode.summary) no longer available on display \(request.displayID)"
                     )
                     CGCancelDisplayConfiguration(config)
                     return false
                 }
-                guard stage(Request(displayID: request.displayID, mode: live), in: config) else {
+                guard stage(live, on: request.displayID, in: config) else {
                     CGCancelDisplayConfiguration(config)
                     return false
+                }
+            }
+            // After every mode: a place is measured in the new sizes.
+            for request in requests {
+                guard let origin = request.origin else { continue }
+                let status = CGConfigureDisplayOrigin(config, request.displayID, Int32(origin.x), Int32(origin.y))
+                if status != .success {
+                    // The picture matters more than where it sits.
+                    Log.display.error("origin refused (\(status.rawValue)) for \(request.displayID)")
                 }
             }
 
@@ -297,25 +311,19 @@ enum ModeService {
         return match(mode.fingerprint, on: displayID)
     }
 
-    private static func stage(_ request: Request, in config: CGDisplayConfigRef) -> Bool {
-        switch request.mode.source {
+    private static func stage(_ mode: ScreenMode, on displayID: CGDirectDisplayID, in config: CGDisplayConfigRef) -> Bool {
+        switch mode.source {
         case .skyLight:
-            return SkyLightModes.stage(
-                modeNumber: request.mode.id, for: request.displayID, in: config
-            )
+            return SkyLightModes.stage(modeNumber: mode.id, for: displayID, in: config)
 
         case .coreGraphics:
-            guard let raw = rawMode(id: request.mode.id, on: request.displayID) else {
-                Log.display.error(
-                    "mode \(request.mode.id) not present on display \(request.displayID)"
-                )
+            guard let raw = rawMode(id: mode.id, on: displayID) else {
+                Log.display.error("mode \(mode.id) not present on display \(displayID)")
                 return false
             }
-            let result = CGConfigureDisplayWithDisplayMode(config, request.displayID, raw, nil)
+            let result = CGConfigureDisplayWithDisplayMode(config, displayID, raw, nil)
             if result != .success {
-                Log.display.error(
-                    "CGConfigureDisplayWithDisplayMode failed (\(result.rawValue)) for \(request.displayID)"
-                )
+                Log.display.error("CGConfigureDisplayWithDisplayMode failed (\(result.rawValue)) for \(displayID)")
             }
             return result == .success
         }

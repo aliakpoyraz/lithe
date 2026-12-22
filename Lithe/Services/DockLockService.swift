@@ -35,7 +35,7 @@ final class DockLockService {
     private static let legacyEnabledKey = "dockLockEnabled"
 
     private(set) var isRunning = false
-    private(set) var isTrusted = AXIsProcessTrusted()
+    var isTrusted: Bool { AccessibilityAccess.shared.isGranted }
 
     /// Stored for the same reason as `ScrollService.isEnabled`: `@Observable`
     /// only tracks stored properties.
@@ -44,6 +44,7 @@ final class DockLockService {
             guard mode != oldValue else { return }
             defaults.set(mode.rawValue, forKey: Self.modeKey)
             if isEnabled { start() } else { stop() }
+            AccessibilityAccess.shared.wantsChanged()
         }
     }
 
@@ -51,7 +52,6 @@ final class DockLockService {
 
     private let defaults: UserDefaults
     private let engine = DockLockEngine()
-    private var trustPoll: Task<Void, Never>?
     private var screenObserver: (any NSObjectProtocol)?
     private var dockObserver: (any NSObjectProtocol)?
 
@@ -68,6 +68,10 @@ final class DockLockService {
             Task { @MainActor in DockLockService.shared.edgeTouched(display: display, at: point) }
         }
         observeChanges()
+        AccessibilityAccess.shared.register("dock", .init(
+            isWanted: { [weak self] in self?.isEnabled ?? false },
+            changed: { [weak self] in self?.permissionChanged($0) }
+        ))
         if isEnabled { start() }
     }
 
@@ -78,11 +82,9 @@ final class DockLockService {
     }
 
     func start() {
-        isTrusted = AXIsProcessTrusted()
         guard isTrusted else {
-            Log.dock.notice("start: not trusted, polling")
+            Log.dock.notice("start: no permission yet")
             isRunning = false
-            pollForTrust()
             return
         }
         arm()
@@ -90,19 +92,17 @@ final class DockLockService {
 
     func stop() {
         // Disarmed, not removed: creating a tap is what re-raises the
-        // permission alert (see `ScrollService.stop`).
+        // permission alert (see `EventTap`).
         engine.setArmed(false)
         isRunning = false
-        trustPoll?.cancel()
-        trustPoll = nil
     }
 
-    func requestPermission() {
-        isTrusted = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
-        if isTrusted {
-            if isEnabled { start() }
+    private func permissionChanged(_ granted: Bool) {
+        if granted {
+            if isEnabled { arm() }
         } else {
-            pollForTrust()
+            engine.uninstall()
+            isRunning = false
         }
     }
 
@@ -214,34 +214,12 @@ final class DockLockService {
         guard isRunning else { return }
         engine.setZones(Self.zones(for: mode), dropping: mode == .main)
     }
-
-    private func pollForTrust() {
-        guard trustPoll == nil else { return }
-        trustPoll = Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1))
-                guard let self else { return }
-                guard self.isEnabled else { break }
-                if AXIsProcessTrusted() {
-                    isTrusted = true
-                    arm()
-                    break
-                }
-            }
-            self?.trustPoll = nil
-        }
-    }
 }
 
 // MARK: - Engine
 
-/// The pointer tap, on its own thread for the same reason as the scroll engine:
-/// a tap that waits on a busy main thread is torn down by the system.
-///
-/// A session tap that only ever passes or drops events. It never warps the
-/// pointer and never calls into the window server from the callback: a tap
-/// callback that does is waiting on the window server while the window server
-/// waits on it, and every display freezes.
+/// The pointer tap (see `EventTap`). It only ever passes or drops events, and
+/// never warps the pointer.
 final class DockLockEngine: @unchecked Sendable {
 
     struct Zone: Sendable {
@@ -296,8 +274,10 @@ final class DockLockEngine: @unchecked Sendable {
 
     private let state = OSAllocatedUnfairLock(initialState: State())
     private let pressing = OSAllocatedUnfairLock(initialState: false)
-    private var tap: CFMachPort?
-    private var thread: Thread?
+    // Moves only: dropping drags would stutter a window dragged along the
+    // laptop's bottom, and the Dock does not move on a drag. The Dock reads the
+    // pointer from the session stream, so dropping events there is enough.
+    private let tap = EventTap(name: "docklock", events: [.mouseMoved])
     private var timeouts = 0
 
     func setZones(_ zones: [Zone], dropping: Bool) {
@@ -308,33 +288,17 @@ final class DockLockEngine: @unchecked Sendable {
     }
 
     func install() -> Bool {
-        if thread != nil { return tap != nil }
-        let created = DispatchSemaphore(value: 0)
-        let thread = Thread { [weak self] in
-            guard let self else { created.signal(); return }
-            let installed = installTap()
-            created.signal()
-            guard installed else { return }
-            CFRunLoopRun()
-        }
-        thread.name = "com.aliakpoyraz.lithe.docklock"
-        thread.qualityOfService = .userInteractive
-        thread.start()
-        self.thread = thread
-
-        created.wait()
-        guard tap != nil else {
-            self.thread = nil
-            Log.dock.error("event tap could not be created")
-            return false
-        }
-        return true
+        tap.handler = { [unowned self] type, event in handle(type: type, event: event) }
+        return tap.install()
     }
 
     func setArmed(_ armed: Bool) {
-        guard let tap else { return }
         timeouts = 0
-        CGEvent.tapEnable(tap: tap, enable: armed)
+        tap.setArmed(armed)
+    }
+
+    func uninstall() {
+        tap.uninstall()
     }
 
     /// Supplies the firm push macOS waits for, right where the pointer already
@@ -367,41 +331,13 @@ final class DockLockEngine: @unchecked Sendable {
         }
     }
 
-    private func installTap() -> Bool {
-        // Moves only: dropping drags would stutter a window dragged along the
-        // laptop's bottom, and the Dock does not move on a drag.
-        let mask = CGEventMask(1 << CGEventType.mouseMoved.rawValue)
-        let callback: CGEventTapCallBack = { _, type, event, userInfo in
-            guard let userInfo else { return Unmanaged.passUnretained(event) }
-            let engine = Unmanaged<DockLockEngine>.fromOpaque(userInfo).takeUnretainedValue()
-            return engine.handle(type: type, event: event)
-        }
-        // Session level, not HID: the Dock reads the pointer from the session
-        // stream, so dropping events here is enough, and a session tap that
-        // stalls cannot take the hardware cursor down with it.
-        guard let tap = CGEvent.tapCreate(
-            tap: .cgSessionEventTap,
-            place: .headInsertEventTap,
-            options: .defaultTap,
-            eventsOfInterest: mask,
-            callback: callback,
-            userInfo: Unmanaged.passUnretained(self).toOpaque()
-        ) else { return false }
-
-        let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
-        CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .commonModes)
-        CGEvent.tapEnable(tap: tap, enable: false)
-        self.tap = tap
-        return true
-    }
-
     private func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             // A tap that keeps timing out stalls the pointer for everyone;
             // after a few, stay off.
             timeouts += 1
-            if timeouts <= 3, let tap {
-                CGEvent.tapEnable(tap: tap, enable: true)
+            if timeouts <= 3 {
+                tap.revive()
             } else {
                 Log.dock.error("event tap kept timing out, leaving it disabled")
             }

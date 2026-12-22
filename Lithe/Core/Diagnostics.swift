@@ -1,12 +1,145 @@
+import AppKit
 import CoreGraphics
 import Foundation
+import LitheUI
+import NetworkKit
 
-/// Text dump of the current display state, for `--dump`.
+/// The current display state as text: in full for `--dump`, and shortened for a
+/// bug report.
 ///
 /// Deliberately prints the IOKit flags: when a monitor "looks wrong" after a
 /// reconfiguration the cause is almost always an active mode that is not the
 /// panel's native timing, and that is invisible in System Settings.
 enum Diagnostics {
+
+    // MARK: For a bug report
+
+    static var systemVersion: String {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let build = sysctl("kern.osversion").map { " (\($0))" } ?? ""
+        return "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)\(build)"
+    }
+
+    /// `Mac16,1`: which Mac, not whose.
+    static var model: String { sysctl("hw.model") ?? "?" }
+
+    /// A television or another Mac over AirPlay is named after its owner.
+    private static func publicName(of screen: ScreenInfo) -> String {
+        screen.isBuiltIn || DisplayRecord.isNamedByMaker(screen.displayID) ? screen.name : "external display"
+    }
+
+    /// What helps with a problem and nothing that says who has it: no user
+    /// name, no path, no network name, no serial number, and only the start of
+    /// a display's identifier. In English whatever the interface is in: it is
+    /// read on GitHub.
+    @MainActor
+    static func report() async -> String {
+        let screens = ScreenInfo.online()
+        let setKey = DisplaySetKey(screens)
+        var lines = [
+            "Lithe \(AppVersion.short) (\(AppVersion.build)), macOS \(systemVersion), \(model)",
+            "permission   \(AccessibilityAccess.shared.grant)",
+            "installed    \(Bundle.main.bundlePath.hasPrefix("/Applications/") ? "Applications" : "elsewhere")",
+            "language     \(L10n.language.rawValue)",
+            "DPI          \(Bypass.mode.rawValue), \(Bypass.isActive ? "running" : "idle")",
+            "scroll       \(ScrollService.isEnabledSetting ? "on" : "off")",
+            "dock         \(DockLockService.shared.mode.rawValue)",
+            "look         \(look)",
+            "shortcuts    \(shortcutProblems)",
+            "monitor keys \(monitorKeys)",
+            "schedule     \(schedule)",
+            "arrangement  \(ArrangementService.shared.isEnabled ? "kept" : "off")",
+            "lid closed   \(screens.contains(where: \.isBuiltIn) ? "no" : "yes")",
+        ]
+        for screen in screens {
+            lines.append("")
+            lines.append("\(publicName(of: screen))\(screen.isMain ? ", main" : "")\(screen.isBuiltIn ? ", built-in" : "")\(screen.isMirrored ? ", mirrored" : "")")
+            lines.append("  id          \(screen.uuid.prefix(8)), 0x\(String(screen.vendorID, radix: 16))/0x\(String(screen.modelID, radix: 16))")
+            if let current = ModeService.current(for: screen.displayID) {
+                lines.append("  active mode \(describe(current))")
+            }
+            if let native = ModeService.nativeMode(for: screen.displayID) {
+                lines.append("  native mode \(describe(native))")
+            }
+            lines.append("  modes       \(ModeService.modes(for: screen.displayID).count)")
+            let brightness = BrightnessService.shared
+            let silent = brightness.unanswered.contains(screen.uuid) ? ", not answering" : ""
+            lines.append("  brightness  \(brightness.backend(for: screen)?.rawValue ?? "unknown")\(silent)")
+            if screen.rotation != 0 { lines.append("  rotation    \(screen.rotation)") }
+            if screen.supportsDDC {
+                lines.append("  DDC         \(await ddcSummary(screen.displayID))")
+            }
+            if let link = LinkInfo.link(for: screen.uuid, in: setKey) {
+                lines.append("  link        \(link.label)")
+            }
+            if let bits = LinkInfo.framebufferBitsPerChannel(for: screen.displayID) {
+                lines.append("  framebuffer \(bits)-bit per channel")
+            }
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    /// The accessibility switches that change how Lithe draws.
+    @MainActor
+    private static var look: String {
+        let workspace = NSWorkspace.shared
+        var parts = [LitheGlass.isLiquid ? "glass" : "material"]
+        if workspace.accessibilityDisplayShouldReduceTransparency { parts.append("reduce transparency") }
+        if workspace.accessibilityDisplayShouldIncreaseContrast { parts.append("increase contrast") }
+        if workspace.accessibilityDisplayShouldReduceMotion { parts.append("reduce motion") }
+        return parts.joined(separator: ", ")
+    }
+
+    @MainActor
+    private static var monitorKeys: String {
+        let keys = MonitorKeyService.shared
+        return keys.isEnabled ? (keys.isRunning ? "on" : "on, not running") : "off"
+    }
+
+    /// The rules without the city: where somebody lives is not needed to see
+    /// what the schedule does.
+    @MainActor
+    private static var schedule: String {
+        let service = ScheduleService.shared
+        guard !service.schedule.displays.isEmpty else { return "off" }
+        let rules = service.schedule.rules.filter(\.isOn).count
+        return "\(service.schedule.displays.count) displays, \(rules) rules, \(service.isRunning ? "running" : "quiet")"
+    }
+
+    @MainActor
+    private static var shortcutProblems: String {
+        let problems = HotkeyService.shared.problems
+        guard !problems.isEmpty else { return "ok" }
+        return problems.keys
+            .sorted { $0.rawValue < $1.rawValue }
+            .map { "\($0) \(problems[$0] == .taken ? "taken" : "duplicate")" }
+            .joined(separator: ", ")
+    }
+
+    private static func ddcSummary(_ displayID: CGDirectDisplayID) async -> String {
+        guard DDCService.shared.isSupported else { return "not on this Mac" }
+        let features: [(String, DDCService.VCP)] = [
+            ("brightness", .brightness), ("contrast", .contrast),
+            ("volume", .volume), ("mute", .mute), ("input", .input),
+        ]
+        var parts: [String] = []
+        for (name, feature) in features {
+            if let reading = await DDCService.shared.read(feature, from: displayID) {
+                parts.append("\(name) \(reading.current)/\(reading.max)")
+            }
+        }
+        return parts.isEmpty ? "no response" : parts.joined(separator: ", ")
+    }
+
+    private static func sysctl(_ name: String) -> String? {
+        var size = 0
+        guard sysctlbyname(name, nil, &size, nil, 0) == 0, size > 1 else { return nil }
+        var buffer = [UInt8](repeating: 0, count: size)
+        guard sysctlbyname(name, &buffer, &size, nil, 0) == 0 else { return nil }
+        return String(decoding: buffer.prefix { $0 != 0 }, as: UTF8.self)
+    }
+
+    // MARK: In full
 
     static func dump() {
         let screens = ScreenInfo.online()

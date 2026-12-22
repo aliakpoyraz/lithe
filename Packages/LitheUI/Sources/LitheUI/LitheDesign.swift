@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 /// Lithe's visual language.
@@ -89,6 +90,13 @@ public enum LitheDesign {
     /// The standalone "keep this display change?" prompt, and its countdown.
     public static let promptWidth: CGFloat = 360
     public static let ringSize: CGFloat = 64
+    /// The indicator shown for a key press while the panel is closed.
+    public static let hudWidth: CGFloat = 300
+    public static let hudHeight: CGFloat = 64
+    /// The brightness schedule's day, columns only.
+    public static let dayChartHeight: CGFloat = 80
+    /// The welcome window.
+    public static let welcomeWidth: CGFloat = 520
     /// The Upkeep tool open under its tiles, and the DPI log: fixed heights
     /// that scroll inside, so the page around them can scroll too.
     public static let modeHeight: CGFloat = 460
@@ -141,19 +149,43 @@ public enum LitheDesign {
     public static let bubbleSymbolFont = Font.system(size: 18, weight: .medium)
     public static let markFont = Font.system(size: 9, weight: .bold)
 
-    /// Short enough not to be in the way, long enough to be seen.
-    public static let motion = Animation.easeOut(duration: 0.18)
+    /// Short enough not to be in the way, long enough to be seen. Nil with
+    /// Reduce Motion on: the change still happens, nothing moves.
+    public static var motion: Animation? {
+        reducesMotion ? nil : .easeOut(duration: 0.18)
+    }
     /// For things that move under the pointer: the lens, a reordered bubble.
-    public static let spring = Animation.spring(response: 0.42, dampingFraction: 0.8)
+    public static var spring: Animation? {
+        reducesMotion ? nil : .spring(response: 0.42, dampingFraction: 0.8)
+    }
+
+    private static var reducesMotion: Bool {
+        NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+    }
 
     /// The quiet fill behind wells: a slider's track, a segment's channel. A
     /// wash of the text colour, not a material, so it reads the same on any
-    /// glass.
-    public static let wash = Color.primary.opacity(0.07)
+    /// glass — and a darker one with Increase Contrast on, where a hint of a
+    /// track is not enough.
+    public static let wash = textWash(0.07, highContrast: 0.2)
+    /// The lines that mark a zone on a track.
+    public static let hatch = textWash(0.3, highContrast: 0.6)
+
+    private static func textWash(_ alpha: CGFloat, highContrast: CGFloat) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            let looks: [NSAppearance.Name] = [
+                .aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua,
+            ]
+            let look = appearance.bestMatch(from: looks) ?? .aqua
+            let isDark = look == .darkAqua || look == .accessibilityHighContrastDarkAqua
+            let isHigh = look == .accessibilityHighContrastAqua || look == .accessibilityHighContrastDarkAqua
+            return (isDark ? NSColor.white : .black).withAlphaComponent(isHigh ? highContrast : alpha)
+        })
+    }
 }
 
 /// What a colour is allowed to mean.
-public enum LitheTone {
+public enum LitheTone: Sendable {
     case accent, ok, warn, bad, neutral
 
     public var color: Color {

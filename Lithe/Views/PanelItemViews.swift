@@ -10,6 +10,7 @@ extension PanelItem {
         switch self {
         case .brightness: return L10n.t("panelItem.brightness.name")
         case .volume: return L10n.t("panelItem.volume.name")
+        case .scenes: return L10n.t("panelItem.scenes.name")
         case .micMute: return L10n.t("quick.mic")
         case .keepAwake: return L10n.t("quick.awake")
         case .presentation: return L10n.t("quick.presentation")
@@ -36,6 +37,7 @@ extension PanelItem {
         switch self {
         case .brightness: return "sun.max.fill"
         case .volume: return "speaker.wave.2.fill"
+        case .scenes: return "square.on.square"
         case .micMute: return "mic.fill"
         case .keepAwake: return "cup.and.saucer.fill"
         case .presentation: return "rectangle.on.rectangle"

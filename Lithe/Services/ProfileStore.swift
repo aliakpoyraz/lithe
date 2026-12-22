@@ -59,6 +59,25 @@ final class ProfileStore {
         update(copy)
     }
 
+    // MARK: Carrying to another Mac
+
+    /// The profiles as they are on disk. None at all is written down as well:
+    /// going back to a setup without profiles has to take the new ones away.
+    func exported() -> Data? {
+        try? Self.encoder.encode(profiles)
+    }
+
+    static func decode(_ data: Data) -> [Profile]? {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try? decoder.decode([Profile].self, from: data)
+    }
+
+    func replaceAll(with list: [Profile]) {
+        profiles = list
+        save()
+    }
+
     /// At most one auto-applying profile per arrangement, otherwise two profiles
     /// would fight over the same reconfiguration event.
     private func normalizeAutoApply(around profile: Profile) {
@@ -91,6 +110,13 @@ final class ProfileStore {
         }
     }
 
+    private static var encoder: JSONEncoder {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        return encoder
+    }
+
     private func save() {
         let snapshot = profiles
         let url = fileURL
@@ -99,10 +125,7 @@ final class ProfileStore {
                 at: url.deletingLastPathComponent(),
                 withIntermediateDirectories: true
             )
-            let encoder = JSONEncoder()
-            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            encoder.dateEncodingStrategy = .iso8601
-            try encoder.encode(snapshot).write(to: url, options: .atomic)
+            try Self.encoder.encode(snapshot).write(to: url, options: .atomic)
         } catch {
             Log.profile.error("profiles.json unwritable: \(error.localizedDescription, privacy: .public)")
         }

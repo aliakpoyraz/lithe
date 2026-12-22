@@ -262,7 +262,9 @@ final class AppAudioMixer {
     // MARK: Stored values
 
     private func storedLevels() -> [String: Double] {
-        defaults.dictionary(forKey: Self.levelsKey) as? [String: Double] ?? [:]
+        (defaults.dictionary(forKey: Self.levelsKey) as? [String: Double] ?? [:])
+            .filter { $0.value.isFinite }
+            .mapValues { min(max($0, 0), 1) }
     }
 
     private func storedDevices() -> [String: String] {

@@ -123,6 +123,23 @@ struct ScreenMode: Identifiable, Hashable, Codable {
         let pixelWidth: Int
         let pixelHeight: Int
         let refreshRate: Int   // rounded; 59.97 and 60.0 are the same mode to a human
+
+        /// One line, for places that only need to store it and compare.
+        var text: String { "\(width)x\(height) \(pixelWidth)x\(pixelHeight) \(refreshRate)" }
+
+        init(width: Int, height: Int, pixelWidth: Int, pixelHeight: Int, refreshRate: Int) {
+            self.width = width
+            self.height = height
+            self.pixelWidth = pixelWidth
+            self.pixelHeight = pixelHeight
+            self.refreshRate = refreshRate
+        }
+
+        init?(text: String) {
+            let numbers = text.split { $0 == "x" || $0 == " " }.compactMap { Int($0) }
+            guard numbers.count == 5 else { return nil }
+            self.init(width: numbers[0], height: numbers[1], pixelWidth: numbers[2], pixelHeight: numbers[3], refreshRate: numbers[4])
+        }
     }
 
     var fingerprint: Fingerprint {

@@ -4,8 +4,8 @@ import Observation
 /// One thing the menu bar panel can show.
 public enum PanelItem: String, CaseIterable, Codable, Sendable, Identifiable {
 
-    // Sliders.
-    case brightness, volume
+    // Sliders, and the row of scene chips that sits among them.
+    case brightness, volume, scenes
     // Quick switches.
     case micMute, keepAwake, presentation, smoothScroll, dockLock, dpi
     case keepMic, headphones, builtInDisplayOff, xdrBoost
@@ -20,7 +20,7 @@ public enum PanelItem: String, CaseIterable, Codable, Sendable, Identifiable {
 
     public var kind: Kind {
         switch self {
-        case .brightness, .volume: return .slider
+        case .brightness, .volume, .scenes: return .slider
         case .display, .profiles, .monitor: return .subject
         default: return .toggle
         }

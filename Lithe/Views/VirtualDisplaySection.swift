@@ -52,6 +52,7 @@ struct VirtualHiDPIRows: View {
                             get: { session != nil },
                             set: { toggle($0, missing: targets.missing) }
                         ),
+                        label: L10n.t("vhidpi.title"),
                         isEnabled: !busy && !center.isApplying
                     )
                 }

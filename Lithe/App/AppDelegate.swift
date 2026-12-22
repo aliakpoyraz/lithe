@@ -26,15 +26,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Bypass.start()
         // A built-in panel a previous run left off (a crash, a forced quit)
         // comes back before anything else looks at the displays.
-        BuiltInDisplayService.shared.recoverAtLaunch()
+        DetachedDisplays.shared.recoverAtLaunch()
         installSignalHandlers()
         registerHotkeys()
         MicLockService.shared.start()
         // Never prompts: the Bluetooth permission is asked for from a button.
         HeadsetService.shared.activateIfAllowed()
         VirtualDisplayService.shared.start()
+        MonitorKeyService.shared.activate()
+        ArrangementService.shared.activate()
+        ScheduleService.shared.activate()
         LidAwake.shared.recoverAtLaunch()
         UpdateService.shared.start()
+        if Launch.shared.needsWelcome { WelcomeWindow.show() }
     }
 
     /// `lithe://window?section=<name>` opens the window on a given page,
@@ -58,8 +62,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 MainActor.assumeIsolated {
                     if items.contains(where: { $0.name == "reset" }) {
                         BrightnessService.shared.resetDimming()
-                    } else if let level = items.first(where: { $0.name == "level" })?.value.flatMap(Double.init) {
-                        BrightnessService.shared.setLevelUnderPointer(level)
+                        HUDService.shared.showMessage(L10n.t("brightness.reset.done"), symbol: "sun.max.fill")
+                    } else if let level = items.first(where: { $0.name == "level" })?.value.flatMap(Double.init),
+                              let screen = BrightnessService.shared.setLevelUnderPointer(level) {
+                        HUDService.shared.showBrightness(of: screen)
                     }
                 }
                 continue
@@ -74,7 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         PresentationMode.shared.stop()
         VirtualDisplayService.shared.shutdown()
         BrightnessService.shared.shutdown()
-        BuiltInDisplayService.shared.restoreForExit()
+        DetachedDisplays.shared.restoreForExit()
         LidAwake.shared.prepareForQuit()
         Bypass.shutdown()
     }
@@ -94,18 +100,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func registerHotkeys() {
         let hotkeys = HotkeyService.shared
         hotkeys.install(.commandPalette) { CommandPalette.shared.toggle() }
-        hotkeys.install(.muteInput) { AudioService.shared.toggleInputMute() }
-        hotkeys.install(.tileLeft) { WindowService.place(.left) }
-        hotkeys.install(.tileRight) { WindowService.place(.right) }
-        hotkeys.install(.tileTop) { WindowService.place(.top) }
-        hotkeys.install(.tileBottom) { WindowService.place(.bottom) }
-        hotkeys.install(.tileCenter) { WindowService.place(.center) }
-        hotkeys.install(.tileFull) { WindowService.place(.full) }
+        hotkeys.install(.muteInput) {
+            AudioService.shared.toggleInputMute()
+            HUDService.shared.showMicrophone()
+        }
+        // The window moving is the answer; only the silence needs explaining.
+        let tiles: [(HotkeyService.Action, WindowService.Slot)] = [
+            (.tileLeft, .left), (.tileRight, .right), (.tileTop, .top),
+            (.tileBottom, .bottom), (.tileCenter, .center), (.tileFull, .full),
+        ]
+        for (action, slot) in tiles {
+            hotkeys.install(action) {
+                if !WindowService.place(slot) { HUDService.shared.showWindowFailure() }
+            }
+        }
         // One sixteenth per press, the same grain as the brightness keys.
-        hotkeys.install(.brightnessDown) { BrightnessService.shared.step(-6.25) }
-        hotkeys.install(.brightnessUp) { BrightnessService.shared.step(6.25) }
-        hotkeys.install(.resetDimming) { BrightnessService.shared.resetDimming() }
-        hotkeys.install(.toggleHeadset) { HeadsetService.shared.toggleLast() }
+        for (action, delta) in [(HotkeyService.Action.brightnessDown, -6.25), (.brightnessUp, 6.25)] {
+            hotkeys.install(action) {
+                if let screen = BrightnessService.shared.step(delta) { HUDService.shared.showBrightness(of: screen) }
+            }
+        }
+        hotkeys.install(.resetDimming) {
+            BrightnessService.shared.resetDimming()
+            HUDService.shared.showMessage(L10n.t("brightness.reset.done"), symbol: "sun.max.fill")
+        }
+        hotkeys.install(.toggleHeadset) {
+            if let message = HeadsetService.shared.toggleLast() {
+                HUDService.shared.showMessage(message, symbol: "headphones")
+            }
+        }
+        // Last, being the newest: two actions on one combination go to the first
+        // installed, and an update must not take a shortcut somebody set.
+        hotkeys.install(.nextInput) { MonitorService.shared.switchToNextInput() }
     }
 
     /// Quitting from the menu runs `applicationWillTerminate`, but a `launchctl
@@ -120,7 +146,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 MainActor.assumeIsolated {
                     VirtualDisplayService.shared.shutdown()
                     BrightnessService.shared.shutdown()
-                    BuiltInDisplayService.shared.restoreForExit()
+                    DetachedDisplays.shared.restoreForExit()
                     LidAwake.shared.prepareForQuit()
                     Bypass.shutdown()
                 }

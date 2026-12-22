@@ -1,5 +1,4 @@
 import AppKit
-import ApplicationServices
 import CoreGraphics
 import Foundation
 import LitheUI
@@ -24,7 +23,7 @@ final class MouseButtonService {
     /// Set while the event tap is installed and armed.
     private(set) var isRunning = false
     /// Accessibility permission. Without it macOS refuses the tap.
-    private(set) var isTrusted = AXIsProcessTrusted()
+    var isTrusted: Bool { AccessibilityAccess.shared.isGranted }
 
     /// Stored rather than computed, so `@Observable` sees it change.
     var map: MouseButtonMap {
@@ -37,7 +36,6 @@ final class MouseButtonService {
 
     private let defaults: UserDefaults
     private let engine = MouseButtonEngine()
-    private var trustPoll: Task<Void, Never>?
 
     /// Shared: the buttons are set in the window but have to work from launch,
     /// and two instances would be two taps on the same buttons.
@@ -47,16 +45,18 @@ final class MouseButtonService {
         self.defaults = defaults
         map = MouseButtonMap(stored: defaults.dictionary(forKey: Self.mapKey))
         engine.setMap(map)
+        AccessibilityAccess.shared.register("mouseButtons", .init(
+            isWanted: { [weak self] in self?.map.isActive ?? false },
+            changed: { [weak self] in self?.permissionChanged($0) }
+        ))
         if map.isActive { start() }
     }
 
     // MARK: Lifecycle
 
     func start() {
-        isTrusted = AXIsProcessTrusted()
         guard isTrusted else {
             isRunning = false
-            pollForTrust()
             return
         }
         isRunning = engine.install()
@@ -65,20 +65,9 @@ final class MouseButtonService {
 
     func stop() {
         // Disarmed, not removed: creating a tap is what re-raises the
-        // permission alert (see `ScrollService.stop`).
+        // permission alert (see `EventTap`).
         engine.setArmed(false)
         isRunning = false
-        trustPoll?.cancel()
-        trustPoll = nil
-    }
-
-    func requestPermission() {
-        isTrusted = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
-        if isTrusted {
-            if map.isActive { start() }
-        } else {
-            pollForTrust()
-        }
     }
 
     // MARK: Internals
@@ -86,37 +75,25 @@ final class MouseButtonService {
     private func apply() {
         engine.setMap(map)
         if map.isActive { start() } else { stop() }
+        AccessibilityAccess.shared.wantsChanged()
     }
 
-    private func pollForTrust() {
-        guard trustPoll == nil else { return }
-        trustPoll = Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1))
-                guard let self else { return }
-                guard map.isActive else { break }
-                if AXIsProcessTrusted() {
-                    isTrusted = true
-                    isRunning = engine.install()
-                    engine.setArmed(isRunning)
-                    break
-                }
-            }
-            self?.trustPoll = nil
+    private func permissionChanged(_ granted: Bool) {
+        if granted {
+            if map.isActive { start() }
+        } else {
+            engine.uninstall()
+            isRunning = false
         }
     }
 }
 
 // MARK: - Engine
 
-/// The button tap, on a thread of its own for the same reason as the scroll
-/// and Dock taps: a tap that waits on a busy main thread is torn down by the
-/// system.
+/// The button tap (see `EventTap`).
 ///
 /// The callback only reads two fields, asks `MouseButtonGate`, and hands the
-/// action to a queue. It never calls into the window server itself — a tap
-/// callback that does waits on the window server while the window server waits
-/// on it, and every display freezes.
+/// action to a queue; it never calls into the window server itself.
 final class MouseButtonEngine: @unchecked Sendable {
 
     private struct State {
@@ -126,74 +103,32 @@ final class MouseButtonEngine: @unchecked Sendable {
 
     private let state = OSAllocatedUnfairLock(initialState: State())
     private let actions = DispatchQueue(label: "com.aliakpoyraz.lithe.mouse.actions", qos: .userInteractive)
-    private var tap: CFMachPort?
-    private var thread: Thread?
+    private let tap = EventTap(name: "mousebuttons", events: [.otherMouseDown, .otherMouseUp, .otherMouseDragged])
 
     func setMap(_ map: MouseButtonMap) {
         state.withLock { $0.map = map }
     }
 
-    /// Installed once per launch; the switch arms and disarms it.
     func install() -> Bool {
-        if thread != nil { return tap != nil }
-        let created = DispatchSemaphore(value: 0)
-        let thread = Thread { [weak self] in
-            guard let self else { created.signal(); return }
-            let installed = installTap()
-            created.signal()
-            guard installed else { return }
-            CFRunLoopRun()
-        }
-        thread.name = "com.aliakpoyraz.lithe.mousebuttons"
-        thread.qualityOfService = .userInteractive
-        thread.start()
-        self.thread = thread
-
-        created.wait()
-        guard tap != nil else {
-            self.thread = nil
-            Log.scroll.error("mouse button tap could not be created")
-            return false
-        }
-        return true
+        tap.handler = { [unowned self] type, event in handle(type: type, event: event) }
+        return tap.install()
     }
 
     func setArmed(_ armed: Bool) {
-        guard let tap else { return }
         if !armed { state.withLock { $0.gate.reset() } }
-        CGEvent.tapEnable(tap: tap, enable: armed)
+        tap.setArmed(armed)
     }
 
-    private func installTap() -> Bool {
-        let mask = CGEventMask(1 << CGEventType.otherMouseDown.rawValue)
-            | CGEventMask(1 << CGEventType.otherMouseUp.rawValue)
-            | CGEventMask(1 << CGEventType.otherMouseDragged.rawValue)
-        let callback: CGEventTapCallBack = { _, type, event, userInfo in
-            guard let userInfo else { return Unmanaged.passUnretained(event) }
-            let engine = Unmanaged<MouseButtonEngine>.fromOpaque(userInfo).takeUnretainedValue()
-            return engine.handle(type: type, event: event)
-        }
-        guard let tap = CGEvent.tapCreate(
-            tap: .cgSessionEventTap,
-            place: .headInsertEventTap,
-            options: .defaultTap,
-            eventsOfInterest: mask,
-            callback: callback,
-            userInfo: Unmanaged.passUnretained(self).toOpaque()
-        ) else { return false }
-
-        let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
-        CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .commonModes)
-        CGEvent.tapEnable(tap: tap, enable: false)
-        self.tap = tap
-        return true
+    func uninstall() {
+        state.withLock { $0.gate.reset() }
+        tap.uninstall()
     }
 
     private func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
         // Re-armed every time, like the scroll tap: the callback is too small to
         // be the reason it timed out, and a dead tap is a dead button.
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-            if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+            tap.revive()
             return Unmanaged.passUnretained(event)
         }
 

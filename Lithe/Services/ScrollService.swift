@@ -1,5 +1,4 @@
 import AppKit
-import ApplicationServices
 import CoreGraphics
 import Foundation
 import LitheUI
@@ -44,7 +43,7 @@ final class ScrollService {
     /// Set while the event tap is installed and armed.
     private(set) var isRunning = false
     /// Accessibility permission. Without it macOS refuses to install the tap.
-    private(set) var isTrusted = AXIsProcessTrusted()
+    var isTrusted: Bool { AccessibilityAccess.shared.isGranted }
 
     /// Stored rather than read straight out of `UserDefaults` on each access:
     /// `@Observable` only tracks stored properties, and a computed one leaves the
@@ -81,7 +80,6 @@ final class ScrollService {
 
     private let defaults: UserDefaults
     private let engine = ScrollEngine()
-    private var trustPoll: Task<Void, Never>?
     private var screenObserver: (any NSObjectProtocol)?
 
     /// Shared for the same reason as `DisplayCenter.shared`: the scrolling
@@ -101,18 +99,20 @@ final class ScrollService {
         reversesHorizontal = defaults.bool(forKey: Self.reverseHorizontalKey)
         observeScreenChanges()
         engine.configure(configuration)
+        AccessibilityAccess.shared.register("scroll", .init(
+            isWanted: { [weak self] in self?.needsTap ?? false },
+            changed: { [weak self] in self?.permissionChanged($0) }
+        ))
         if needsTap { start() }
     }
 
     // MARK: Lifecycle
 
     /// Installs the tap. Silently does nothing without accessibility permission —
-    /// `requestPermission()` is what asks for it.
+    /// `AccessibilityAccess` calls again the moment it is granted.
     func start() {
-        isTrusted = AXIsProcessTrusted()
         guard isTrusted else {
             isRunning = false
-            pollForTrust()
             return
         }
         // Already armed: a second job joining the first changes the
@@ -130,26 +130,15 @@ final class ScrollService {
         // the grant stale — so a switch flipped twice must not create a second one.
         engine.setArmed(false)
         isRunning = false
-        trustPoll?.cancel()
-        trustPoll = nil
     }
 
-    /// Opens the system prompt. The permission is granted to the *signature*, so
-    /// an ad-hoc built Lithe has to be re-approved after every rebuild.
-    func requestPermission() {
-        // The constant itself is a mutable global as far as Swift 6 is concerned;
-        // its value has been this string since it was introduced.
-        isTrusted = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
-        if isTrusted {
+    private func permissionChanged(_ granted: Bool) {
+        if granted {
             if needsTap { start() }
         } else {
-            pollForTrust()
+            engine.uninstall()
+            isRunning = false
         }
-    }
-
-    func openAccessibilitySettings() {
-        let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
-        if let url { NSWorkspace.shared.open(url) }
     }
 
     // MARK: Internals
@@ -165,6 +154,7 @@ final class ScrollService {
     private func applyConfiguration() {
         engine.configure(configuration)
         if needsTap { start() } else { stop() }
+        AccessibilityAccess.shared.wantsChanged()
     }
 
     private func makeDisplayLink() -> CADisplayLink? {
@@ -187,26 +177,6 @@ final class ScrollService {
                 guard let self, self.isRunning else { return }
                 self.engine.replaceDisplayLink(self.makeDisplayLink())
             }
-        }
-    }
-
-    /// Granting accessibility sends no notification, so the only way to start the
-    /// moment the user flips the switch in System Settings is to look.
-    private func pollForTrust() {
-        guard trustPoll == nil else { return }
-        trustPoll = Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1))
-                guard let self else { return }
-                guard needsTap else { break }
-                if AXIsProcessTrusted() {
-                    isTrusted = true
-                    isRunning = engine.install(displayLink: makeDisplayLink())
-                    engine.setArmed(isRunning)
-                    break
-                }
-            }
-            self?.trustPoll = nil
         }
     }
 }
@@ -259,10 +229,7 @@ private final class ScrollEngine: NSObject, @unchecked Sendable {
 
     private let configuration = OSAllocatedUnfairLock(initialState: Configuration())
 
-    private var tap: CFMachPort?
-    private var runLoopSource: CFRunLoopSource?
-    private var tapRunLoop: CFRunLoop?
-    private var thread: Thread?
+    private let tap = EventTap(name: "scroll", events: [.scrollWheel])
 
     private var isArmed = false
     private var displayLink: CADisplayLink?
@@ -288,35 +255,12 @@ private final class ScrollEngine: NSObject, @unchecked Sendable {
         self.configuration.withLock { $0 = configuration }
     }
 
-    /// Installed once per launch. Tearing a tap down and creating another is what
-    /// re-triggers the permission alert, so the switch arms it instead.
     func install(displayLink link: CADisplayLink?) -> Bool {
-        if thread != nil { return tap != nil }
-
+        if tap.thread != nil { return true }
         displayLink = link
-        let created = DispatchSemaphore(value: 0)
-
-        let thread = Thread { [weak self] in
-            guard let self else { created.signal(); return }
-            let installed = installTap()
-            if installed { installClock() }
-            tapRunLoop = CFRunLoopGetCurrent()
-            created.signal()
-            guard installed else { return }
-            // Returns only when the run loop is stopped.
-            CFRunLoopRun()
-        }
-        thread.name = "com.aliakpoyraz.lithe.scroll"
-        thread.qualityOfService = .userInteractive
-        thread.start()
-        self.thread = thread
-
-        // The tap has to exist before the caller can report itself running, and
-        // creating it is the step that fails when permission was revoked.
-        created.wait()
-        guard tap != nil else {
-            self.thread = nil
-            Log.scroll.error("event tap could not be created")
+        tap.handler = { [unowned self] type, event in handle(type: type, event: event) }
+        guard tap.install(prepare: { [self] in installClock() }) else {
+            displayLink = nil
             return false
         }
         return true
@@ -325,10 +269,21 @@ private final class ScrollEngine: NSObject, @unchecked Sendable {
     /// Arms or disarms the installed tap. A disarmed tap sees no events at all, so
     /// the wheel goes back to the system's own handling with no cost.
     func setArmed(_ armed: Bool) {
-        guard let tap else { return }
-        CGEvent.tapEnable(tap: tap, enable: armed)
+        tap.setArmed(armed)
         isArmed = armed
         if !armed { settle() }
+    }
+
+    /// The permission was taken back. The clock lives on the tap's thread, so it
+    /// goes with it.
+    func uninstall() {
+        isArmed = false
+        tap.uninstall()
+        settle()
+        displayLink?.invalidate()
+        displayLink = nil
+        fallbackTimer?.invalidate()
+        fallbackTimer = nil
     }
 
     /// Swaps in a link built against the current screen arrangement.
@@ -336,38 +291,13 @@ private final class ScrollEngine: NSObject, @unchecked Sendable {
         guard let link else { return }
         let old = displayLink
         displayLink = link
-        perform(#selector(attach(_:)), on: thread ?? Thread.current, with: link, waitUntilDone: false)
+        perform(#selector(attach(_:)), on: tap.thread ?? Thread.current, with: link, waitUntilDone: false)
         old?.invalidate()
     }
 
     @objc private func attach(_ link: CADisplayLink) {
         link.isPaused = true
         link.add(to: .current, forMode: .common)
-    }
-
-    private func installTap() -> Bool {
-        let mask = CGEventMask(1 << CGEventType.scrollWheel.rawValue)
-        let callback: CGEventTapCallBack = { _, type, event, userInfo in
-            guard let userInfo else { return Unmanaged.passUnretained(event) }
-            let engine = Unmanaged<ScrollEngine>.fromOpaque(userInfo).takeUnretainedValue()
-            return engine.handle(type: type, event: event)
-        }
-
-        guard let tap = CGEvent.tapCreate(
-            tap: .cgSessionEventTap,
-            place: .headInsertEventTap,
-            options: .defaultTap,
-            eventsOfInterest: mask,
-            callback: callback,
-            userInfo: Unmanaged.passUnretained(self).toOpaque()
-        ) else { return false }
-
-        let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
-        CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .commonModes)
-        CGEvent.tapEnable(tap: tap, enable: false)
-        self.tap = tap
-        self.runLoopSource = source
-        return true
     }
 
     /// Playback runs off the display's own vertical sync. A free-running timer
@@ -391,10 +321,10 @@ private final class ScrollEngine: NSObject, @unchecked Sendable {
     // MARK: Tap callback
 
     private func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
-        // The system tears a tap down when it blocks; re-arming is the documented
-        // recovery and is why a hitch does not permanently kill the wheel.
+        // The system switches a tap off when it blocks; reviving it is why a
+        // hitch does not permanently kill the wheel.
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-            if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+            tap.revive()
             return nil
         }
         guard type == .scrollWheel, isArmed else { return Unmanaged.passUnretained(event) }

@@ -106,6 +106,7 @@ struct BrightnessSlider: View {
     /// The icon and read-out beside the track; off where a card already shows
     /// the level as a big number.
     var showsChrome = true
+    var disclosure: LitheSlider.Disclosure?
     private let brightness = BrightnessService.shared
 
     var body: some View {
@@ -124,7 +125,8 @@ struct BrightnessSlider: View {
             valueText: brightness.label(for: screen),
             isEnabled: level != nil,
             style: style,
-            showsValue: showsChrome
+            showsValue: showsChrome,
+            disclosure: disclosure
         )
     }
 
@@ -137,18 +139,25 @@ struct BrightnessSlider: View {
 
 /// The line under the slider, present only when there is something to say:
 /// that the picture is being darkened or lifted, that a lift ended on its own,
-/// or that this display has no backlight control and darkening is all there is.
+/// that a monitor went quiet, or that this display has no backlight control and
+/// darkening is all there is.
 struct BrightnessNote: View {
 
     let screen: ScreenInfo
     private let brightness = BrightnessService.shared
 
     var body: some View {
-        if brightness.backend(for: screen) == .software {
-            Text(L10n.t("brightness.softwareOnly"))
-                .font(LitheDesign.captionFont)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+        if brightness.blind.contains(screen.uuid), brightness.unanswered.contains(screen.uuid) {
+            line("brightness.blind", action: "brightness.blind.stop") { brightness.setBlind(false, for: screen) }
+        } else if brightness.unanswered.contains(screen.uuid) {
+            line("brightness.unanswered")
+        } else if brightness.backend(for: screen) == .software {
+            // Only a monitor on a cable can be asked anyway.
+            if screen.supportsDDC, DDCService.shared.isSupported {
+                line("brightness.noAnswer", action: "brightness.blind.try") { brightness.setBlind(true, for: screen) }
+            } else {
+                line("brightness.softwareOnly")
+            }
         } else if let level = brightness.level(for: screen), level < 0 {
             HStack(spacing: LitheDesign.s) {
                 Text(L10n.t("brightness.extra", Int((level / BrightnessService.lowest * 100).rounded())))
@@ -162,6 +171,21 @@ struct BrightnessNote: View {
         } else {
             XDRBoostNote(screen: screen)
         }
+    }
+
+    private func line(_ key: String, action: String? = nil, _ perform: @escaping () -> Void = {}) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: LitheDesign.s) {
+            Text(L10n.t(key))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if let action {
+                Spacer(minLength: 0)
+                Button(L10n.t(action), action: perform)
+                    .buttonStyle(.borderless)
+                    .fixedSize()
+            }
+        }
+        .font(LitheDesign.captionFont)
     }
 }
 

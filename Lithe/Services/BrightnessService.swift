@@ -62,6 +62,16 @@ final class BrightnessService {
         static let dim = "brightness.dimByUUID"
         /// The whole level for software-only displays, 0…100.
         static let soft = "brightness.softByUUID"
+        /// The backlight last sent to each monitor over DDC, 0…100: what to go
+        /// by when one stops answering.
+        static let sent = "brightness.ddcByUUID"
+        /// Monitors that never answer but may still obey; switched on by hand.
+        static let blind = "brightness.blindUUIDs"
+    }
+
+    /// Who moved a level. The schedule steps aside for a person, not for itself.
+    enum Source {
+        case person, schedule, profile
     }
 
     private(set) var backends: [String: Backend] = [:]
@@ -77,6 +87,17 @@ final class BrightnessService {
     /// Displays whose boost ended on its own, and why; shown under the slider
     /// until the level is touched again.
     private(set) var boostStops: [String: XDRBoost.Stop] = [:]
+    /// Monitors that did not answer this time: their level is the last one sent,
+    /// not one that was read.
+    private(set) var unanswered: Set<String> = []
+    private(set) var blind: Set<String>
+
+    /// Told about every change a person makes; see `ScheduleService`.
+    @ObservationIgnored var onTouched: ((String) -> Void)?
+    /// Told once the displays have said what they are set to.
+    @ObservationIgnored var onProbed: (() -> Void)?
+    /// Whether a level reached a monitor over DDC.
+    @ObservationIgnored var onWritten: ((String, Bool) -> Void)?
 
     @ObservationIgnored private var screens: [ScreenInfo] = []
     @ObservationIgnored private var probeTask: Task<Void, Never>?
@@ -93,8 +114,11 @@ final class BrightnessService {
         ])
         allowsBelowZero = defaults.bool(forKey: Key.allowsBelowZero)
         allowsAboveHundred = defaults.bool(forKey: Key.allowsAboveHundred)
-        floor = defaults.double(forKey: Key.floor)
+        // Read back as strictly as it is offered: a settings file can say anything.
+        let savedFloor = defaults.double(forKey: Key.floor)
+        floor = Self.floorChoices.contains(savedFloor) ? savedFloor : 0.3
         method = Method(rawValue: defaults.string(forKey: Key.method) ?? "") ?? .overlay
+        blind = Set(defaults.stringArray(forKey: Key.blind) ?? [])
 
         // The window server resets transfer tables on wake and on some mode
         // changes, so whatever was dimmed has to be dimmed again.
@@ -167,6 +191,8 @@ final class BrightnessService {
         var nextLevels: [String: Double] = [:]
         let dim = stored(Key.dim)
         let soft = stored(Key.soft)
+        var sent = stored(Key.sent)
+        var silent: Set<String> = []
         let capable = Set(screens.filter { XDRBoost.supports($0.displayID) }.map(\.uuid))
 
         for screen in screens {
@@ -177,9 +203,19 @@ final class BrightnessService {
                 hardware = percent(fromRaw: raw, screen)
                 nextLevels[screen.uuid] = restored(hardware: hardware, dim: dim[screen.uuid])
             } else if screen.supportsDDC, DDCService.shared.isSupported,
-                      let reading = await DDCService.shared.read(.brightness, from: screen.displayID) {
+                      let reading = await DDCService.shared.readPatiently(.brightness, from: screen.displayID) {
                 nextBackends[screen.uuid] = .ddc
                 hardware = Double(reading.percent)
+                sent[screen.uuid] = hardware
+                nextLevels[screen.uuid] = restored(hardware: hardware, dim: dim[screen.uuid])
+            } else if screen.supportsDDC, DDCService.shared.isSupported,
+                      let last = sent[screen.uuid] ?? (blind.contains(screen.uuid) ? 100 : nil) {
+                // It has answered before, so its silence is the cable's or the
+                // dock's. Writing usually still works; darkening the picture on
+                // top of a backlight that is there would be the wrong answer.
+                nextBackends[screen.uuid] = .ddc
+                silent.insert(screen.uuid)
+                hardware = last
                 nextLevels[screen.uuid] = restored(hardware: hardware, dim: dim[screen.uuid])
             } else {
                 nextBackends[screen.uuid] = .software
@@ -197,7 +233,10 @@ final class BrightnessService {
         backends = nextBackends
         levels = nextLevels
         boostCapable = capable
+        unanswered = silent
+        defaults.set(sent, forKey: Key.sent)
         reapply()
+        onProbed?()
     }
 
     private func restored(hardware: Double, dim: Double?) -> Double {
@@ -206,7 +245,7 @@ final class BrightnessService {
 
     // MARK: Changing
 
-    func setLevel(_ value: Double, for screen: ScreenInfo) {
+    func setLevel(_ value: Double, for screen: ScreenInfo, by source: Source = .person) {
         let backend = backends[screen.uuid] ?? .software
         let bounds = range(for: screen)
         let level = min(max(value, bounds.lowerBound), bounds.upperBound)
@@ -228,17 +267,43 @@ final class BrightnessService {
         XDRBoost.apply(level: level, to: screen)
         persist(level, for: screen.uuid, backend)
         updateWatch()
+        if source == .person { onTouched?(screen.uuid) }
     }
 
     /// One keyboard step, on the display the pointer is on.
-    func step(_ delta: Double) {
-        guard let screen = screenUnderPointer(), let level = levels[screen.uuid] else { return }
-        setLevel(level + delta, for: screen)
+    @discardableResult
+    func step(_ delta: Double) -> ScreenInfo? {
+        guard let screen = screenUnderPointer() else { return nil }
+        return step(delta, on: screen.uuid)
     }
 
-    func setLevelUnderPointer(_ level: Double) {
-        guard let screen = screenUnderPointer() else { return }
+    @discardableResult
+    func step(_ delta: Double, on uuid: String) -> ScreenInfo? {
+        guard let screen = screens.first(where: { $0.uuid == uuid }), let level = levels[uuid] else { return nil }
+        setLevel(level + delta, for: screen)
+        return screen
+    }
+
+    /// Sends brightness to a monitor that never answered. Nothing on the Mac can
+    /// tell whether it obeys, so the person looking at it decides.
+    func setBlind(_ on: Bool, for screen: ScreenInfo) {
+        if on {
+            blind.insert(screen.uuid)
+        } else {
+            blind.remove(screen.uuid)
+            var sent = stored(Key.sent)
+            sent[screen.uuid] = nil
+            defaults.set(sent, forKey: Key.sent)
+        }
+        defaults.set(blind.sorted(), forKey: Key.blind)
+        sync(screens)
+    }
+
+    @discardableResult
+    func setLevelUnderPointer(_ level: Double) -> ScreenInfo? {
+        guard let screen = screenUnderPointer() else { return nil }
         setLevel(level, for: screen)
+        return screen
     }
 
     /// Removes every darkening and every boost, and leaves the backlights where
@@ -248,6 +313,8 @@ final class BrightnessService {
     func resetDimming() {
         for screen in screens {
             guard let level = levels[screen.uuid] else { continue }
+            // Lifted by hand: the schedule must not lay it back a minute later.
+            if factor(for: screen) < 1 { onTouched?(screen.uuid) }
             if backends[screen.uuid] == .software {
                 levels[screen.uuid] = 100
                 persist(100, for: screen.uuid, .software)
@@ -373,11 +440,24 @@ final class BrightnessService {
     private func scheduleDDC(_ screen: ScreenInfo, percent: Int) {
         ddcTasks[screen.uuid]?.cancel()
         let displayID = screen.displayID
-        ddcTasks[screen.uuid] = Task {
+        let uuid = screen.uuid
+        ddcTasks[uuid] = Task {
             try? await Task.sleep(for: .milliseconds(80))
             guard !Task.isCancelled else { return }
-            await DDCService.shared.write(.brightness, percent: percent, to: displayID)
+            let ok = await DDCService.shared.write(.brightness, percent: percent, to: displayID)
+            guard !Task.isCancelled else { return }
+            onWritten?(uuid, ok)
         }
+    }
+
+    /// Whether a display macOS drives has been moved from where Lithe put it,
+    /// with the Mac's own keys or in Control Center. Automatic brightness moves
+    /// it too, and then nobody can tell the two apart.
+    func wasMoved(_ screen: ScreenInfo, from level: Double) -> Bool {
+        guard backends[screen.uuid] == .system, SystemBrightness.isAutomatic(screen.displayID) == false,
+              let raw = SystemBrightness.get(screen.displayID)
+        else { return false }
+        return abs(percent(fromRaw: raw, screen) - min(max(level, 0), 100)) > 3
     }
 
     /// While a system-driven display is darkened, the brightness keys still
@@ -415,6 +495,8 @@ final class BrightnessService {
             }
             levels[screen.uuid] = hardware
             persist(hardware, for: screen.uuid, .system)
+            // Somebody pressed the Mac's own key, unless macOS did it by itself.
+            if SystemBrightness.isAutomatic(screen.displayID) == false { onTouched?(screen.uuid) }
         }
         updateWatch()
     }
@@ -429,7 +511,9 @@ final class BrightnessService {
     // MARK: Persistence
 
     private func stored(_ key: String) -> [String: Double] {
-        defaults.dictionary(forKey: key) as? [String: Double] ?? [:]
+        (defaults.dictionary(forKey: key) as? [String: Double] ?? [:])
+            .filter { $0.value.isFinite }
+            .mapValues { min(max($0, Self.lowest), 100) }
     }
 
     private func persist(_ level: Double, for uuid: String, _ backend: Backend) {
@@ -443,6 +527,11 @@ final class BrightnessService {
             var dim = stored(Key.dim)
             dim[uuid] = min(level, 0)
             defaults.set(dim, forKey: Key.dim)
+        }
+        if backend == .ddc {
+            var sent = stored(Key.sent)
+            sent[uuid] = min(max(level, 0), 100)
+            defaults.set(sent, forKey: Key.sent)
         }
     }
 }

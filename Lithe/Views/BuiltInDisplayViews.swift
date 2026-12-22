@@ -11,19 +11,19 @@ import LitheUI
 struct BuiltInDisplaySettings: View {
 
     @Environment(DisplayCenter.self) private var center
-    private let builtIn = BuiltInDisplayService.shared
+    private let detached = DetachedDisplays.shared
     private let brightness = BrightnessService.shared
 
     var body: some View {
-        if builtIn.isRelevant(center.screens) {
+        if detached.isRelevant(center.screens) {
             LitheCard(L10n.t("builtin.section"), symbol: "laptopcomputer.slash", footer: L10n.t(footnoteKey)) {
                 LitheToggleRow(
                     L10n.t("builtin.off"),
                     isOn: Binding(
-                        get: { builtIn.isOff },
-                        set: { builtIn.setOff($0, screens: center.screens) }
+                        get: { detached.isBuiltInOff },
+                        set: { detached.setBuiltInOff($0, screens: center.screens) }
                     ),
-                    isEnabled: !(builtIn.isBusy || (!builtIn.isOff && !builtIn.canTurnOff(center.screens)))
+                    isEnabled: !(detached.isBusy || (!detached.isBuiltInOff && !detached.canTurnOffBuiltIn(center.screens)))
                 )
             }
         }
@@ -67,8 +67,8 @@ struct BuiltInDisplaySettings: View {
     }
 
     private var footnoteKey: String {
-        if builtIn.failed { return "builtin.failed" }
-        if !builtIn.isOff, let reason = builtIn.whyNot(center.screens) { return reason }
+        if detached.builtInFailed { return "builtin.failed" }
+        if !detached.isBuiltInOff, let reason = detached.whyNotBuiltIn(center.screens) { return reason }
         return "builtin.help"
     }
 }
@@ -80,25 +80,26 @@ struct BuiltInDisplaySettings: View {
 struct BuiltInDisplayPanelRow: View {
 
     @Environment(DisplayCenter.self) private var center
-    private let builtIn = BuiltInDisplayService.shared
+    private let detached = DetachedDisplays.shared
 
     var body: some View {
-        if builtIn.isOff || builtIn.canTurnOff(center.screens) {
+        if detached.isBuiltInOff || detached.canTurnOffBuiltIn(center.screens) {
             LitheSettingRow(L10n.t("builtin.off"), detail: detail) {
                 LitheSwitch(
                     Binding(
-                        get: { builtIn.isOff },
-                        set: { builtIn.setOff($0, screens: center.screens) }
+                        get: { detached.isBuiltInOff },
+                        set: { detached.setBuiltInOff($0, screens: center.screens) }
                     ),
-                    isEnabled: !builtIn.isBusy
+                    label: L10n.t("builtin.off"),
+                    isEnabled: !detached.isBusy
                 )
             }
         }
     }
 
     private var detail: String? {
-        if builtIn.failed { return L10n.t("builtin.failed") }
-        return builtIn.isOff ? L10n.t("builtin.detail.off") : nil
+        if detached.builtInFailed { return L10n.t("builtin.failed") }
+        return detached.isBuiltInOff ? L10n.t("builtin.detail.off") : nil
     }
 }
 

@@ -25,6 +25,8 @@ struct HealthView: View {
                 ForEach(fine) { row($0) }
             }
             .litheFullWidth()
+            ReportCard()
+                .litheFullWidth()
         }
         .onAppear {
             health.refresh()
@@ -59,6 +61,9 @@ struct HealthView: View {
                 Text(check.title)
                     .font(LitheDesign.bodyFont)
                 Text(check.detail).litheFootnote()
+                if check.showsAccessSteps {
+                    AccessSteps().padding(.top, LitheDesign.xs)
+                }
             }
 
             Spacer(minLength: LitheDesign.s)
@@ -86,6 +91,46 @@ struct HealthView: View {
         case .warning: return .warn
         case .problem: return .bad
         case .info: return .neutral
+        }
+    }
+}
+
+/// Something is wrong and none of the rows above says why: the state of this
+/// Mac as text, and the place to send it.
+private struct ReportCard: View {
+
+    @State private var message: String?
+    @State private var isBusy = false
+
+    var body: some View {
+        LitheCard(L10n.t("report.title"), symbol: "ladybug", footer: L10n.t("report.help")) {
+            HStack(spacing: LitheDesign.s) {
+                Button(L10n.t("report.issue")) {
+                    run(L10n.t("report.issue.done")) { await IssueReport.openIssue() }
+                }
+                .litheButtonStyle(prominent: true)
+                Button(L10n.t("report.copy")) {
+                    run(L10n.t("report.copy.done")) { await IssueReport.copy() }
+                }
+                .litheButtonStyle()
+                if isBusy { ProgressView().controlSize(.small) }
+                if let message { Text(message).litheFootnote() }
+                Spacer(minLength: 0)
+            }
+            .disabled(isBusy)
+            .padding(.vertical, LitheDesign.s)
+        }
+    }
+
+    /// Asking a monitor takes a moment, and one that does not answer takes
+    /// longer.
+    private func run(_ done: String, _ work: @escaping () async -> Void) {
+        isBusy = true
+        message = nil
+        Task {
+            await work()
+            isBusy = false
+            message = done
         }
     }
 }

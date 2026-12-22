@@ -43,19 +43,8 @@ struct MouseSection: View {
                 }
             }
 
-            if needsPermission {
-                LitheSettingRow(L10n.t("home.state.needsPermission")) {
-                    // One prompt covers both taps; each polls for the grant.
-                    Button(L10n.t("scroll.permission.grant")) { buttons.requestPermission() }
-                        .litheButtonStyle()
-                }
-                .foregroundStyle(LitheTone.warn.color)
-            }
+            // One notice covers every job of the two taps.
+            if scroll.needsTap || buttons.map.isActive { AccessNotice() }
         }
-    }
-
-    private var needsPermission: Bool {
-        let reverses = scroll.reversesVertical || scroll.reversesHorizontal
-        return (reverses && !scroll.isTrusted) || (buttons.map.isActive && !buttons.isTrusted)
     }
 }

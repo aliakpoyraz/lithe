@@ -90,11 +90,13 @@ public struct LitheSlider: View {
             }
         }
         .opacity(isEnabled ? 1 : 0.4)
-        .allowsHitTesting(isEnabled)
+        // A level nobody can set may still have something to open under it.
+        .allowsHitTesting(isEnabled || disclosure != nil)
         .accessibilityElement()
         .accessibilityLabel(label)
         .accessibilityValue(valueText)
         .accessibilityAdjustableAction { direction in
+            guard isEnabled else { return }
             let step = (range.upperBound - range.lowerBound) / 20
             switch direction {
             case .increment: value = min(value + step, range.upperBound)
@@ -145,7 +147,7 @@ public struct LitheSlider: View {
                         .frame(width: position)
                     if let boundary {
                         Hatch()
-                            .stroke(hatchColor, lineWidth: 1)
+                            .stroke(LitheDesign.hatch, lineWidth: 1)
                             .frame(width: boundary)
                     }
                     if let top {
@@ -198,7 +200,7 @@ public struct LitheSlider: View {
                 LitheDesign.wash
                 if let zeroFraction {
                     Hatch()
-                        .stroke(hatchColor, lineWidth: 1)
+                        .stroke(LitheDesign.hatch, lineWidth: 1)
                         .frame(width: width * zeroFraction)
                 }
                 if let ceilingFraction {
@@ -248,7 +250,7 @@ public struct LitheSlider: View {
                         // With something to open, a press waits to see whether
                         // it becomes a drag: a click opens, a drag sets.
                         if disclosure != nil && !isDragging {
-                            guard abs(drag.translation.width) > LitheDesign.xs else { return }
+                            guard isEnabled, abs(drag.translation.width) > LitheDesign.xs else { return }
                             isDragging = true
                         }
                         set(atFraction: drag.location.x / width)
@@ -274,10 +276,6 @@ public struct LitheSlider: View {
 
     private var barDimmed: Color {
         .white.opacity(colorScheme == .dark ? 0.32 : 0.5)
-    }
-
-    private var hatchColor: Color {
-        Color.primary.opacity(colorScheme == .dark ? 0.35 : 0.28)
     }
 
     /// The stretch above 100: warmer towards the end, because that is where
@@ -546,12 +544,14 @@ public struct LitheIconButton: View {
 }
 
 extension View {
-    /// A chip: a small glass capsule around a short label or a menu.
-    public func litheChip() -> some View {
+    /// A chip: a small glass capsule around a short label or a menu. Tinted
+    /// means it is the one in use, as with the round switches.
+    public func litheChip(isOn: Bool = false) -> some View {
         font(LitheDesign.smallFont)
-            .padding(.horizontal, LitheDesign.s)
+            .foregroundStyle(isOn ? Color.white : Color.primary)
+            .padding(.horizontal, isOn ? LitheDesign.m : LitheDesign.s)
             .frame(minHeight: LitheDesign.chipHeight)
-            .litheGlass(Capsule(), role: .control, interactive: true)
+            .litheGlass(Capsule(), role: isOn ? .tinted(LitheTone.accent.color) : .control, interactive: true)
     }
 
     /// A picker drawn as a pop-up button sized to its value.
@@ -731,6 +731,10 @@ public struct LitheSettingRow<Accessory: View, Control: View>: View {
         .padding(.vertical, LitheDesign.xs)
         .frame(minHeight: LitheDesign.rowHeight)
         .help(help)
+        // Named as a group, so a menu or a stepper with no words of its own is
+        // read out as part of the setting it belongs to.
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(title)
     }
 }
 
@@ -774,25 +778,28 @@ public struct LitheToggleRow: View {
 
     public var body: some View {
         LitheSettingRow(title, detail: detail, hint: hint, help: help) {
-            LitheSwitch(isOn, isEnabled: isEnabled)
+            LitheSwitch(isOn, label: title, isEnabled: isEnabled)
         }
         .opacity(isEnabled ? 1 : 0.55)
     }
 }
 
-/// A switch with no label of its own. Its size follows the surrounding
+/// A switch with no visible label of its own. Its size follows the surrounding
 /// `controlSize`: regular in the window, small in the panel.
 public struct LitheSwitch: View {
     private let isOn: Binding<Bool>
+    private let label: String
     private let isEnabled: Bool
 
-    public init(_ isOn: Binding<Bool>, isEnabled: Bool = true) {
+    /// - Parameter label: what it switches, for VoiceOver.
+    public init(_ isOn: Binding<Bool>, label: String, isEnabled: Bool = true) {
         self.isOn = isOn
+        self.label = label
         self.isEnabled = isEnabled
     }
 
     public var body: some View {
-        Toggle("", isOn: isOn)
+        Toggle(label, isOn: isOn)
             .labelsHidden()
             .toggleStyle(.switch)
             .disabled(!isEnabled)

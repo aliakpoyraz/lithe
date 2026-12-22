@@ -30,8 +30,11 @@ struct RootView: View {
     /// mixer. Closed each time the panel opens, like a subject: the mixer's
     /// meters tap every app that is playing.
     @State private var showsMixer = false
+    /// The other displays and the inputs, under the brightness slider.
+    @State private var showsDisplays = false
 
     private let layoutStore = PanelLayoutStore.shared
+    private let launch = Launch.shared
     private let audio = AudioService.shared
     private let caffeine = CaffeineService.shared
     private let presentation = PresentationMode.shared
@@ -40,7 +43,7 @@ struct RootView: View {
     private let health = HealthService.shared
     private let micLock = MicLockService.shared
     private let headsets = HeadsetService.shared
-    private let builtIn = BuiltInDisplayService.shared
+    private let detached = DetachedDisplays.shared
     private let updates = UpdateService.shared
     /// Observed, not just held: the DPI engine starting or stopping has to
     /// redraw its switch.
@@ -55,6 +58,9 @@ struct RootView: View {
             }
             if !editing, let version = updates.pendingVersion {
                 updateBanner(version)
+            }
+            if !editing, updates.pendingVersion == nil, let version = launch.unseenNews {
+                newsBanner(version)
             }
             if editing {
                 editor
@@ -73,15 +79,18 @@ struct RootView: View {
         .animation(LitheDesign.spring, value: editing)
         .onAppear {
             CommandPalette.shared.center = center
+            HUDService.shared.isPanelOpen = true
             // The backlight may have been moved with the keyboard since the
             // panel was last open.
             center.syncBrightness()
             health.refresh()
         }
         .onDisappear {
+            HUDService.shared.isPanelOpen = false
             editing = false
             subject = nil
             showsMixer = false
+            showsDisplays = false
         }
         .sheet(isPresented: $showingSaveSheet) {
             SaveProfileView()
@@ -97,6 +106,7 @@ struct RootView: View {
 
     private var home: some View {
         VStack(alignment: .leading, spacing: LitheDesign.m) {
+            PanelStatusLine()
             if center.screens.count > 1, layout.isVisible(.brightness) || layout.isVisible(.display) {
                 screenPicker
             }
@@ -139,17 +149,37 @@ struct RootView: View {
     private func slider(_ item: PanelItem) -> some View {
         switch item {
         case .brightness:
-            if let screen {
-                VStack(alignment: .leading, spacing: LitheDesign.xs) {
-                    BrightnessSlider(screen: screen, style: .capsule)
-                    BrightnessNote(screen: screen)
-                        .padding(.horizontal, LitheDesign.s)
-                }
-            }
+            if let screen { brightnessSlider(screen) }
         case .volume:
             volume
+        case .scenes:
+            PanelProfiles(say: say)
         default:
             EmptyView()
+        }
+    }
+
+    private func brightnessSlider(_ screen: ScreenInfo) -> some View {
+        let opens = BrightnessPanelDetails.hasContent(center.screens)
+        return VStack(alignment: .leading, spacing: LitheDesign.xs) {
+            BrightnessSlider(screen: screen, style: .capsule, disclosure: opens ? displaysDisclosure : nil)
+            BrightnessNote(screen: screen)
+                .padding(.horizontal, LitheDesign.s)
+            if opens, showsDisplays {
+                BrightnessPanelDetails(selected: screen)
+                    .padding(.top, LitheDesign.xs)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .animation(LitheDesign.spring, value: showsDisplays)
+    }
+
+    private var displaysDisclosure: LitheSlider.Disclosure {
+        .init(
+            isOpen: showsDisplays,
+            label: L10n.t(showsDisplays ? "panel.displays.hide" : "panel.displays.show")
+        ) {
+            showsDisplays.toggle()
         }
     }
 
@@ -161,7 +191,7 @@ struct RootView: View {
                 symbol: audio.volume < 0.01 ? "speaker.slash.fill" : "speaker.wave.2.fill",
                 label: L10n.t("tab.audio"),
                 valueText: "\(Int((audio.volume * 100).rounded()))",
-                isEnabled: audio.currentOutput != nil,
+                isEnabled: audio.canSetVolume,
                 style: .capsule,
                 disclosure: mixerDisclosure
             )
@@ -358,16 +388,16 @@ struct RootView: View {
             }
 
         case .builtInDisplayOff:
-            let usable = builtIn.isOff || builtIn.canTurnOff(center.screens)
+            let usable = detached.isBuiltInOff || detached.canTurnOffBuiltIn(center.screens)
             LitheQuickToggle(
                 L10n.t("quick.displayOff"),
                 symbol: "laptopcomputer.slash",
-                isOn: builtIn.isOff,
-                help: builtIn.whyNot(center.screens).map { L10n.t($0) } ?? L10n.t("builtin.off")
+                isOn: detached.isBuiltInOff,
+                help: detached.whyNotBuiltIn(center.screens).map { L10n.t($0) } ?? L10n.t("builtin.off")
             ) {
-                builtIn.setOff(!builtIn.isOff, screens: center.screens)
+                detached.setBuiltInOff(!detached.isBuiltInOff, screens: center.screens)
             }
-            .disabled(!usable || builtIn.isBusy)
+            .disabled(!usable || detached.isBusy)
             .opacity(usable ? 1 : 0.45)
 
         case .xdrBoost:
@@ -406,7 +436,7 @@ struct RootView: View {
     private func setDockMode(_ mode: DockLockService.Mode) {
         if mode != .off { UserDefaults.standard.set(mode.rawValue, forKey: "dockLastMode") }
         dockLock.mode = mode
-        if dockLock.isEnabled && !dockLock.isTrusted { dockLock.requestPermission() }
+        if dockLock.isEnabled && !dockLock.isTrusted { AccessibilityAccess.shared.request() }
         say(L10n.t("home.feedback.dockMode", L10n.t("dock.mode.\(mode.rawValue)")))
     }
 
@@ -839,6 +869,30 @@ struct RootView: View {
             Spacer(minLength: LitheDesign.s)
             Button(L10n.t("updates.install")) { updates.checkNow() }
                 .litheButtonStyle(prominent: true)
+        }
+        .padding(.horizontal, LitheDesign.m)
+        .padding(.vertical, LitheDesign.s)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .litheGroup()
+    }
+
+    // MARK: After an update
+
+    /// Sparkle installs without a word, so a new ability would go unnoticed.
+    /// One line, once; the cross is as good an answer as reading it.
+    private func newsBanner(_ version: String) -> some View {
+        HStack(spacing: LitheDesign.s) {
+            Image(systemName: "sparkles")
+                .font(LitheDesign.symbolFont)
+                .foregroundStyle(LitheTone.accent.color)
+                .accessibilityHidden(true)
+            Text(L10n.t("news.updated", version))
+                .font(LitheDesign.bodyFont)
+                .lineLimit(1)
+            Spacer(minLength: LitheDesign.s)
+            Button(L10n.t("news.show")) { LitheWindow.showNews() }
+                .litheButtonStyle()
+            LitheIconButton(systemName: "xmark", help: L10n.t("news.dismiss")) { launch.newsSeen() }
         }
         .padding(.horizontal, LitheDesign.m)
         .padding(.vertical, LitheDesign.s)

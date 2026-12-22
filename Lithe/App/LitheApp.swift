@@ -19,6 +19,9 @@ struct LitheApp: App {
     private let audio: AudioService
 
     init() {
+        // First of all: whether anything was here before is read from what the
+        // next line leaves behind.
+        Launch.shared.begin()
         // Before any service below reads a preference or a file: an existing
         // setup has to be in place by the time they look.
         Migration.runOnce()
