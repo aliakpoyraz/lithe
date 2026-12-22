@@ -157,7 +157,7 @@
           "name": "Güncellemeden sonra kaydırma ya da döşeme çalışmıyor.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Her sürüm aynı imzayı taşıdığı için izin güncellemeden sonra da korunur; kendi derlediğin sürüm farklı imzalanır ve izni yeniden ister. Lithe’yi Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler."
+            "text": "macOS’u güncellediysen iznin adı değişmiş ve yeniden verilmesi gerekiyor olabilir: 27.3’ten itibaren adı Sistem ve Uygulama Korumasını Geçersiz Kılma ve yalnız seçili uygulamalara verilmesi yetmez. Sağlık sayfası kendi sürümünün adımlarını gösterir. Lithe’yi kendin derlediysen, izin uygulamanın imzasına bağlı olduğu için her yeni derlemede yeniden istenir: Lithe’yi Sistem Ayarları → Gizlilik ve Güvenlik altındaki o listeden kaldırıp yeniden ekle. Yayımlanan sürümler hep aynı imzayı taşır ve izni korur."
           }
         },
         {
@@ -255,7 +255,7 @@
   <article class="doc">
     <h1 class="doc__title">Lithe belgeleri</h1>
     <p class="lead">Lithe’yi nasıl kuracağın, her parçasının ne yaptığı ve perde arkasında nasıl çalıştığı.</p>
-    <p class="fine">Lithe <span data-version>1.0.1</span>, <time data-released datetime="2026-12-19">19 Aralık 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.0.1">Sürüm notları</a> · Sayfa güncellemesi: <time datetime="2026-12-19">19 Aralık 2026</time></p>
+    <p class="fine">Lithe <span data-version>1.2.0</span>, <time data-released datetime="2026-12-22">22 Aralık 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.2.0">Sürüm notları</a> · Sayfa güncellemesi: <time datetime="2026-12-19">19 Aralık 2026</time></p>
 
     <!-- ========== Getting started ========== -->
 
@@ -326,6 +326,9 @@ cd lithe
       <li><strong>Kablonun ne taşıdığını gör.</strong> Renk biçimi ve bit derinliği, örneğin <code>10-bit YCbCr 4:2:2</code>; bağlantı 4:2:2’ye düştüğünde uyarı.</li>
       <li><strong>Kapak açıkken dahili ekranı kapat.</strong> MacBook yanında açık dururken harici monitörde çalış, kendi ekranı karanlıkta kalsın.</li>
       <li><strong>Her masaya bir profil.</strong> Modlar, ses çıkışı ve DPI, bağlı ekran takımına göre kaydedilir; o takım yeniden bağlanınca kendiliğinden uygulanır.</li>
+      <li><strong>Monitörün girişini değiştir.</strong> Panelden ya da <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd> ile HDMI, DisplayPort ve USB-C arasında geç; DDC’ye yanıt veren monitörlerde. Adları ve kodları sen düzenlersin.</li>
+      <li><strong>Ekranlar koyduğun yerde kalır.</strong> Uyku ya da yeniden takılan kablo dizilimi karıştırırsa Lithe geri koyar.</li>
+      <li><strong>Monitörü döndür</strong> ya da kablosunu çekmeden kullanımdan çıkar.</li>
       <li>Her mod için yenileme hızı, tek anahtarla yüksek yenileme ve 60 Hz arasında geçiş.</li>
     </ul>
 
@@ -342,6 +345,8 @@ cd lithe
     <ul>
       <li><strong>Sıfırın altı.</strong> Arka ışık en düşüğe indikten sonra görüntünün kendisi kararır; en düşük ayarı bile gece fazla parlak kalan monitör için. Seçtiğin sınırın altına hiç inmez.</li>
       <li><strong>XDR’de %100’ün üstü.</strong> MacBook Pro’nun Liquid Retina XDR’si gibi HDR payı olan ekranlarda kaydırıcı güneşli odalar için %150’ye uzanır.</li>
+      <li><strong>Klavyenin kendi tuşları.</strong> Parlaklık tuşları imlecin altındaki harici monitörü ayarlar; ses tuşları, ses monitörün hoparlöründen çıkarken onu.</li>
+      <li><strong>Güne uyan parlaklık.</strong> Gün doğumunda, gün batımında ve seçtiğin saatlerde birer seviye. Şehri listeden seçersin, konum izni istemez.</li>
       <li>Kısayollar odaktaki ekranı değil, imlecin altındaki ekranı ayarlar.</li>
     </ul>
 
@@ -416,6 +421,8 @@ cd lithe
       <li><strong>Sağlık.</strong> “Bu neden çalışmıyor?” sorusunun tek sayfalık cevabı: eksik bir izin, 4:2:2’de çalışan bir bağlantı, başka bir uygulamanın kaptığı bir kısayol. Her satırda onu düzelten düğme var.</li>
       <li><strong>Komut paleti.</strong> Her yerden <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd>, sonra istediğin ayarın adını yaz.</li>
       <li><strong>Senin panelin, senin sıran.</strong> Menü çubuğu panelindeki denetimleri ekle, çıkar, sürükle.</li>
+      <li><strong>Ekranda yanıt.</strong> Klavyeden değiştirdiğin şey ekranın altında kısa süre görünür.</li>
+      <li><strong>Ayarların tek dosyada.</strong> Tercihleri, kısayolları ve profilleri dışa aktar, başka bir Mac’te içe aktar.</li>
     </ul>
 
     <!-- ========== Shortcuts ========== -->
@@ -430,6 +437,7 @@ cd lithe
         <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>H</kbd></td><td>Son kulaklığı bağla ya da ayır</td></tr>
         <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> <kbd>↓</kbd></td><td>İmlecin altındaki ekranın parlaklığı</td></tr>
         <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd></td><td>Ek karartmayı ve XDR artışını kaldır</td></tr>
+        <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd></td><td>Monitörün sonraki girişi</td></tr>
         <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd> <kbd>→</kbd></td><td>Pencereyi sola ya da sağa yerleştir</td></tr>
         <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd> <kbd>↓</kbd></td><td>Üst ya da alt yarı</td></tr>
         <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>C</kbd></td><td>Ortala</td></tr>
@@ -445,7 +453,7 @@ cd lithe
     <div class="table"><table>
       <thead><tr><th>İzin</th><th>Ne için</th></tr></thead>
       <tbody>
-        <tr><td>Erişilebilirlik</td><td>Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu</td></tr>
+        <tr><td>Erişilebilirlik</td><td>Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu, klavye tuşlarının monitörde çalışması. macOS 27’de adı Aygıt Denetimi ve Veri Erişimi, 27.3’te Sistem ve Uygulama Korumasını Geçersiz Kılma</td></tr>
         <tr><td>Bluetooth</td><td>Kulaklıkları listelemek ve bağlamak; Ses sayfasındaki bir düğmeden istenir</td></tr>
         <tr><td>Ses kaydı</td><td>Uygulama başına ses mikseri</td></tr>
         <tr><td>Konum</td><td>Wi-Fi adını okumak, yalnızca bir ağ kuralı onu kullanıyorsa</td></tr>
@@ -458,10 +466,10 @@ cd lithe
     <h2 id="safety"><a href="#safety">Geri alınabilsin diye yapıldı</a></h2>
     <p>Lithe, macOS’un yanlış dokunulunca Mac’i kötü durumda bırakabilecek köşelerine uzanıyor. Bu yüzden her birinin bir dönüş yolu var.</p>
     <ul>
-      <li>macOS’un doğrulamadığı <strong>ekran modları</strong>, tutmayı seçmezsen 15 saniye sonra geri döner.</li>
+      <li>macOS’un doğrulamadığı <strong>ekran modları</strong>, tutmayı seçmezsen 15 saniye sonra geri döner. Yeni bir döndürme de öyle.</li>
       <li><strong>Karartma</strong> seçtiğin sınırın altına inmez, <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd> ile kalkar, Lithe kapanır ya da çökerse kendiliğinden gider.</li>
       <li><strong>XDR parlaklığı</strong> pil azaldığında ya da Mac ısındığında %100’e iner ve diske hiç yazılmaz.</li>
-      <li><strong>Yanan son ekran</strong> asla kapatılmaz. Kapatılan dahili ekran, Lithe kapanınca da çöktükten sonra da geri açılır.</li>
+      <li><strong>Yanan son ekran</strong> asla kapatılmaz. Kapatılan ekran, Lithe kapanınca da çöktükten sonra da geri açılır.</li>
       <li><strong>Kapak kapalıyken uyanık tutma</strong>, küçük bir root bekçisiyle korunur: Lithe giderse ya da pil eşiğin altına inerse normal uyku geri gelir.</li>
       <li><strong>Temizlik</strong> dosyaları silmez, Çöp Sepeti’ne taşır. Finder’daki <em>Geri Koy</em> işi geri alır.</li>
       <li><strong>Sistem vekil ayarı</strong> Lithe kapanınca eski hâline döner.</li>
@@ -491,7 +499,8 @@ cd lithe
     <p>İki nedeni de Ekranlar sayfası gösterir. Ya mod kesirli bir ölçektir (<em>ölçekli · yumuşak</em> etiketli: bir <em>temiz 2×</em> seç), ya da kablo bağlantısı YCbCr 4:2:2’ye düşmüştür. Bunu hiçbir yazılım değiştiremez; monitörün kendi menüsünü, başka bir kabloyu ya da başka bir girişi dene. Ayrıntılar <a href="#pixel-grid">piksel ızgarası denetimi</a> ve <a href="#cable-signal">kablo sinyali göstergesi</a> bölümlerinde.</p>
 
     <h3 id="faq-accessibility"><a href="#faq-accessibility">Güncellemeden sonra kaydırma ya da döşeme çalışmıyor.</a></h3>
-    <p>macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Her sürüm aynı imzayı taşıdığı için izin güncellemeden sonra da korunur; kendi derlediğin sürüm farklı imzalanır ve izni yeniden ister. Lithe’yi <strong>Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik</strong> altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler.</p>
+    <p>macOS’u güncellediysen iznin adı değişmiş ve yeniden verilmesi gerekiyor olabilir: 27.3’ten itibaren adı <strong>Sistem ve Uygulama Korumasını Geçersiz Kılma</strong> ve yalnız seçili uygulamalara verilmesi yetmez. Sağlık sayfası kendi sürümünün adımlarını gösterir.</p>
+    <p>Lithe’yi kendin derlediysen, izin uygulamanın imzasına bağlı olduğu için her yeni derlemede yeniden istenir: Lithe’yi <strong>Sistem Ayarları → Gizlilik ve Güvenlik</strong> altındaki o listeden kaldırıp yeniden ekle. Yayımlanan sürümler hep aynı imzayı taşır ve izni korur.</p>
 
     <h3 id="faq-uninstall"><a href="#faq-uninstall">Nasıl kaldırırım?</a></h3>
     <p>Lithe’den çık ve Çöp Sepeti’ne taşı. Lithe kapanırken sistem vekil ayarını geri koyar, geride çalışan bir şey kalmaz. Tertemiz bir başlangıç için <code>~/Library/Application Support</code> altındaki klasörünü de sil.</p>
@@ -591,7 +600,7 @@ SkyLight     :  304 modes, including 2560 × 1440 HiDPI (5120 × 2880 px) at 180
     <p>Bluetooth kulaklık bağlanınca macOS girişi onun mikrofonuna alır; bu da kulaklığı headset profiline zorlar ve çalan sesi telefon kalitesine düşürür. Lithe yalnızca otomatik geçişi, yani cihaz geldikten sonraki 3 saniye içinde olanı geri alır. Lithe’de ya da Sistem Ayarları’nda kendin yaptığın seçim, o cihaz bağlı kaldığı sürece korunur. Tercih edilen bir mikrofon ayarlanmamışsa kilit hiçbir şey yapmaz. Karar mantığı test edilmiş bir modeldir: <code>MicLockPolicy</code>.</p>
 
     <h3 id="smooth-scrolling"><a href="#smooth-scrolling">Akıcı kaydırma</a></h3>
-    <p>Varsayılan olarak kapalıdır. Kaydırma tekerleğini okumak bir olay dinleyicisi (event tap) demek, olay dinleyicisi de Erişilebilirlik izni demek.</p>
+    <p>Varsayılan olarak kapalıdır. Kaydırma tekerleğini okumak bir olay dinleyicisi (event tap) demek, olay dinleyicisi de izin demek: Erişilebilirlik, macOS 27’deki adıyla Aygıt Denetimi ve Veri Erişimi, 27.3’te Sistem ve Uygulama Korumasını Geçersiz Kılma.</p>
     <p>Tekerleğin bir çentiğindeki tek sıçramanın yerine aynı mesafeyi sonraki karelere yayar ve ekranın kendi dikey eşitlemesine göre oynatır. Hissi doğru kılan dört ayrıntı var: bir çentiğin ne kadar yol alacağına bir alt sınır, tek bir sönüm yerine iki aşamalı bir filtre, hareketin kendi olayının imlecin altındaki sürece yeniden gönderilmesi ve kaydırma evrelerinin hiç kullanılmaması (bunlar uygulamaların üstüne ikinci bir eylemsizlik katmanı eklemesine yol açar).</p>
     <p>Trackpad ve Magic Mouse olayları doğrudan geçer. Onlar zaten piksel piksel kaydırır; yeniden canlandırmak sürücünün kendi eylemsizliğiyle çatışırdı.</p>
     <p>Aynı dinleyici, yumuşatmadan önce tekerleğin yönünü dikeyde ya da yatayda ters çevirir; böylece fare ve trackpad farklı yönlerde kaydırabilir. Fare tuşları kendi iş parçacığındaki ayrı bir oturum dinleyicisinde çalışır: geri çağrı yalnızca olayı okuyup eylemi kuyruğa alır, eşlenmiş bir tuşun basma, sürükleme ve bırakma olayları da tek bir birim olarak yutulur.</p>
@@ -701,11 +710,11 @@ for p in Packages/*/; do (cd "$p" &amp;&amp; swift test); done</code></pre><butt
       <li>Metinler <code>tr.lproj</code> ve <code>en.lproj</code> içinde durur; her anahtar ikisinde de bulunmalı.</li>
       <li>Görsel dil, UI paketinin tasarım dosyasındaki bir avuç kuraldan ibarettir: renk konuyu değil durumu anlatır, boşluk ve yazı tek bir ölçekten gelir, her seçim türünün tek bir denetimi vardır. <code>scripts/check-design.sh</code> ölçeğin dışına çıkan bir görünümü yakalar ve CI’da derlemeden önce çalışır.</li>
       <li>CI her push’ta derler ve çevrimdışı testleri çalıştırır.</li>
-      <li>Yerel derlemeler ad hoc imzalanır ve macOS Erişilebilirlik iznini imzaya bağlar; bu yüzden her yeniden derlemede izin, yeniden verilene kadar kaybolur.</li>
+      <li>Yerel derlemeler ad hoc imzalanır ve macOS olay dinleme iznini imzaya bağlar; bu yüzden her yeniden derlemede izin, yeniden verilene kadar kaybolur.</li>
     </ul>
 
     <h3 id="not-included"><a href="#not-included">Bilerek dışarıda kalanlar</a></h3>
-    <p>Ek ekran olarak sanal ekranlar (Lithe sanal ekranı yalnızca HiDPI elde etmek için kullanır), renk sıcaklığı, ICC profili değiştirme, çentik gizleme, parlaklık tuşlarını (F1/F2) yakalama (Lithe bunun yerine parlaklığa kendi kısayolunu verir), yalnızca root ile çalışan DPI teknikleri (sahte TTL, desync) ve “RAM boşalt” türünden sahte hızlandırmalar.</p>
+    <p>Ek ekran olarak sanal ekranlar (Lithe sanal ekranı yalnızca HiDPI elde etmek için kullanır), renk sıcaklığı, ICC profili değiştirme, çentik gizleme, kablonun renk biçimini zorlama, yalnızca root ile çalışan DPI teknikleri (sahte TTL, desync) ve “RAM boşalt” türünden sahte hızlandırmalar.</p>
 
     <!-- ========== Maker ========== -->
 

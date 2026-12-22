@@ -176,7 +176,7 @@
     <nav class="fine crumbs" aria-label="Sayfa yolu"><a href="../../">Lithe</a> / <a href="../">Rehberler</a></nav>
     <h1 class="doc__title">MacBook’un kapağı kapalıyken harici monitör neden bulanık?</h1>
     <p class="lead">MacBook’un kapağını kapatıp harici monitörle çalışınca macOS bir saniye önce kullandığı HiDPI (Retina) modunu listeden çekebilir; yazılar yumuşar ve Sistem Ayarları’nda bunu geri getirmenin yolu yoktur. Ücretsiz bir menü çubuğu uygulaması olan Lithe for Mac, o modu pencere sunucusunun kendi listesinde bulur ve yeniden uygular.</p>
-    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.0.1</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
+    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.2.0</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
 
     <h2 id="why"><a href="#why">Neden oluyor</a></h2>
     <p>Sistem Ayarları yalnızca IOKit’in “safe” bayrağını taşıyan modları gösterir; <code>CGDisplayCopyAllDisplayModes</code> da bu listeyi döndürür. Pencere sunucusu SkyLight daha uzun bir liste tutar ve kapağı kapalı bir MacBook’ta geri tuttuğu modlar, tam da işe yarayanlardır. Kapağı kapalı bir MacBook Pro’ya bağlı 27 inç 1440p bir monitörde ölçüldü:</p>

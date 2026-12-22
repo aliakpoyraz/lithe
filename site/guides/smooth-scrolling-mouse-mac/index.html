@@ -98,7 +98,7 @@
           "name": "Scrolling stopped working after an update. What should I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "macOS ties the Accessibility grant to the app’s signature. Releases carry the same one, but a build of your own is signed differently. Remove Lithe under System Settings → Privacy & Security → Accessibility with the minus button and add it again with the plus button. The Health page flags this for you."
+            "text": "If you updated macOS, the permission may have a new name and need giving again: from macOS 27.3 it is System & App Protection Override, and access to a few chosen apps is not enough. A build of your own also needs it again, because the grant is tied to the app’s signature. The Health page shows the steps for your version."
           }
         },
         {
@@ -176,11 +176,11 @@
     <nav class="fine crumbs" aria-label="Breadcrumb"><a href="../../">Lithe</a> / <a href="../">Guides</a></nav>
     <h1 class="doc__title">How do I get smooth scrolling with a mouse wheel on a Mac?</h1>
     <p class="lead">A mouse wheel on macOS scrolls in whole lines, one jump per detent, and its direction is tied to the trackpad’s. Lithe for Mac, a free menu bar app, spreads each detent over the next frames on the display’s own refresh, and reverses the wheel on its own while the trackpad keeps natural scrolling.</p>
-    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.0.1</span> · macOS 14 Sonoma or later on Apple Silicon</p>
+    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.2.0</span> · macOS 14 Sonoma or later on Apple Silicon</p>
 
     <h2 id="why"><a href="#why">Why it happens</a></h2>
     <p>Trackpads scroll in pixels; a mouse wheel sends one jump per detent. Lithe replaces that single jump with the same distance spread over the next frames, played back on the display’s own vertical sync. Four details make it feel right: a floor under how far one detent travels, a two-stage filter rather than a single decay, the gesture’s own event reposted to the process under the pointer, and no scroll phases, which would make apps add a second layer of inertia.</p>
-    <p>Trackpads and the Magic Mouse pass straight through. Reading the wheel takes an event tap, and an event tap takes Accessibility permission.</p>
+    <p>Trackpads and the Magic Mouse pass straight through. Reading the wheel takes an event tap, and an event tap needs a permission.</p>
 
     <h2 id="macos"><a href="#macos">What macOS offers on its own</a></h2>
     <p>System Settings → Mouse has a scrolling speed and a Natural scrolling switch, but nothing that smooths the wheel’s detents. The natural scrolling setting is shared with the trackpad, so reversing the wheel reverses the trackpad too.</p>
@@ -189,7 +189,7 @@
     <ol>
       <li>Install Lithe with Homebrew (<code>brew install --cask aliakpoyraz/tap/lithe</code>), or download it from GitHub Releases and move it to Applications. Lithe lives in the menu bar.</li>
       <li>Choose <strong>Open Lithe</strong>, go to <strong>Desktop</strong> and turn on <strong>Smooth mouse scrolling</strong>. It is off by default.</li>
-      <li>Grant Accessibility permission when Lithe asks for it.</li>
+      <li>Give the permission Lithe asks for: Accessibility, called Device Control and Data Access in macOS 27 and System &amp; App Protection Override in 27.3.</li>
       <li>To flip only the wheel, turn on <strong>Reverse vertical scrolling</strong> or <strong>Reverse horizontal scrolling</strong>; the trackpad and Magic Mouse keep the system direction.</li>
       <li>Toggle smooth scrolling any time from the panel.</li>
     </ol>
@@ -207,7 +207,7 @@
     <h3 id="faq-1"><a href="#faq-1">Does it change my trackpad or Magic Mouse?</a></h3>
     <p>No. They pass straight through: they already scroll in pixels, and re-animating them would fight the driver’s own inertia.</p>
     <h3 id="faq-2"><a href="#faq-2">Scrolling stopped working after an update. What should I do?</a></h3>
-    <p>macOS ties the Accessibility grant to the app’s signature. Releases carry the same one, but a build of your own is signed differently. Remove Lithe under <strong>System Settings → Privacy &amp; Security → Accessibility</strong> with the minus button and add it again with the plus button. The Health page flags this for you.</p>
+    <p>If you updated macOS, the permission may have a new name and need giving again: from macOS 27.3 it is <strong>System &amp; App Protection Override</strong>, and access to a few chosen apps is not enough. A build of your own also needs it again, because the grant is tied to the app’s signature. The Health page shows the steps for your version.</p>
     <h3 id="faq-3"><a href="#faq-3">Can the extra mouse buttons do more?</a></h3>
     <p>Yes. Middle, back and forward can trigger Back, Forward, Mission Control, App Exposé, Launchpad or Show Desktop.</p>
 

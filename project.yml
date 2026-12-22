@@ -99,10 +99,10 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aliakpoyraz.lithe
         PRODUCT_NAME: Lithe
-        MARKETING_VERSION: "1.0.1"
+        MARKETING_VERSION: "1.2.0"
         # Sparkle compares this one, not the marketing version: it has to go up
         # with every release.
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "3"
         SWIFT_VERSION: "6.0"
         SWIFT_STRICT_CONCURRENCY: minimal
         SWIFT_OBJC_BRIDGING_HEADER: Lithe/Bridging/Lithe-Bridging-Header.h

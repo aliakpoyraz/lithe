@@ -176,7 +176,7 @@
     <nav class="fine crumbs" aria-label="Breadcrumb"><a href="../../">Lithe</a> / <a href="../">Guides</a></nav>
     <h1 class="doc__title">Why is my external monitor blurry with the MacBook lid closed?</h1>
     <p class="lead">When you close a MacBook’s lid to drive an external monitor, macOS can withdraw the HiDPI (Retina) mode it was using a second earlier, so text turns soft, and System Settings has no way to bring it back. Lithe for Mac, a free menu bar app, finds that mode in the window server’s own list and applies it again.</p>
-    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.0.1</span> · macOS 14 Sonoma or later on Apple Silicon</p>
+    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.2.0</span> · macOS 14 Sonoma or later on Apple Silicon</p>
 
     <h2 id="why"><a href="#why">Why it happens</a></h2>
     <p>System Settings shows only the display modes that carry IOKit’s “safe” flag, the list <code>CGDisplayCopyAllDisplayModes</code> returns. SkyLight, the window server, keeps a longer list, and the modes it withholds on a MacBook with its lid closed are the ones worth having. Measured on a MacBook Pro driving a 27-inch 1440p monitor with the lid closed:</p>

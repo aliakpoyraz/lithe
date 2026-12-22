@@ -98,7 +98,7 @@
           "name": "Güncellemeden sonra kaydırma çalışmıyor. Ne yapmalıyım?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Sürümler aynı imzayı taşır, ama kendi derlediğin sürüm farklı imzalanır. Lithe’yi Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler."
+            "text": "macOS’u güncellediysen iznin adı değişmiş ve yeniden verilmesi gerekiyor olabilir: 27.3’ten itibaren adı Sistem ve Uygulama Korumasını Geçersiz Kılma ve yalnız seçili uygulamalara verilmesi yetmez. Kendi derlediğin sürüm de izni yeniden ister, çünkü izin uygulamanın imzasına bağlıdır. Sağlık sayfası kendi sürümünün adımlarını gösterir."
           }
         },
         {
@@ -176,11 +176,11 @@
     <nav class="fine crumbs" aria-label="Sayfa yolu"><a href="../../">Lithe</a> / <a href="../">Rehberler</a></nav>
     <h1 class="doc__title">Mac’te fare tekerleğiyle akıcı kaydırma nasıl yapılır?</h1>
     <p class="lead">macOS’ta fare tekerleği satır satır, her çentikte bir sıçramayla kayar ve yönü trackpad’inkine bağlıdır. Ücretsiz bir menü çubuğu uygulaması olan Lithe for Mac her çentiği ekranın kendi yenileme hızında sonraki karelere yayar ve tekerleğin yönünü tek başına çevirir; trackpad doğal kaydırmada kalır.</p>
-    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.0.1</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
+    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.2.0</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
 
     <h2 id="why"><a href="#why">Neden oluyor</a></h2>
     <p>Trackpad piksel piksel kaydırır; fare tekerleği her çentikte bir sıçrama gönderir. Lithe o tek sıçramanın yerine aynı mesafeyi sonraki karelere yayar ve ekranın kendi dikey eşitlemesine göre oynatır. Hissi doğru kılan dört ayrıntı var: bir çentiğin ne kadar yol alacağına bir alt sınır, tek bir sönüm yerine iki aşamalı bir filtre, hareketin kendi olayının imlecin altındaki sürece yeniden gönderilmesi ve uygulamaların üstüne ikinci bir eylemsizlik eklemesine yol açan kaydırma evrelerinin hiç kullanılmaması.</p>
-    <p>Trackpad ve Magic Mouse olayları doğrudan geçer. Tekerleği okumak bir olay dinleyicisi ister, olay dinleyicisi de Erişilebilirlik izni.</p>
+    <p>Trackpad ve Magic Mouse olayları doğrudan geçer. Tekerleği okumak bir olay dinleyicisi ister, olay dinleyicisi de izin.</p>
 
     <h2 id="macos"><a href="#macos">macOS’un kendi yolu</a></h2>
     <p>Sistem Ayarları → Fare bölümünde kaydırma hızı ve Doğal kaydırma anahtarı var, ama tekerleğin çentiklerini yumuşatan bir şey yok. Doğal kaydırma ayarı trackpad’le ortak; tekerleği ters çevirmek trackpad’i de ters çevirir.</p>
@@ -189,7 +189,7 @@
     <ol>
       <li>Lithe’yi Homebrew ile kur (<code>brew install --cask aliakpoyraz/tap/lithe</code>) ya da GitHub Releases’tan indirip Uygulamalar klasörüne taşı. Lithe menü çubuğunda yaşar.</li>
       <li><strong>Lithe’yi Aç</strong> deyip <strong>Masaüstü</strong> sayfasına geç ve <strong>Kesintisiz fare kaydırması</strong> anahtarını aç. Varsayılan olarak kapalıdır.</li>
-      <li>Lithe isteyince Erişilebilirlik iznini ver.</li>
+      <li>Lithe’nin istediği izni ver: Erişilebilirlik, macOS 27’deki adıyla Aygıt Denetimi ve Veri Erişimi, 27.3’te Sistem ve Uygulama Korumasını Geçersiz Kılma.</li>
       <li>Yalnızca tekerleği çevirmek için <strong>Dikey kaydırmayı ters çevir</strong> ya da <strong>Yatay kaydırmayı ters çevir</strong> anahtarını aç; trackpad ve Magic Mouse sistemin yönünde kalır.</li>
       <li>Akıcı kaydırmayı istediğin an panelden aç ya da kapat.</li>
     </ol>
@@ -207,7 +207,7 @@
     <h3 id="faq-1"><a href="#faq-1">Trackpad’imi ya da Magic Mouse’u değiştirir mi?</a></h3>
     <p>Hayır. Onlar doğrudan geçer: zaten piksel piksel kaydırırlar ve onları yeniden canlandırmak sürücünün kendi eylemsizliğiyle çatışırdı.</p>
     <h3 id="faq-2"><a href="#faq-2">Güncellemeden sonra kaydırma çalışmıyor. Ne yapmalıyım?</a></h3>
-    <p>macOS Erişilebilirlik iznini uygulamanın imzasına bağlar. Sürümler aynı imzayı taşır, ama kendi derlediğin sürüm farklı imzalanır. Lithe’yi <strong>Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik</strong> altından eksi düğmesiyle kaldır, sonra artı düğmesiyle yeniden ekle. Sağlık sayfası bunu senin için işaretler.</p>
+    <p>macOS’u güncellediysen iznin adı değişmiş ve yeniden verilmesi gerekiyor olabilir: 27.3’ten itibaren adı <strong>Sistem ve Uygulama Korumasını Geçersiz Kılma</strong> ve yalnız seçili uygulamalara verilmesi yetmez. Kendi derlediğin sürüm de izni yeniden ister, çünkü izin uygulamanın imzasına bağlıdır. Sağlık sayfası kendi sürümünün adımlarını gösterir.</p>
     <h3 id="faq-3"><a href="#faq-3">Farenin ek tuşları başka iş yapabilir mi?</a></h3>
     <p>Evet. Orta, geri ve ileri tuşları Geri, İleri, Mission Control, Uygulama Exposé, Launchpad ya da Masaüstünü Göster yapabilir.</p>
 

@@ -103,7 +103,7 @@
         },
         {
           "@type": "Question",
-          "name": "Neden Erişilebilirlik izni gerekiyor?",
+          "name": "Neden izin gerekiyor?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "İmleç hareketlerini okumak bir olay dinleyicisi (event tap) ister, macOS da bunu yalnızca onaylı bir uygulamaya verir. İzin uygulamanın imzasına bağlıdır ve her sürüm aynı imzayı taşıdığı için güncellemelerde korunur."
@@ -176,7 +176,7 @@
     <nav class="fine crumbs" aria-label="Sayfa yolu"><a href="../../">Lithe</a> / <a href="../">Rehberler</a></nav>
     <h1 class="doc__title">Mac’te Dock’un diğer monitöre geçmesi nasıl engellenir?</h1>
     <p class="lead">macOS, Dock’u imlecin Dock kenarında dayandığı ekrana taşır; laptop bir monitörün altındaysa imleç tam da oraya iner. Ücretsiz bir menü çubuğu uygulaması olan Lithe for Mac, Dock’u ana ekrana sabitler ya da herhangi bir ekranın kenarına hafifçe dokununca oraya getirir.</p>
-    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.0.1</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
+    <p class="fine">Güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time> · Lithe <span data-version>1.2.0</span> · Apple Silicon işlemcili Mac, macOS 14 Sonoma ya da üstü</p>
 
     <h2 id="why"><a href="#why">Neden oluyor</a></h2>
     <p>Laptop harici bir monitörün altındaysa laptop ekranının Dock kenarı alt kenarıdır; imleci aşağı ittiğinde tam da oraya iner. Oraya dayadığında Dock atlar.</p>
@@ -189,7 +189,7 @@
     <ol>
       <li>Lithe’yi Homebrew ile kur (<code>brew install --cask aliakpoyraz/tap/lithe</code>) ya da GitHub Releases’tan indirip Uygulamalar klasörüne taşı. Lithe menü çubuğunda yaşar.</li>
       <li><strong>Lithe’yi Aç</strong> deyip <strong>Masaüstü</strong> sayfasına geç ve <strong>Dock konumu</strong> ayarını <strong>Ana ekranda</strong> ya da <strong>Kenara dokununca</strong> yap.</li>
-      <li>Lithe isteyince Erişilebilirlik iznini ver.</li>
+      <li>Lithe’nin istediği izni ver: Erişilebilirlik, macOS 27’deki adıyla Aygıt Denetimi ve Veri Erişimi, 27.3’te Sistem ve Uygulama Korumasını Geçersiz Kılma.</li>
       <li>İmleci laptopun alt kenarına bastır: Dock ana ekranda kalır.</li>
       <li>Modu istediğin an paneldeki Dock denetiminden değiştir.</li>
     </ol>
@@ -208,7 +208,7 @@
     <p>Hayır. Lithe hiçbir modda imleci oynatmaz; yalnızca diğer ekranların Dock kenarı boyunca yapılan imleç hareketlerini atar.</p>
     <h3 id="faq-2"><a href="#faq-2">Dock’u yine de diğer ekrana getirebilir miyim?</a></h3>
     <p>Evet, <em>Kenara dokununca</em> modunda: herhangi bir ekranın Dock kenarına dokunman Dock’u oraya getirmeye yeter, bastırmana gerek yok.</p>
-    <h3 id="faq-3"><a href="#faq-3">Neden Erişilebilirlik izni gerekiyor?</a></h3>
+    <h3 id="faq-3"><a href="#faq-3">Neden izin gerekiyor?</a></h3>
     <p>İmleç hareketlerini okumak bir olay dinleyicisi (event tap) ister, macOS da bunu yalnızca onaylı bir uygulamaya verir. İzin uygulamanın imzasına bağlıdır ve her sürüm aynı imzayı taşıdığı için güncellemelerde korunur.</p>
 
     <h2 id="related"><a href="#related">Diğer rehberler</a></h2>

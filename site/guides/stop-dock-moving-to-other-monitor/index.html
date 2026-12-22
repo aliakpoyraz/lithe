@@ -103,7 +103,7 @@
         },
         {
           "@type": "Question",
-          "name": "Why does it need Accessibility permission?",
+          "name": "Why does it need a permission?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Reading pointer moves takes an event tap, and macOS only lets an approved app use one. The grant is tied to the app’s signature, and every release carries the same one, so it survives updates."
@@ -176,7 +176,7 @@
     <nav class="fine crumbs" aria-label="Breadcrumb"><a href="../../">Lithe</a> / <a href="../">Guides</a></nav>
     <h1 class="doc__title">How do I stop the Dock from moving to my other monitor on a Mac?</h1>
     <p class="lead">macOS moves the Dock to whichever display the pointer presses against at the Dock edge, and with a laptop under a monitor that is exactly where the pointer lands. Lithe for Mac, a free menu bar app, pins the Dock to the main display, or brings it to any display on a light edge touch.</p>
-    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.0.1</span> · macOS 14 Sonoma or later on Apple Silicon</p>
+    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.2.0</span> · macOS 14 Sonoma or later on Apple Silicon</p>
 
     <h2 id="why"><a href="#why">Why it happens</a></h2>
     <p>With a laptop under an external monitor, the Dock edge of the laptop’s screen is its bottom, exactly where the pointer lands when you push it down. Push against it and the Dock jumps there.</p>
@@ -189,7 +189,7 @@
     <ol>
       <li>Install Lithe with Homebrew (<code>brew install --cask aliakpoyraz/tap/lithe</code>), or download it from GitHub Releases and move it to Applications. Lithe lives in the menu bar.</li>
       <li>Choose <strong>Open Lithe</strong>, go to <strong>Desktop</strong> and set <strong>Dock position</strong> to <strong>Main display</strong>, or to <strong>On edge touch</strong>.</li>
-      <li>Grant Accessibility permission when Lithe asks for it.</li>
+      <li>Give the permission Lithe asks for: Accessibility, called Device Control and Data Access in macOS 27 and System &amp; App Protection Override in 27.3.</li>
       <li>Push the pointer against the laptop’s bottom edge: the Dock stays on the main display.</li>
       <li>Switch modes any time from the Dock control in the panel.</li>
     </ol>
@@ -208,7 +208,7 @@
     <p>No. Lithe never moves the pointer in any mode; it only drops pointer moves along the other displays’ Dock edge.</p>
     <h3 id="faq-2"><a href="#faq-2">Can I still bring the Dock to the other display?</a></h3>
     <p>Yes, with <em>On edge touch</em>: touch the Dock edge of any display to bring the Dock there, no push needed.</p>
-    <h3 id="faq-3"><a href="#faq-3">Why does it need Accessibility permission?</a></h3>
+    <h3 id="faq-3"><a href="#faq-3">Why does it need a permission?</a></h3>
     <p>Reading pointer moves takes an event tap, and macOS only lets an approved app use one. The grant is tied to the app’s signature, and every release carries the same one, so it survives updates.</p>
 
     <h2 id="related"><a href="#related">More guides</a></h2>
