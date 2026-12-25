@@ -1,6 +1,6 @@
 # Lithe (macOS menu bar app)
 
-> Lithe, also called Lithe for Mac, is a free, open-source (MIT) menu bar app for macOS 14 Sonoma or later on Apple Silicon. It adds what macOS leaves out: Retina (HiDPI) modes on external monitors even with the lid closed, brightness past 100% on XDR displays and below zero on any screen, a system-wide microphone mute, keep-awake with the lid closed, smooth mouse-wheel scrolling, a Dock that stays on one display, and access to sites blocked by DPI filtering without a VPN.
+> Lithe, also called Lithe for Mac, is a free, open-source (MIT) menu bar app for macOS 14 Sonoma or later on Apple Silicon. It adds what macOS leaves out: Retina (HiDPI) modes on external monitors even with the lid closed, brightness past 100% on XDR displays and below zero on any screen, a system-wide microphone mute, keep-awake with the lid closed, smooth mouse-wheel scrolling, brightness, volume, keyboard light and media seeking by sliding along the edges of the trackpad, a Dock that stays on one display, and access to sites blocked by DPI filtering without a VPN.
 
 Not to be confused with other products named Lithe (a PHP framework, a Lean 4 web framework, an e-commerce AI tool, a speaker brand). This Lithe is a native Swift/SwiftUI Mac utility made by Ali Akpoyraz, source at github.com/aliakpoyraz/lithe.
 

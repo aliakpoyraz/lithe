@@ -558,6 +558,12 @@
     const G = { floor: num('--glow-floor'), mid: num('--glow-mid'), xdr: num('--glow-xdr') };
     const lerp = (a, b, k) => a + (b - a) * k;
     let value = LEVEL.mid;
+    const deck = stage.querySelector('.deck');
+    const pad = stage.querySelector('.tpad');
+    const volRow = stage.querySelector('[data-vol]');
+    const out = (name) => stage.querySelector(`[data-out="${name}"]`);
+    const START = { volume: 44, keys: 10, second: 80 };
+    const LENGTH = 240;
 
     const target = (f) => targets.find((el) => el.dataset.k === f);
     const aim = (el) => el.querySelector('[data-aim]') || el;
@@ -596,9 +602,80 @@
       const from = value;
       await tween(GLIDE, (k) => { paint(lerp(from, to, ease(k))); point(knob, true); }, signal);
     };
+
+    /* The edges of the trackpad. `inset` keeps the finger inside the strip. */
+    const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const inset = 0.09;
+    const far = 0.16;
+    const place = {
+      top: (k) => [k, inset],
+      bottom: (k) => [k, 1 - inset],
+      left: (k) => [inset * 0.66, 1 - k],
+      right: (k) => [1 - inset * 0.66, 1 - k],
+    };
+    const change = {
+      top: (v) => { paint(v); out('e-top').textContent = String(Math.round(v)); return v / 100; },
+      left: (v) => {
+        stage.style.setProperty('--pb-vol', (v / 100).toFixed(4));
+        out('vol').textContent = String(Math.round(v));
+        out('e-left').textContent = String(Math.round(v));
+        return v / 100;
+      },
+      right: (v) => {
+        deck.style.setProperty('--kb', (v / 100).toFixed(3));
+        out('e-right').textContent = String(Math.round(v));
+        return v / 100;
+      },
+      // Rewinding goes in steps of five seconds, as in the app.
+      bottom: (v) => {
+        const s = Math.round(v / 5) * 5;
+        out('e-bottom').textContent = clock(s);
+        return s / LENGTH;
+      },
+    };
+    const lay = (edge, k, v) => {
+      const [x, y] = place[edge](k);
+      pad.style.setProperty('--fx', x.toFixed(4));
+      pad.style.setProperty('--fy', y.toFixed(4));
+      pad.style.setProperty('--lv', change[edge](v).toFixed(4));
+    };
+    const lift = () => {
+      set(stage, { edge: 'top', finger: 'off' });
+      volRow.removeAttribute('data-cur');
+      change.left(START.volume);
+      change.right(START.keys);
+      change.bottom(START.second);
+      pad.style.setProperty('--lv', change.top(LEVEL.mid).toFixed(4));
+    };
+    const light = (edge) => {
+      stage.dataset.edge = edge;
+      target('bright').toggleAttribute('data-cur', edge === 'top');
+      volRow.toggleAttribute('data-cur', edge === 'left');
+    };
+    // One finger: down, along through every stop, up. A stop is [place, level].
+    const slide = async (edge, stops, signal) => {
+      light(edge);
+      let [from, level] = stops[0];
+      lay(edge, from, level);
+      await wait(BEAT * 0.3, signal);
+      stage.dataset.finger = 'on';
+      await wait(BEAT * 0.35, signal);
+      for (const [to, next] of stops.slice(1)) {
+        const [a, b] = [from, level];
+        await tween(GLIDE * (0.45 + Math.abs(to - a) * 0.8), (k) => {
+          const e = ease(k);
+          lay(edge, lerp(a, to, e), lerp(b, next, e));
+        }, signal);
+        [from, level] = [to, next];
+      }
+      await wait(BEAT * 0.45, signal);
+      stage.dataset.finger = 'off';
+      await wait(BEAT * 0.35, signal);
+    };
     const focus = (f) => {
       targets.forEach((el) => el.toggleAttribute('data-cur', el.dataset.k === f));
       set(stage, { on: 'off', click: 'off', found: 'off' });
+      lift();
       if (value !== LEVEL.mid) paint(LEVEL.mid);
       query.textContent = placeholder;
     };
@@ -635,6 +712,15 @@
       stage.dataset.click = 'off';
       await wait(BEAT * 0.6, signal);
     };
+    // The pointer is left where it is: that is what the app does too.
+    cycles.edges = async (signal) => {
+      focus('edges');
+      await slide('top', [[0.55, 62], [far, 12], [1 - far, 100]], signal);
+      await slide('left', [[0.36, START.volume], [1 - far, 86]], signal);
+      await slide('right', [[far, START.keys], [1 - far, 100]], signal);
+      await slide('bottom', [[0.3, START.second], [1 - far, 165]], signal);
+      await wait(BEAT * 0.4, signal);
+    };
     cycles.palette = async (signal) => {
       await reach('palette', signal);
       await click(signal);
@@ -654,6 +740,12 @@
       const f = el.dataset.k;
       stills[f] = () => {
         focus(f);
+        if (f === 'edges') {
+          light('top');
+          lay('top', 1 - far, 100);
+          stage.dataset.finger = 'on';
+          return;
+        }
         if (f === 'bright') paint(LEVEL.xdr);
         else stage.dataset.on = 'on';
         if (f === 'palette') { query.textContent = typed; stage.dataset.found = 'on'; }
@@ -670,6 +762,10 @@
       const k = event.target.closest('[data-k]')?.dataset.k;
       const radio = k && group && group.querySelector(`[data-value="${k}"]`);
       if (radio) radio.click();
+    });
+    // The line above the headline starts the tour at what it talks about.
+    document.querySelectorAll('[data-pick]').forEach((link) => {
+      link.addEventListener('click', () => group?.querySelector(`[data-value="${link.dataset.pick}"]`)?.click());
     });
   }
 

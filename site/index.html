@@ -212,8 +212,9 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
+      <p class="news"><a class="news__link" href="#stage-tour" data-pick="edges"><b>New in 1.3</b><span>Slide along the edges of your trackpad</span></a></p>
       <h1 id="hero-title" class="h1"><span class="h1__line">Everything macOS left out,</span> <span class="h1__line">in one menu bar app.</span></h1>
-      <p class="lead">Retina on any monitor. Brightness past 100% and below zero. A real mic mute. Awake with the lid closed. Smooth wheel scrolling. A Dock that stays put. Blocked sites, open again. Free and open source.</p>
+      <p class="lead">Brightness, volume, keyboard light and rewinding from the edges of your trackpad. Retina on any monitor, a real mic mute. Free and open source.</p>
       <div class="actions">
         <a class="btn btn--soft gh" href="https://github.com/aliakpoyraz/lithe" aria-label="GitHub" data-gh-stars><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="gh__stars" hidden><svg class="gh__star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.81 4.21.62a.75.75 0 0 1 .42 1.28l-3.05 2.97.72 4.19a.75.75 0 0 1-1.09.79L8 12.35l-3.77 1.98a.75.75 0 0 1-1.09-.79l.72-4.19L.82 6.38a.75.75 0 0 1 .42-1.28l4.21-.62L7.33.67A.75.75 0 0 1 8 .25z"/></svg><span class="gh__count"></span></span></a>
         <a class="btn btn--dark" href="https://github.com/aliakpoyraz/lithe/releases/latest">Download</a>
@@ -225,7 +226,7 @@
       </div>
 
       <div class="tour">
-        <div class="stage tour__stage" id="stage-tour" data-demo="tour" data-f="retina" data-on="off" data-bri="mid" data-click="off" data-found="off" role="img" aria-label="Illustration: a Mac desktop with the Lithe panel open under the menu bar. A pointer works through the panel and the desktop answers: blurry text turns sharp, the screen dims and brightens, a blocked site opens, the Dock and desktop icons hide for a presentation, and the command palette finds Cleaning.">
+        <div class="stage tour__stage" id="stage-tour" data-demo="tour" data-f="edges" data-edge="top" data-finger="off" data-on="off" data-bri="mid" data-click="off" data-found="off" role="img" aria-label="Illustration: a Mac desktop with the Lithe panel open under the menu bar. A finger slides along the four edges of the trackpad and changes the brightness, the volume, the keyboard’s light and the place in a video. Then a pointer works through the panel and the desktop answers: blurry text turns sharp, the screen dims and brightens, a blocked site opens, the Dock and desktop icons hide for a presentation, and the command palette finds Cleaning.">
           <div class="tour__desk">
             <span class="tour__wall"></span>
             <div class="tour__icons"><span class="dicon"><b></b><i></i></span><span class="dicon"><b></b><i></i></span><span class="dicon"><b></b><i></i></span></div>
@@ -244,6 +245,19 @@
             <div class="hud" data-m="present"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="5" width="10" height="7.5" rx="1.5"/><path d="M4.5 5V4a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 14.5 4v5a1.5 1.5 0 0 1-1.5 1.5h-1.5"/></svg>Presentation mode on</div>
             <div class="hud" data-m="dock"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M4.5 10.5h7"/></svg>The Dock stays on this display</div>
           </div>
+          <div class="deck" data-k="edges">
+            <div class="deck__keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="deck__keys deck__keys--space"><i></i><i></i><i></i><i></i><i class="deck__space"></i><i></i><i></i><i></i><i></i></div>
+            <div class="tpad">
+              <span class="tpad__edge" data-e="top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg></span>
+              <span class="tpad__edge" data-e="left"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.2L8 3.3v9.4L4.7 10H2.5z"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4"/></svg></span>
+              <span class="tpad__edge" data-e="right"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13h9"/><path d="M8 7.2V4M4.6 8.6L2.4 6.4M11.4 8.6l2.2-2.2"/><path d="M5.4 13a2.6 2.6 0 0 1 5.2 0"/></svg></span>
+              <span class="tpad__edge" data-e="bottom"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4v8L8 8zM8.5 4v8L14 8z"/></svg></span>
+              <span class="tpad__reads"><span class="tpad__read" data-e="top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><b>Brightness</b><span class="tpad__val" data-out="e-top">62</span></span><span class="tpad__read" data-e="left"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.2L8 3.3v9.4L4.7 10H2.5z"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4"/></svg><b>Volume</b><span class="tpad__val" data-out="e-left">44</span></span><span class="tpad__read" data-e="right"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13h9"/><path d="M8 7.2V4M4.6 8.6L2.4 6.4M11.4 8.6l2.2-2.2"/><path d="M5.4 13a2.6 2.6 0 0 1 5.2 0"/></svg><b>Keyboard light</b><span class="tpad__val" data-out="e-right">10</span></span><span class="tpad__read" data-e="bottom"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4v8L8 8zM8.5 4v8L14 8z"/></svg><b>Fast-forward</b><span class="tpad__val" data-out="e-bottom">1:20</span></span></span>
+              <span class="tpad__level"><i></i></span>
+              <span class="tpad__finger"></span>
+            </div>
+          </div>
           <div class="tour__bar">
             <span class="tour__menus"><i></i><i></i><i></i><i></i></span>
             <span class="tour__ind"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5M2.5 2.5l11 11"/></svg></span>
@@ -259,10 +273,10 @@
                 <span class="ps ps--bri"><span class="ps__xdr"></span><span class="ps__fill"></span><span class="ps__hatch"></span><span class="ps__tick ps__tick--zero"></span><span class="ps__tick ps__tick--full"></span><span class="ps__knob" data-aim></span></span>
                 <span class="pnl__val" data-out="bri">62</span>
               </div>
-              <div class="pnl__slide">
+              <div class="pnl__slide" data-vol>
                 <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.2L8 3.3v9.4L4.7 10H2.5z"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4"/></svg>
                 <span class="ps ps--vol"><span class="ps__fill"></span><span class="ps__knob"></span></span>
-                <span class="pnl__val">44</span>
+                <span class="pnl__val" data-out="vol">44</span>
               </div>
               <span class="pnl__device" data-k="audio"><span class="swap" data-aim><span>MacBook Pro Speakers</span><span>AirPods Pro · 80%</span></span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg></span>
               <div class="pnl__togs">
@@ -289,7 +303,11 @@
         </div>
         <div class="opts tour__opts" role="radiogroup" aria-label="Features in the panel" data-controls="stage-tour">
           <div class="opt">
-            <button class="opt__btn" type="button" role="radio" aria-checked="true" data-value="retina" aria-describedby="tour-retina">Retina</button>
+            <button class="opt__btn" type="button" role="radio" aria-checked="true" data-value="edges" aria-describedby="tour-edges">Trackpad edges</button>
+            <p class="opt__desc" id="tour-edges">One finger along an edge. You feel every step, and the pointer stays put.</p>
+          </div>
+          <div class="opt">
+            <button class="opt__btn" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="retina" aria-describedby="tour-retina">Retina</button>
             <p class="opt__desc" id="tour-retina">HiDPI on any monitor, even with the lid closed.</p>
           </div>
           <div class="opt">
@@ -622,8 +640,8 @@
       <h2 id="more-title" class="h2">Also in Lithe</h2>
       <ul class="more__grid">
         <li><h3 class="h3">Disk analysis</h3><p>A million files and 180 GB measured in 13 seconds, biggest first.</p></li>
-        <li><h3 class="h3">Trackpad edges</h3><p>Slide along an edge for brightness, volume, the keyboard’s light or rewinding, and feel every step.</p></li>
-        <li><h3 class="h3">Cleaning and uninstalling</h3><p>Caches, logs and old installers go to the Trash, never deleted. An app’s leftovers are matched by bundle ID, never by name.</p></li>
+        <li><h3 class="h3">Cleaning</h3><p>Caches, logs, build output and old installers, moved to the Trash, never deleted.</p></li>
+        <li><h3 class="h3">Uninstaller</h3><p>Leftovers matched by bundle ID, never by name.</p></li>
         <li><h3 class="h3">Five repairs</h3><p>DNS cache, the Open With list, Quick Look, Finder and Dock, the Spotlight index.</p></li>
         <li><h3 class="h3">Presentation mode</h3><p>Hides the Dock and desktop icons, dims other displays, holds off sleep, then restores all of it.</p></li>
         <li><h3 class="h3">Command palette</h3><p><kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> from anywhere, then type the name of any setting.</p></li>
