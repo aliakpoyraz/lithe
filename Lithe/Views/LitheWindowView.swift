@@ -100,7 +100,7 @@ enum LitheWindow {
     @MainActor
     private final class Lifecycle: NSObject, NSWindowDelegate {
         func windowWillClose(_ notification: Notification) {
-            if !WelcomeWindow.isOpen { NSApp.setActivationPolicy(.accessory) }
+            if !WelcomeWindow.isOpen, !TrackpadTourWindow.isOpen { NSApp.setActivationPolicy(.accessory) }
         }
     }
 

@@ -67,6 +67,14 @@ final class AudioService {
         }
     }
 
+    /// Sets the volume the way the keys do: sound that was muted is heard again.
+    func setHeardVolume(_ value: Double) {
+        if value > 0, let output = currentOutput, Self.readMute(output.id, direction: .output) == true {
+            Self.writeMute(false, to: output.id, direction: .output)
+        }
+        volume = value
+    }
+
     /// False for a device nobody can set from here, such as a television that
     /// does not answer: a slider that moves and changes nothing is a lie.
     var canSetVolume: Bool {
@@ -360,8 +368,8 @@ final class AudioService {
         _ = setScalar(id, direction: direction, element: 2, value)
     }
 
-    private static func readMute(_ id: AudioDeviceID) -> Bool? {
-        var address = address(kAudioDevicePropertyMute, Direction.input.scope)
+    private static func readMute(_ id: AudioDeviceID, direction: Direction = .input) -> Bool? {
+        var address = address(kAudioDevicePropertyMute, direction.scope)
         guard AudioObjectHasProperty(id, &address) else { return nil }
         var value = UInt32(0)
         var size = UInt32(MemoryLayout<UInt32>.size)
@@ -370,8 +378,8 @@ final class AudioService {
     }
 
     @discardableResult
-    private static func writeMute(_ muted: Bool, to id: AudioDeviceID) -> Bool {
-        var address = address(kAudioDevicePropertyMute, Direction.input.scope)
+    private static func writeMute(_ muted: Bool, to id: AudioDeviceID, direction: Direction = .input) -> Bool {
+        var address = address(kAudioDevicePropertyMute, direction.scope)
         var settable = DarwinBoolean(false)
         guard AudioObjectHasProperty(id, &address),
               AudioObjectIsPropertySettable(id, &address, &settable) == noErr,

@@ -56,6 +56,8 @@ struct DesktopPage: View {
                 ))
             }
 
+            TrackpadSection()
+
             MouseSection()
 
             LitheCard(L10n.t("tweaks"), symbol: "switch.2", footer: L10n.t("tweaks.help")) {

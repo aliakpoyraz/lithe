@@ -95,6 +95,13 @@ public enum LitheDesign {
     public static let hudHeight: CGFloat = 64
     /// The brightness schedule's day, columns only.
     public static let dayChartHeight: CGFloat = 80
+    /// The picture of the trackpad on the Desktop page.
+    public static let trackpadHeight: CGFloat = 140
+    /// The little MacBook that shows what the trackpad edges do.
+    public static let tourWidth: CGFloat = 320
+    public static let tourDisplayHeight: CGFloat = 184
+    public static let tourKeyboardHeight: CGFloat = 62
+    public static let tourSoundWidth: CGFloat = 60
     /// The welcome window.
     public static let welcomeWidth: CGFloat = 520
     /// The Upkeep tool open under its tiles, and the DPI log: fixed heights

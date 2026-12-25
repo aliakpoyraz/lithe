@@ -56,7 +56,7 @@ enum WelcomeWindow {
         func windowWillClose(_ notification: Notification) {
             // A fresh one next time, starting at the first step.
             WelcomeWindow.window = nil
-            if !LitheWindow.isOpen { NSApp.setActivationPolicy(.accessory) }
+            if !LitheWindow.isOpen, !TrackpadTourWindow.isOpen { NSApp.setActivationPolicy(.accessory) }
         }
     }
 }

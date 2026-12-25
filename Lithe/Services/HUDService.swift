@@ -53,7 +53,9 @@ final class HUDService {
 
     /// - Parameter displayID: the display the message is about; the one under
     ///   the pointer when nil.
-    func show(_ content: LitheHUDContent, on displayID: CGDirectDisplayID? = nil) {
+    /// - Parameter announces: false while a level is still being slid; see
+    ///   `announceShown`.
+    func show(_ content: LitheHUDContent, on displayID: CGDirectDisplayID? = nil, announces: Bool = true) {
         guard isEnabled, !isPanelOpen else { return }
         self.content = content
         let panel = panel ?? makePanel()
@@ -64,13 +66,19 @@ final class HUDService {
         panel.animator().alphaValue = 1
         panel.alphaValue = 1
         panel.orderFrontRegardless()
-        announce(content.spoken)
+        if announces { announce(content.spoken) }
 
         fade = Task { [weak self] in
             try? await Task.sleep(for: Self.stay)
             guard !Task.isCancelled else { return }
             await self?.fadeOut()
         }
+    }
+
+    /// Reads out what a slide ended on.
+    func announceShown() {
+        guard isEnabled, !isPanelOpen, panel?.isVisible == true else { return }
+        announce(content.spoken)
     }
 
     private func fadeOut() async {
@@ -155,7 +163,7 @@ private struct HUDHost: View {
 
 extension HUDService {
 
-    func showBrightness(of screen: ScreenInfo) {
+    func showBrightness(of screen: ScreenInfo, announces: Bool = true) {
         let service = BrightnessService.shared
         guard let level = service.level(for: screen) else { return }
         let label = service.label(for: screen)
@@ -164,7 +172,48 @@ extension HUDService {
             title: screen.name,
             value: level < 0 ? L10n.t("hud.dimmed", label) : label,
             level: .init(level, in: service.range(for: screen), zero: 0)
-        ), on: screen.displayID)
+        ), on: screen.displayID, announces: announces)
+    }
+
+    /// The Mac's own volume, whichever device it goes to.
+    func showOutputVolume(announces: Bool = true) {
+        let audio = AudioService.shared
+        let volume = audio.volume * 100
+        show(LitheHUDContent(
+            symbol: volume < 0.5 ? "speaker.slash.fill" : "speaker.wave.2.fill",
+            title: audio.currentOutput?.name ?? L10n.t("audio.output"),
+            value: "\(Int(volume.rounded()))",
+            level: .init(volume, in: 0...100)
+        ), announces: announces)
+    }
+
+    func showKeyboardLight(_ level: Double, announces: Bool = true) {
+        show(LitheHUDContent(
+            symbol: level < 0.5 ? "light.min" : "light.max",
+            title: L10n.t("trackpad.job.keyboardLight"),
+            value: "\(Int(level.rounded()))",
+            level: .init(level, in: 0...100)
+        ), announces: announces)
+    }
+
+    /// - Parameters:
+    ///   - seconds: how far this slide has gone in all.
+    ///   - place: where that is in what is playing, when it is known.
+    func showSeek(_ seconds: Int, forward: Bool, to place: (second: Double, of: Double)?, announces: Bool = true) {
+        let skipped = L10n.t("hud.seek.seconds", seconds > 0 ? "+\(seconds)" : "\(seconds)")
+        show(LitheHUDContent(
+            symbol: forward ? "forward.fill" : "backward.fill",
+            title: place == nil ? L10n.t(forward ? "hud.seek.forward" : "hud.seek.back") : skipped,
+            value: place.map { PlaybackPosition.clock($0.second) } ?? skipped,
+            level: place.map { .init($0.second, in: 0...$0.of) }
+        ), announces: announces)
+    }
+
+    func showTrack(forward: Bool) {
+        showMessage(
+            L10n.t(forward ? "hud.track.next" : "hud.track.previous"),
+            symbol: forward ? "forward.end.fill" : "backward.end.fill"
+        )
     }
 
     func showVolume(of uuid: String) {

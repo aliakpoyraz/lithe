@@ -107,6 +107,20 @@ enum CommandCatalog {
             })
         }
 
+        let edges = TrackpadEdgeService.shared
+        if edges.isSupported {
+            items.append(CommandItem(
+                id: "trackpad-edges",
+                title: L10n.t("trackpad"),
+                detail: L10n.t("trackpad.enabled.help"),
+                icon: "rectangle.and.hand.point.up.left",
+                keywords: ["trackpad", "kenar", "edge", "kaydır", "slide", "parlaklık", "ses", "brightness", "volume"]
+            ) {
+                edges.isEnabled.toggle()
+                finish(L10n.t(edges.isEnabled ? "home.feedback.edgesOn" : "home.feedback.edgesOff"))
+            })
+        }
+
         items.append(CommandItem(
             id: "dim-reset",
             title: L10n.t("brightness.reset"),

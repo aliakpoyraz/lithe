@@ -4,7 +4,8 @@ import LitheUI
 
 /// What this launch is, worked out before anything else touches the
 /// preferences, and what follows from it: the welcome window for someone new,
-/// one line in the panel after an update.
+/// one line in the panel after an update, and once a look at the trackpad's
+/// edges.
 @MainActor
 @Observable
 final class Launch {
@@ -21,6 +22,7 @@ final class Launch {
         static let lastRun = "lastRunVersion"
         static let unseen = "whatsNewUnseen"
         static let welcomed = "welcomeSeen"
+        static let toured = "trackpadTourSeen"
     }
 
     private init() {}
@@ -48,6 +50,16 @@ final class Launch {
 
     func welcomeShown() {
         defaults.set(true, forKey: Key.welcomed)
+    }
+
+    /// Once, for whoever updates to the version that brought the edges, or past
+    /// it. Not without a trackpad to try them on.
+    var needsTrackpadTour: Bool {
+        kind.brings("1.3.0") && !defaults.bool(forKey: Key.toured) && TrackpadReader.shared.hasTrackpad
+    }
+
+    func trackpadTourShown() {
+        defaults.set(true, forKey: Key.toured)
     }
 
     func newsSeen() {

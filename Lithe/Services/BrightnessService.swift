@@ -501,7 +501,7 @@ final class BrightnessService {
         updateWatch()
     }
 
-    private func screenUnderPointer() -> ScreenInfo? {
+    func screenUnderPointer() -> ScreenInfo? {
         let point = NSEvent.mouseLocation
         let hit = NSScreen.screens.first { $0.frame.contains(point) }
         let number = (hit?.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value

@@ -47,6 +47,7 @@ enum Diagnostics {
             "look         \(look)",
             "shortcuts    \(shortcutProblems)",
             "monitor keys \(monitorKeys)",
+            "trackpad     \(trackpad)",
             "schedule     \(schedule)",
             "arrangement  \(ArrangementService.shared.isEnabled ? "kept" : "off")",
             "lid closed   \(screens.contains(where: \.isBuiltIn) ? "no" : "yes")",
@@ -77,6 +78,16 @@ enum Diagnostics {
             }
         }
         return lines.joined(separator: "\n")
+    }
+
+    /// What the edges of the trackpad are set to do.
+    @MainActor
+    private static var trackpad: String {
+        let edges = TrackpadEdgeService.shared
+        guard edges.isSupported else { return "unavailable" }
+        guard edges.isEnabled else { return "off" }
+        let jobs = TrackpadEdge.allCases.map { "\($0.rawValue) \(edges.map[$0].rawValue)" }.joined(separator: ", ")
+        return (edges.isListening ? "" : "no trackpad, ") + jobs
     }
 
     /// The accessibility switches that change how Lithe draws.

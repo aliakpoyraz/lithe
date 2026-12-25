@@ -17,6 +17,16 @@ final class LaunchKindTests: XCTestCase {
         XCTAssertEqual(LaunchKind(last: "1.9.0", current: "1.10.0", hasSetup: true), .updated(from: "1.9.0"))
     }
 
+    func testWhatAnUpdateBrings() {
+        XCTAssertTrue(LaunchKind.updated(from: "1.2.0").brings("1.3.0"))
+        XCTAssertTrue(LaunchKind.updated(from: "1.0.1").brings("1.3.0"))
+        XCTAssertTrue(LaunchKind.updated(from: nil).brings("1.3.0"))
+        XCTAssertFalse(LaunchKind.updated(from: "1.3.0").brings("1.3.0"))
+        XCTAssertFalse(LaunchKind.updated(from: "1.3.1").brings("1.3.0"))
+        XCTAssertFalse(LaunchKind.first.brings("1.3.0"))
+        XCTAssertFalse(LaunchKind.same.brings("1.3.0"))
+    }
+
     func testGoingBackIsNotAnUpdate() {
         XCTAssertEqual(LaunchKind(last: "1.3.0", current: "1.2.0", hasSetup: true), .same)
     }

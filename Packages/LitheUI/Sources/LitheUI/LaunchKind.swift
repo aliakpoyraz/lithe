@@ -24,6 +24,13 @@ public enum LaunchKind: Equatable, Sendable {
         self = Self.isNewer(current, than: last) ? .updated(from: last) : .same
     }
 
+    /// Whether this is the update that brought `version`, however many were
+    /// skipped on the way.
+    public func brings(_ version: String) -> Bool {
+        guard case .updated(let last) = self else { return false }
+        return last.map { Self.isNewer(version, than: $0) } ?? true
+    }
+
     /// Compares number by number: "1.10" is newer than "1.9". Going back to an
     /// older copy is not an update.
     static func isNewer(_ a: String, than b: String) -> Bool {

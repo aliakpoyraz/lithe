@@ -45,7 +45,7 @@ public struct SettingsArchive {
         "presentationBlacksOutOtherScreens",
         "audioVolumeByUID", "appAudioMixerLevels", "appAudioMixerDevices",
     ]
-    private static let prefixes = ["brightness.", "micLock", "hud.", "monitor.", "schedule.", "arrangement."]
+    private static let prefixes = ["brightness.", "micLock", "hud.", "monitor.", "schedule.", "arrangement.", "trackpad."]
 
     /// Settings travel; notes about this Mac or this copy — window positions,
     /// Sparkle's own, a virtual display being restored — stay behind.

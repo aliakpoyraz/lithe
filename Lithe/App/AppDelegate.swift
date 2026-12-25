@@ -36,9 +36,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MonitorKeyService.shared.activate()
         ArrangementService.shared.activate()
         ScheduleService.shared.activate()
+        TrackpadEdgeService.shared.activate()
         LidAwake.shared.recoverAtLaunch()
         UpdateService.shared.start()
-        if Launch.shared.needsWelcome { WelcomeWindow.show() }
+        if Launch.shared.needsWelcome {
+            WelcomeWindow.show()
+        } else if Launch.shared.needsTrackpadTour {
+            TrackpadTourWindow.show()
+        }
     }
 
     /// `lithe://window?section=<name>` opens the window on a given page,
@@ -78,6 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Order matters: presentation mode put the Dock and the desktop the way
         // they are, and leaving them hidden after a quit looks like a broken Mac.
         PresentationMode.shared.stop()
+        TrackpadEdgeService.shared.shutdown()
         VirtualDisplayService.shared.shutdown()
         BrightnessService.shared.shutdown()
         DetachedDisplays.shared.restoreForExit()
