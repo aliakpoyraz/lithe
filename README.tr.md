@@ -77,6 +77,7 @@ büyüdü.
 | Şarkının ortasında AirPods bağlanıyor | Giriş kulaklığa geçer, müzik telefon kalitesine düşer | Giriş dahili mikrofonda kalır |
 | Toplantıda sessize almak | Her uygulamanın kendi düğmesi | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd>, sistem genelinde, doğrudan cihaz |
 | Tekerlek kesik kesik kayıyor | Değiştirecek ayar yok | Akıcı, üstelik yönü ayrı |
+| Sesi biraz kısmak | Bir tuş ya da menü çubuğuna gitmek | Trackpad'in kenarında tek parmak |
 | Dock laptop ekranına kaçıyor | Bunun için ayar yok | Ana ekrana sabitlenir |
 | Pilde kapak kapalı | Uyur, dışa aktarma yarıda kalır | Pil eşiğine kadar uyanık kalır |
 | Disk dolu | Neyin yer kapladığını tahmin et | Ev klasörün saniyeler içinde ölçülür, en büyüğü başta |
@@ -143,6 +144,9 @@ büyüdü.
   kaydırmada kalsın.
 - **Fare tuşları.** Orta, geri ve ileri tuşları Geri, İleri, Mission Control,
   Uygulama Exposé, Launchpad ya da Masaüstünü Göster yapabilir.
+- **Trackpad'in kenarları.** Tek parmakla kenar boyunca kaydır: üstte parlaklık, solda ses,
+  sağda klavye ışığı, altta geri ve ileri sarma. Her adımı parmağında hissedersin, imleç
+  yerinde kalır. Bir kenar parça da değiştirebilir, tarayıcının sekmeleri arasında da gezebilir.
 - **Pencere döşeme.** Yarımlar, orta ve tam ekran, klavyeden.
 - **Yerinde duran bir Dock.** Laptop ekranına atlamasın, ya da kenara dokunarak onu
   istediğin ekrana çağır.
@@ -293,7 +297,7 @@ göndermez. Güncellemeler kurulmadan önce EdDSA imzası ve Developer ID ile do
 
 | İzin | Ne için |
 |---|---|
-| **Erişilebilirlik** ¹ | Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu, klavye tuşlarının monitörde çalışması |
+| **Erişilebilirlik** ¹ | Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu, klavye tuşlarının monitörde çalışması, trackpad kenarından tarayıcı sekmeleri |
 | **Bluetooth** | Kulaklıkları listelemek ve bağlamak; Ses sayfasındaki bir düğmeden istenir |
 | **Ses kaydı** | Uygulama başına ses mikseri |
 | **Konum** | Wi-Fi adını okumak, yalnızca bir ağ kuralı onu kullanıyorsa |
@@ -412,7 +416,8 @@ yukarıdaki bekçi dışında arka plan servisi yok. Mühendislik notları
 - [Piksel ızgarası denetimi](docs/how-it-works.md#the-pixel-grid-check) ve
   [kablo sinyali göstergesi](docs/how-it-works.md#the-cable-signal-readout)
 - [%100'ün üstünde ve sıfırın altında parlaklık](docs/how-it-works.md#brightness-beyond-the-panel)
-- [Akıcı kaydırma](docs/how-it-works.md#smooth-scrolling) ve
+- [Akıcı kaydırma](docs/how-it-works.md#smooth-scrolling),
+  [trackpad'in kenarları](docs/how-it-works.md#the-trackpads-edges) ve
   [Dock kilidi](docs/how-it-works.md#dock-position)
 - [Tanılama](docs/how-it-works.md#diagnostics), [mimari](docs/how-it-works.md#architecture)
   ve [geliştirme](docs/how-it-works.md#development)

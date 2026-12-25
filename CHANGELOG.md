@@ -3,6 +3,19 @@
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [SemVer](https://semver.org).
 
+## [1.3.0]
+
+### Added
+- **Trackpad edges:** one finger along an edge of the trackpad changes a level, with a
+  tick felt at every step and the pointer held where it is. Brightness on the top edge,
+  volume on the left, the keyboard's light on the right, rewind and fast-forward on the
+  bottom. Off until you turn it on in Desktop, and it needs no permission. If an edge is
+  set off by accident, it can be limited to while fn is held.
+- **Each edge can be given another job,** or none: the previous and next track, or the tabs
+  of the browser in front. Only the tabs need a permission.
+- **A look at the edges after updating:** a window shows once what each one does and lets
+  you try it. Desktop opens it again.
+
 ## [1.2.0]
 
 ### Added

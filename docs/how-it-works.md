@@ -11,6 +11,7 @@ offers, where it falls short, and what Lithe does about it.
 - [Brightness beyond the panel](#brightness-beyond-the-panel)
 - [Keeping the good microphone](#keeping-the-good-microphone)
 - [Smooth scrolling](#smooth-scrolling)
+- [The trackpad's edges](#the-trackpads-edges)
 - [Dock position](#dock-position)
 - [Awake with the lid closed](#awake-with-the-lid-closed)
 - [Opening blocked sites](#opening-blocked-sites)
@@ -259,6 +260,31 @@ mouse and the trackpad can scroll in different directions. Mouse buttons run on 
 separate session tap on its own thread: the callback only reads the event and queues
 the action, and a mapped button's press, drag and release are swallowed as one unit.
 
+## The trackpad's edges
+
+Off by default. macOS tells an app about touches in its own windows only, so the finger's
+place comes from MultitouchSupport, the private framework the system's own gestures are
+built on. It needs no permission and no event tap, and with nobody touching the trackpad
+no code runs.
+
+An edge is also where pointing runs out of room, where a thumb rests and where a palm
+lands. A slide therefore has to come down within 10 mm of the edge, with one finger, and
+set off along it within 0.7 seconds. In a corner, which belongs to two edges, the
+direction decides. A second finger ends it, and nothing starts while the button is down or
+within half a second of a key press.
+
+- **The pointer** is put back where it was on every movement. Letting go of the mouse with
+  `CGAssociateMouseAndMouseCursorPosition` would be the obvious way, but it does nothing
+  for an app in the background.
+- **The tick** comes from the trackpad's own actuator. AppKit's haptic feedback only works
+  for the app in front.
+- **Rewind and fast-forward** go to an exact second. Most players do not know the "skip"
+  command but all of them can be told where to go, and for that the present position is
+  read through `osascript`, once per slide. Nothing about what is playing is read, only the
+  numbers.
+- **Browser tabs** are changed with the browser's own shortcut, sent to it alone. That is
+  the one part that needs a permission.
+
 ## Dock position
 
 macOS moves the Dock to whichever display the pointer presses against at the Dock
@@ -407,6 +433,8 @@ Lithe/
                HUDService        the answer on screen
                AudioService · AppAudioMixer · MicLockService · HeadsetService
                ScrollService · MouseButtonService · DockLockService · WindowService
+               TrackpadReader · TrackpadEdgeService  fingers along the trackpad's edges
+               KeyboardLight · MediaControl · BrowserTabs  what an edge can change
                CaffeineService · LidAwakeService · PresentationMode · PowerTimer
                DiskService · NetworkTools · SystemTweaks · HealthService
                ProfileStore · AppSettings · HotkeyService · LaunchAtLogin
@@ -420,6 +448,7 @@ Packages/
                LidAwakePolicy · VirtualHiDPI · HeadsetMatching · CarryOver
                BrightnessSchedule · SunTimes · MonitorKey · MonitorInput
                ArrangementWatch · AccessPane · SettingsArchive
+               EdgeSlide · EdgeTour · PlaybackPosition · TabKeys
   UpkeepKit    disk scan, cleaning, uninstalling, repairs
   NetworkKit   the DPI engine, as its own module
     Core/      Supervisor · Engine · SystemProxyController
@@ -462,6 +491,9 @@ which is exactly when Lithe is doing its work, and the menu bar must not freeze.
 - `DisplayServicesAmbientLightCompensationEnabled` says whether automatic brightness is on.
 - `SLSSetDisplayRotation` takes a display ID and whole degrees, and returns 0 when it
   took. `CGDisplayRotation` reads the result back.
+- `MTRegisterContactFrameCallback` hands over an array of 96-byte records, one per finger:
+  identifier at `0x10`, phase at `0x14` (3 and 4 are on the glass), position from 0 to 1 at
+  `0x20` and `0x24`. `MTDeviceGetSensorSurfaceDimensions` gives hundredths of a millimetre.
 - A `ScrollView` inside a `MenuBarExtra` window resolves to zero ideal height and
   silently swallows its content.
 
@@ -496,7 +528,7 @@ lid-awake, panel layout), the upkeep safety gates, and the proxy, fragmenting an
 ### Releasing
 
 ```bash
-./release.sh 1.2.0
+./release.sh 1.3.0
 ```
 
 Bump both versions in `project.yml` first. The script signs (Sparkle's helpers

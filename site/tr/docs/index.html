@@ -66,7 +66,7 @@
       "mainEntityOfPage": "https://lithe.aliakpoyraz.com/tr/docs/",
       "inLanguage": "tr",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-26",
       "proficiencyLevel": "Beginner",
       "about": {
         "@id": "https://lithe.aliakpoyraz.com/#app"
@@ -255,7 +255,7 @@
   <article class="doc">
     <h1 class="doc__title">Lithe belgeleri</h1>
     <p class="lead">Lithe’yi nasıl kuracağın, her parçasının ne yaptığı ve perde arkasında nasıl çalıştığı.</p>
-    <p class="fine">Lithe <span data-version>1.2.0</span>, <time data-released datetime="2026-12-22">22 Aralık 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.2.0">Sürüm notları</a> · Sayfa güncellemesi: <time datetime="2026-12-19">19 Aralık 2026</time></p>
+    <p class="fine">Lithe <span data-version>1.3.0</span>, <time data-released datetime="2026-12-26">26 Aralık 2026</time> · <a data-release-notes href="https://github.com/aliakpoyraz/lithe/releases/tag/v1.3.0">Sürüm notları</a> · Sayfa güncellemesi: <time datetime="2026-12-26">26 Aralık 2026</time></p>
 
     <!-- ========== Getting started ========== -->
 
@@ -363,6 +363,7 @@ cd lithe
       <li><strong>Akıcı tekerlek kaydırma</strong>, ekranın kendi yenileme hızında oynatılır. Trackpad ve Magic Mouse’a hiç dokunulmaz. Varsayılan olarak kapalıdır.</li>
       <li><strong>Farenin yönü ayrı.</strong> Tekerleği dikeyde ya da yatayda ters çevir, trackpad doğal kaydırmada kalsın.</li>
       <li><strong>Fare tuşları.</strong> Orta, geri ve ileri tuşları Geri, İleri, Mission Control, Uygulama Exposé, Launchpad ya da Masaüstünü Göster yapabilir.</li>
+      <li><strong>Trackpad’in kenarları.</strong> Tek parmakla kenar boyunca kaydır: üstte parlaklık, solda ses, sağda klavye ışığı, altta geri ve ileri sarma. Her adımı parmağında hissedersin, imleç yerinde kalır. Bir kenar parça da değiştirebilir, tarayıcının sekmeleri arasında da gezebilir. Varsayılan olarak kapalıdır.</li>
       <li><strong>Pencere döşeme.</strong> Yarımlar, orta ve tam ekran, klavyeden. Ayrıntılar <a href="#shortcuts">kısayollarda</a>.</li>
       <li>Gizli Finder ve ekran görüntüsü ayarları, Dock gecikmesi ve tüm harici diskleri tek düğmeyle çıkarma.</li>
     </ul>
@@ -453,7 +454,7 @@ cd lithe
     <div class="table"><table>
       <thead><tr><th>İzin</th><th>Ne için</th></tr></thead>
       <tbody>
-        <tr><td>Erişilebilirlik</td><td>Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu, klavye tuşlarının monitörde çalışması. macOS 27’de adı Aygıt Denetimi ve Veri Erişimi, 27.3’te Sistem ve Uygulama Korumasını Geçersiz Kılma</td></tr>
+        <tr><td>Erişilebilirlik</td><td>Akıcı kaydırma, fare tuşları ve yönü, pencere döşeme, Dock konumu, klavye tuşlarının monitörde çalışması, trackpad kenarından tarayıcı sekmeleri. macOS 27’de adı Aygıt Denetimi ve Veri Erişimi, 27.3’te Sistem ve Uygulama Korumasını Geçersiz Kılma</td></tr>
         <tr><td>Bluetooth</td><td>Kulaklıkları listelemek ve bağlamak; Ses sayfasındaki bir düğmeden istenir</td></tr>
         <tr><td>Ses kaydı</td><td>Uygulama başına ses mikseri</td></tr>
         <tr><td>Konum</td><td>Wi-Fi adını okumak, yalnızca bir ağ kuralı onu kullanıyorsa</td></tr>
@@ -604,6 +605,11 @@ SkyLight     :  304 modes, including 2560 × 1440 HiDPI (5120 × 2880 px) at 180
     <p>Tekerleğin bir çentiğindeki tek sıçramanın yerine aynı mesafeyi sonraki karelere yayar ve ekranın kendi dikey eşitlemesine göre oynatır. Hissi doğru kılan dört ayrıntı var: bir çentiğin ne kadar yol alacağına bir alt sınır, tek bir sönüm yerine iki aşamalı bir filtre, hareketin kendi olayının imlecin altındaki sürece yeniden gönderilmesi ve kaydırma evrelerinin hiç kullanılmaması (bunlar uygulamaların üstüne ikinci bir eylemsizlik katmanı eklemesine yol açar).</p>
     <p>Trackpad ve Magic Mouse olayları doğrudan geçer. Onlar zaten piksel piksel kaydırır; yeniden canlandırmak sürücünün kendi eylemsizliğiyle çatışırdı.</p>
     <p>Aynı dinleyici, yumuşatmadan önce tekerleğin yönünü dikeyde ya da yatayda ters çevirir; böylece fare ve trackpad farklı yönlerde kaydırabilir. Fare tuşları kendi iş parçacığındaki ayrı bir oturum dinleyicisinde çalışır: geri çağrı yalnızca olayı okuyup eylemi kuyruğa alır, eşlenmiş bir tuşun basma, sürükleme ve bırakma olayları da tek bir birim olarak yutulur.</p>
+
+    <h3 id="trackpad-edges"><a href="#trackpad-edges">Trackpad’in kenarları</a></h3>
+    <p>macOS bir uygulamaya yalnız kendi pencerelerindeki dokunuşları bildirir. Parmağın yeri bu yüzden MultitouchSupport’tan, sistemin kendi hareketlerinin de dayandığı özel framework’ten okunur. İzin gerekmez, trackpad’e dokunan yoksa hiçbir kod çalışmaz.</p>
+    <p>Kaydırma, kenarın en çok 10 mm içinde, tek parmakla başlamalı ve 0,7 saniye içinde kenar boyunca yola çıkmalı. Köşede hangi kenarın kastedildiğine yön karar verir. İkinci parmak kaydırmayı bitirir; düğme basılıyken ya da bir tuşa basıldıktan sonraki yarım saniyede hiçbir şey başlamaz. İmleç her harekette olduğu yere geri konur, tık hissi trackpad’in kendi titreşim motorundan gelir.</p>
+    <p>Tarayıcı sekmeleri, tarayıcının kendi kısayolu yalnız ona gönderilerek değiştirilir. İzin isteyen tek kısım budur.</p>
 
     <h3 id="dock-lock"><a href="#dock-lock">Dock kilidi</a></h3>
     <p><em>Ana ekranda</em> modunda, diğer ekranların Dock kenarı boyunca uzanan 10 noktalık bir şeritteki imleç hareketleri atılır. Bir kenarın, başka bir ekranın devam ettiği kısımları (laptopun üstündeki monitörün alt kenarı gibi) geçit sayılır ve bunlara dokunulmaz. macOS’un ekranlara ayrı Spaces veren ayarını kapatmak artık sıçramayı durdurmuyor; bu özellik de bu yüzden var.</p>

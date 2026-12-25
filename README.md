@@ -76,6 +76,7 @@ grew from there.
 | AirPods connect mid-song | Input jumps to them, music drops to call quality | Input stays on the built-in mic |
 | Muting in a meeting | Every app has its own button | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd>, system-wide, the device itself |
 | The wheel scrolls in jumps | Nothing to change | Smooth, and its own direction |
+| Turning the volume down a little | A key, or a trip to the menu bar | One finger along the trackpad's edge |
 | The Dock escapes to the laptop screen | No setting for it | Pinned to the main display |
 | Lid closed on battery | Sleeps, the export stops | Stays awake until the battery threshold |
 | The disk is full | Guess what takes the space | Your home folder measured in seconds, biggest first |
@@ -141,6 +142,10 @@ grew from there.
   while the trackpad keeps natural scrolling.
 - **Mouse buttons.** Middle, back and forward can trigger Back, Forward, Mission
   Control, App Exposé, Launchpad or Show Desktop.
+- **The trackpad's edges.** Slide one finger along an edge: brightness on top, volume on
+  the left, the keyboard's light on the right, rewind and fast-forward on the bottom. You
+  feel every step and the pointer stays put. An edge can also change the track or go along
+  the browser's tabs.
 - **Window tiling.** Halves, centre and fill, from the keyboard.
 - **A Dock that stays put.** Stop it jumping to the laptop screen, or call it to
   any display by touching the edge.
@@ -292,7 +297,7 @@ Permissions are asked for when you first use the feature that needs them, never 
 
 | Permission | Used for |
 |---|---|
-| **Accessibility** ¹ | Smooth scrolling, mouse buttons and direction, window tiling, Dock position, the keyboard's keys on a monitor |
+| **Accessibility** ¹ | Smooth scrolling, mouse buttons and direction, window tiling, Dock position, the keyboard's keys on a monitor, browser tabs from the trackpad's edge |
 | **Bluetooth** | Listing and connecting headphones, asked from a button in the Sound page |
 | **Audio capture** | The per-app volume mixer |
 | **Location** | Reading the Wi-Fi name, only if a network rule uses one |
@@ -411,7 +416,8 @@ helper daemons beyond the watchdog above. The engineering notes live in
 - [The pixel-grid check](docs/how-it-works.md#the-pixel-grid-check) and
   [the cable signal readout](docs/how-it-works.md#the-cable-signal-readout)
 - [Brightness above 100% and below zero](docs/how-it-works.md#brightness-beyond-the-panel)
-- [Smooth scrolling](docs/how-it-works.md#smooth-scrolling) and
+- [Smooth scrolling](docs/how-it-works.md#smooth-scrolling),
+  [the trackpad's edges](docs/how-it-works.md#the-trackpads-edges) and
   [the Dock lock](docs/how-it-works.md#dock-position)
 - [Diagnostics](docs/how-it-works.md#diagnostics), [architecture](docs/how-it-works.md#architecture)
   and [development](docs/how-it-works.md#development)

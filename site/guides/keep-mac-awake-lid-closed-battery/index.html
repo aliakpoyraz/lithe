@@ -176,7 +176,7 @@
     <nav class="fine crumbs" aria-label="Breadcrumb"><a href="../../">Lithe</a> / <a href="../">Guides</a></nav>
     <h1 class="doc__title">How do I keep a MacBook awake with the lid closed on battery?</h1>
     <p class="lead">macOS sleeps a closed MacBook unless it is on power with an external display. Lithe for Mac, a free menu bar app, keeps it awake with the lid closed, even on battery, and a small root watchdog restores normal sleep when the battery drops under your threshold (10% by default) or when Lithe quits.</p>
-    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.2.0</span> · macOS 14 Sonoma or later on Apple Silicon</p>
+    <p class="fine">Updated <time datetime="2026-12-19">19 December 2026</time> · Lithe <span data-version>1.3.0</span> · macOS 14 Sonoma or later on Apple Silicon</p>
 
     <h2 id="why"><a href="#why">Why it happens</a></h2>
     <p>Lithe’s keep-awake overrides lid-close sleep with <code>pmset -a disablesleep 1</code>, entered through macOS’s own administrator prompt. The same prompt starts a small root watchdog, so turning it off never needs a second password. The watchdog sets <code>disablesleep 0</code> again when:</p>
