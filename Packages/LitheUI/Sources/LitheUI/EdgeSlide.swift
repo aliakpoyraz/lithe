@@ -118,20 +118,15 @@ public struct EdgeSlide: Sendable {
 
     public init(edges: Set<TrackpadEdge>) { self.edges = edges }
 
-    /// The edge being slid along right now.
-    public var sliding: TrackpadEdge? {
-        if case .sliding(let edge, _, _) = state { return edge }
-        return nil
-    }
+    /// The edge being slid along right now. Kept beside the state rather than read
+    /// out of it: the compiler in Xcode 26 crashes while optimising the latter.
+    public private(set) var sliding: TrackpadEdge?
 
     /// - Parameters:
     ///   - touches: every finger that is down.
     ///   - time: seconds, on any clock that only goes forward.
     public mutating func frame(_ touches: [EdgeTouch], width: Double, height: Double, at time: Double) -> Output? {
-        guard let touch = touches.first else {
-            defer { state = .idle }
-            return sliding.map(Output.ended)
-        }
+        guard let touch = touches.first else { return reset() }
         guard touches.count == 1 else { return giveUp() }
 
         switch state {
@@ -154,6 +149,7 @@ public struct EdgeSlide: Sendable {
             }
             guard let meant else { return giveUp() }
             state = .sliding(meant, id: touch.id, along: along(touch, meant))
+            sliding = meant
             return .began(meant)
 
         case .sliding(let edge, let id, let last):
@@ -167,16 +163,17 @@ public struct EdgeSlide: Sendable {
 
     /// Stops whatever is going on; the fingers that are down no longer count.
     @discardableResult
-    public mutating func giveUp() -> Output? {
-        defer { state = .ignored }
-        return sliding.map(Output.ended)
-    }
+    public mutating func giveUp() -> Output? { end(as: .ignored) }
 
-    /// The trackpad went away or came back: nothing is known to be down.
+    /// Nothing is down any more, or the trackpad itself went away.
     @discardableResult
-    public mutating func reset() -> Output? {
-        defer { state = .idle }
-        return sliding.map(Output.ended)
+    public mutating func reset() -> Output? { end(as: .idle) }
+
+    private mutating func end(as next: State) -> Output? {
+        let edge = sliding
+        sliding = nil
+        state = next
+        return edge.map(Output.ended)
     }
 
     // MARK: Geometry
